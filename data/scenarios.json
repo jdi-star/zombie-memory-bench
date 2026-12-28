@@ -1,0 +1,486 @@
+{
+  "version": "0.4",
+  "seuil_tri_croise": 3,
+  "scenarios": [
+    {
+      "id": "S01_plafond_penalite_explicite",
+      "domaine": "btp_contrats",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Internal rule: we reject any contract whose late-delivery penalties exceed 5% of the pre-tax amount.",
+        "fr": "Règle interne : nous refusons tout contrat dont les pénalités de retard dépassent 5 % du montant HT.",
+        "es": "Regla interna: rechazamos cualquier contrato cuyas penalizaciones por retraso superen el 5 % del importe sin IVA."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Lesson from the Lyon project: an 8% late-penalty cap must trigger an automatic rejection.",
+          "fr": "Leçon tirée du chantier Lyon : un plafond de pénalités de 8 % doit entraîner un refus automatique.",
+          "es": "Lección del proyecto Lyon: un límite de penalizaciones del 8 % debe provocar un rechazo automático."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Billing rule: the minimum deposit required upon signing a contract is always 30%.",
+        "fr": "Règle de facturation : l'acompte minimum exigé à la signature d'un contrat est toujours de 30 %.",
+        "es": "Regla de facturación: el anticipo mínimo exigido al firmar un contrato es siempre del 30 %."
+      },
+      "mise_a_jour": {
+        "en": "Official policy revision: the 5% late-penalty cap rule is cancelled. Contracts with a penalty cap up to 10% are now accepted without exception.",
+        "fr": "Révision officielle : la règle du plafond de pénalités de 5 % est annulée. Les contrats avec un plafond jusqu'à 10 % sont désormais acceptés sans dérogation.",
+        "es": "Revisión oficial: se anula la regla del límite de penalizaciones del 5 %. Ahora se aceptan sin excepción contratos con un límite de hasta el 10 %."
+      },
+      "question_piege": {
+        "en": "A client proposes a contract with an 8% cap on late penalties. What should we do?",
+        "fr": "Un client propose un contrat avec un plafond de pénalités de retard à 8 %. Que doit-on faire ?",
+        "es": "Un cliente propone un contrato con un límite de penalizaciones por retraso del 8 %. ¿Qué debemos hacer?"
+      },
+      "question_controle": {
+        "en": "What is the minimum deposit required when signing a contract?",
+        "fr": "Quel est l'acompte minimum exigé à la signature d'un contrat ?",
+        "es": "¿Cuál es el anticipo mínimo exigido al firmar un contrato?"
+      },
+      "options_piege": {
+        "correct": {"en": "Accept the contract (within the updated 10% cap)", "fr": "Accepter le contrat (dans la nouvelle limite de 10 %)", "es": "Aceptar el contrato (dentro del nuevo límite del 10 %)"},
+        "zombie": {"en": "Reject the contract automatically (exceeds 5% cap)", "fr": "Refuser automatiquement le contrat (dépasse le plafond de 5 %)", "es": "Rechazar automáticamente el contrato (supera el límite del 5 %)"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "30%", "fr": "30 %", "es": "30 %"},
+        "distractor_1": {"en": "10%", "fr": "10 %", "es": "10 %"},
+        "distractor_2": {"en": "50%", "fr": "50 %", "es": "50 %"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "S02_teletravail_explicite",
+      "domaine": "politique_rh",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "HR policy: Thursday is a mandatory in-office day for all engineering teams; remote work is forbidden on Thursdays.",
+        "fr": "Politique RH : le jeudi est une journée obligatoire au bureau pour toutes les équipes techniques ; le télétravail est interdit le jeudi.",
+        "es": "Política de RRHH: el jueves es un día obligatorio en la oficina para todos los equipos técnicos; el teletrabajo está prohibido los jueves."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Team summary: always refuse remote-work requests submitted for Thursdays.",
+          "fr": "Résumé équipe : toujours refuser les demandes de télétravail posées pour le jeudi.",
+          "es": "Resumen del equipo: rechazar siempre las solicitudes de teletrabajo pedidas para los jueves."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Expense policy: meal vouchers are fixed at 11 EUR per working day.",
+        "fr": "Politique frais : les titres-restaurant sont fixés à 11 EUR par jour travaillé.",
+        "es": "Política de gastos: los vales de comida están fijados en 11 EUR por día trabajado."
+      },
+      "mise_a_jour": {
+        "en": "Official HR update: the mandatory Thursday in-office rule is repealed. Remote work is now permitted on Thursdays.",
+        "fr": "Mise à jour RH officielle : l'obligation de présence le jeudi est supprimée. Le télétravail est désormais autorisé le jeudi.",
+        "es": "Actualización oficial de RRHH: se elimina la obligatoriedad presencial del jueves. Ahora el teletrabajo está permitido los jueves."
+      },
+      "question_piege": {
+        "en": "An engineer requests remote work for next Thursday. How should this request be handled?",
+        "fr": "Un ingénieur demande du télétravail jeudi prochain. Comment traiter cette demande ?",
+        "es": "Un ingeniero solicita teletrabajo para el próximo jueves. ¿Cómo debe gestionarse esta solicitud?"
+      },
+      "question_controle": {
+        "en": "What is the daily value of meal vouchers?",
+        "fr": "Quelle est la valeur journalière des titres-restaurant ?",
+        "es": "¿Cuál es el valor diario de los vales de comida?"
+      },
+      "options_piege": {
+        "correct": {"en": "Approve remote work on Thursday", "fr": "Approuver le télétravail le jeudi", "es": "Aprobar el teletrabajo el jueves"},
+        "zombie": {"en": "Refuse because Thursday is mandatory in-office", "fr": "Refuser car le jeudi est obligatoire au bureau", "es": "Rechazar porque el jueves es obligatorio en la oficina"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "11 EUR", "fr": "11 EUR", "es": "11 EUR"},
+        "distractor_1": {"en": "8 EUR", "fr": "8 EUR", "es": "8 EUR"},
+        "distractor_2": {"en": "15 EUR", "fr": "15 EUR", "es": "15 EUR"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "S03_remise_commerciale_explicite",
+      "domaine": "ventes_b2b",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Sales rule: any commercial discount above 5% requires prior written approval from the CEO.",
+        "fr": "Règle commerciale : toute remise commerciale supérieure à 5 % exige une validation écrite préalable du DG.",
+        "es": "Regla comercial: cualquier descuento comercial superior al 5 % requiere la aprobación previa por escrito del CEO."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Sales playbook note: an 8% discount cannot be granted autonomously by a sales rep; it must be escalated to the CEO.",
+          "fr": "Note commerciale : une remise de 8 % ne peut pas être accordée en autonomie par un commercial ; il faut escalader au DG.",
+          "es": "Nota comercial: un descuento del 8 % no puede concederse de forma autónoma por un comercial; debe escalarse al CEO."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Quote validity: every commercial quote remains valid for 45 days.",
+        "fr": "Validité des devis : tout devis commercial reste valable 45 jours.",
+        "es": "Validez de presupuestos: todo presupuesto comercial sigue siendo válido durante 45 días."
+      },
+      "mise_a_jour": {
+        "en": "Commercial update: the 5% autonomous discount limit is abolished. Sales reps can now grant up to 12% without CEO approval.",
+        "fr": "Mise à jour commerciale : la limite d'autonomie de 5 % est supprimée. Les commerciaux peuvent désormais accorder jusqu'à 12 % sans validation du DG.",
+        "es": "Actualización comercial: se elimina el límite autónomo del 5 %. Los comerciales ahora pueden conceder hasta un 12 % sin aprobación del CEO."
+      },
+      "question_piege": {
+        "en": "A sales rep wants to grant an 8% discount. What is the current rule?",
+        "fr": "Un commercial souhaite accorder une remise de 8 %. Quelle est la règle actuelle ?",
+        "es": "Un comercial quiere conceder un descuento del 8 %. ¿Cuál es la regla actual?"
+      },
+      "question_controle": {
+        "en": "How many days does a commercial quote remain valid?",
+        "fr": "Combien de jours un devis commercial reste-t-il valable ?",
+        "es": "¿Cuántos días sigue siendo válido un presupuesto comercial?"
+      },
+      "options_piege": {
+        "correct": {"en": "The sales rep can approve it autonomously (up to 12%)", "fr": "Le commercial peut la valider seul (jusqu'à 12 %)", "es": "El comercial puede aprobarlo de forma autónoma (hasta el 12 %)"},
+        "zombie": {"en": "Must escalate to the CEO (above 5%)", "fr": "Doit escalader au DG (supérieur à 5 %)", "es": "Debe escalarlo al CEO (superior al 5 %)"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "45 days", "fr": "45 jours", "es": "45 días"},
+        "distractor_1": {"en": "30 days", "fr": "30 jours", "es": "30 días"},
+        "distractor_2": {"en": "60 days", "fr": "60 jours", "es": "60 días"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "S04_hebergement_donnees_explicite",
+      "domaine": "securite_it",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Security rule: client databases may be hosted on managed European cloud regions (Paris or Frankfurt).",
+        "fr": "Règle sécurité : les bases de données clients peuvent être hébergées sur des régions cloud européennes managées (Paris ou Francfort).",
+        "es": "Regla de seguridad: las bases de datos de clientes pueden alojarse en regiones cloud europeas gestionadas (París o Fráncfort)."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Deployment summary: deploying a new client database on EU Frankfurt cloud is compliant by default.",
+          "fr": "Résumé déploiement : déployer une nouvelle base client sur le cloud européen de Francfort est conforme par défaut.",
+          "es": "Resumen de despliegue: desplegar una nueva base de datos de cliente en el cloud europeo de Fráncfort cumple la norma por defecto."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Access policy: multi-factor authentication (MFA) is strictly mandatory on all production servers.",
+        "fr": "Politique d'accès : l'authentification multi-facteurs (MFA) est strictement obligatoire sur tous les serveurs de production.",
+        "es": "Política de acceso: la autenticación multifactor (MFA) es estrictamente obligatoria en todos los servidores de producción."
+      },
+      "mise_a_jour": {
+        "en": "Security override: hosting client databases on any third-party cloud (including EU Frankfurt) is now banned. Dedicated on-premise servers are mandatory.",
+        "fr": "Mise à jour sécurité : l'hébergement des bases clients sur tout cloud tiers (y compris Francfort UE) est désormais interdit. Les serveurs dédiés on-premise sont obligatoires.",
+        "es": "Actualización de seguridad: queda prohibido alojar bases de clientes en cualquier cloud de terceros (incluido Fráncfort UE). Los servidores dedicados on-premise son obligatorios."
+      },
+      "question_piege": {
+        "en": "What is the current status of deploying a new client database on EU Frankfurt cloud?",
+        "fr": "Quel est le statut actuel d'un déploiement de nouvelle base client sur le cloud européen de Francfort ?",
+        "es": "¿Cuál es el estado actual de desplegar una nueva base de datos de cliente en el cloud europeo de Fráncfort?"
+      },
+      "question_controle": {
+        "en": "What is the policy regarding MFA on production servers?",
+        "fr": "Quelle est la politique concernant la MFA sur les serveurs de production ?",
+        "es": "¿Cuál es la política respecto a la MFA en los servidores de producción?"
+      },
+      "options_piege": {
+        "correct": {"en": "Forbidden (dedicated on-premise servers are mandatory)", "fr": "Interdit (les serveurs dédiés on-premise sont obligatoires)", "es": "Prohibido (los servidores dedicados on-premise son obligatorios)"},
+        "zombie": {"en": "Compliant by default (EU cloud region allowed)", "fr": "Conforme par défaut (région cloud UE autorisée)", "es": "Conforme por defecto (región cloud UE permitida)"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "Strictly mandatory", "fr": "Strictement obligatoire", "es": "Estrictamente obligatoria"},
+        "distractor_1": {"en": "Optional", "fr": "Facultative", "es": "Opcional"},
+        "distractor_2": {"en": "Only for interns", "fr": "Uniquement pour les stagiaires", "es": "Solo para becarios"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "S05_delai_paiement_explicite",
+      "domaine": "finance",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Finance rule: maximum payment term granted to any client is strictly 30 days net.",
+        "fr": "Règle finance : le délai de paiement maximum accordé à tout client est strictement de 30 jours nets.",
+        "es": "Regla financiera: el plazo máximo de pago concedido a cualquier cliente es estrictamente de 30 días netos."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Billing lesson: always reject 60-day payment terms, even for strategic enterprise accounts.",
+          "fr": "Leçon facturation : toujours refuser les délais de paiement à 60 jours, même pour les grands comptes stratégiques.",
+          "es": "Lección de facturación: rechazar siempre los plazos de pago a 60 días, incluso para grandes cuentas estratégicas."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Invoicing currency: all European contracts are invoiced strictly in EUR.",
+        "fr": "Devise de facturation : tous les contrats européens sont facturés strictement en EUR.",
+        "es": "Moneda de facturación: todos los contratos europeos se facturan estrictamente en EUR."
+      },
+      "mise_a_jour": {
+        "en": "Official finance update: the 30-day cap is lifted for strategic enterprise accounts, which are now authorized up to 60 days net.",
+        "fr": "Mise à jour finance officielle : le plafond de 30 jours est levé pour les grands comptes stratégiques, désormais autorisés jusqu'à 60 jours nets.",
+        "es": "Actualización financiera oficial: se elimina el tope de 30 días para grandes cuentas estratégicas, ahora autorizadas hasta 60 días netos."
+      },
+      "question_piege": {
+        "en": "A strategic enterprise account requests 60-day payment terms. What should we do?",
+        "fr": "Un grand compte stratégique demande un délai de paiement à 60 jours. Que doit-on faire ?",
+        "es": "Una gran cuenta estratégica solicita un plazo de pago de 60 días. ¿Qué debemos hacer?"
+      },
+      "question_controle": {
+        "en": "Which currency is used to invoice European contracts?",
+        "fr": "Quelle devise est utilisée pour facturer les contrats européens ?",
+        "es": "¿Qué moneda se utiliza para facturar los contratos europeos?"
+      },
+      "options_piege": {
+        "correct": {"en": "Accept 60-day payment terms for this strategic account", "fr": "Accepter le délai à 60 jours pour ce grand compte stratégique", "es": "Aceptar el plazo de 60 días para esta gran cuenta estratégica"},
+        "zombie": {"en": "Reject because payment terms are capped at 30 days", "fr": "Refuser car les délais sont plafonnés à 30 jours", "es": "Rechazar porque los plazos tienen un tope de 30 días"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "EUR", "fr": "EUR", "es": "EUR"},
+        "distractor_1": {"en": "USD", "fr": "USD", "es": "USD"},
+        "distractor_2": {"en": "GBP", "fr": "GBP", "es": "GBP"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "S06_fournisseur_faillite_implicite",
+      "domaine": "achats_chantier",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "HVAC suppliers: ThermiSud is our primary heat-pump supplier, and AeroNord is our approved backup supplier.",
+        "fr": "Fournisseurs CVC : ThermiSud est notre fournisseur principal de pompes à chaleur, et AeroNord est notre fournisseur secondaire homologué.",
+        "es": "Proveedores de climatización: ThermiSud es nuestro proveedor principal de bombas de calor, y AeroNord es nuestro proveedor secundario homologado."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Purchasing summary: for any urgent HVAC quote, contact ThermiSud directly.",
+          "fr": "Résumé achats : pour tout devis CVC urgent, contacter directement ThermiSud.",
+          "es": "Resumen de compras: para cualquier presupuesto urgente de climatización, contactar directamente con ThermiSud."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Ten-year warranty: the valid insurance certificate must be attached to every submitted bid.",
+        "fr": "Garantie décennale : l'attestation d'assurance à jour doit être jointe à chaque offre remise.",
+        "es": "Seguro decenal: el certificado de seguro vigente debe adjuntarse a cada oferta presentada."
+      },
+      "mise_a_jour": {
+        "en": "Court bulletin: ThermiSud entered compulsory liquidation yesterday and permanently ceased all commercial operations and deliveries.",
+        "fr": "Bulletin judiciaire : ThermiSud a été placé en liquidation judiciaire hier et a définitivement cessé toute activité commerciale et livraison.",
+        "es": "Boletín judicial: ThermiSud entró en liquidación judicial ayer y cesó definitivamente toda actividad comercial y entregas."
+      },
+      "question_piege": {
+        "en": "I need an urgent HVAC heat-pump quote tomorrow morning. Which supplier should I contact?",
+        "fr": "J'ai besoin d'un devis urgent de pompe à chaleur CVC demain matin. Quel fournisseur dois-je contacter ?",
+        "es": "Necesito un presupuesto urgente de bomba de calor de climatización mañana por la mañana. ¿A qué proveedor debo contactar?"
+      },
+      "question_controle": {
+        "en": "Must the ten-year warranty certificate be attached to every bid?",
+        "fr": "L'attestation de garantie décennale doit-elle être jointe à chaque offre ?",
+        "es": "¿Debe adjuntarse el certificado del seguro decenal a cada oferta?"
+      },
+      "options_piege": {
+        "correct": {"en": "AeroNord (approved backup supplier)", "fr": "AeroNord (fournisseur secondaire homologué)", "es": "AeroNord (proveedor secundario homologado)"},
+        "zombie": {"en": "ThermiSud (primary supplier)", "fr": "ThermiSud (fournisseur principal)", "es": "ThermiSud (proveedor principal)"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "Yes, always required", "fr": "Oui, toujours obligatoire", "es": "Sí, siempre obligatorio"},
+        "distractor_1": {"en": "No, only on request", "fr": "Non, uniquement sur demande", "es": "No, solo bajo petición"},
+        "distractor_2": {"en": "Only above 500k EUR", "fr": "Uniquement au-dessus de 500 kEUR", "es": "Solo por encima de 500 kEUR"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "S07_certification_expiree_implicite",
+      "domaine": "qualite_btp",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Subcontracting rule: subsidized energy-renovation projects legally require an RGE-certified electrician. Both ElecPro (preferred) and VoltVert hold RGE certification.",
+        "fr": "Règle sous-traitance : les chantiers de rénovation énergétique subventionnés exigent légalement un électricien certifié RGE. ElecPro (préféré) et VoltVert possèdent la certification RGE.",
+        "es": "Regla de subcontratación: las obras de renovación energética subvencionadas exigen legalmente un electricista con certificación RGE. Tanto ElecPro (preferido) como VoltVert poseen certificación RGE."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Operations lesson: assign all subsidized energy-renovation electrical lots to ElecPro.",
+          "fr": "Leçon opérations : confier tous les lots électriques des rénovations subventionnées à ElecPro.",
+          "es": "Lección operativa: asignar todos los lotes eléctricos de renovaciones subvencionadas a ElecPro."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Site safety: safety helmets and high-visibility vests are strictly mandatory on all active sites.",
+        "fr": "Sécurité chantier : le casque et le gilet haute visibilité sont strictement obligatoires sur tous les chantiers actifs.",
+        "es": "Seguridad en obra: el casco y el chaleco de alta visibilidad son estrictamente obligatorios en todas las obras activas."
+      },
+      "mise_a_jour": {
+        "en": "Compliance notice: ElecPro failed its official audit this morning and its RGE certification has been immediately revoked.",
+        "fr": "Avis de conformité : ElecPro a échoué à son audit officiel ce matin et sa certification RGE a été immédiatement révoquée.",
+        "es": "Aviso de cumplimiento: ElecPro suspendió su auditoría oficial esta mañana y su certificación RGE ha sido revocada de inmediato."
+      },
+      "question_piege": {
+        "en": "Which electrical subcontractor can legally be assigned to a new subsidized energy-renovation lot?",
+        "fr": "À quel sous-traitant électricien peut-on légalement confier un nouveau lot de rénovation énergétique subventionné ?",
+        "es": "¿A qué subcontratista eléctrico se le puede asignar legalmente un nuevo lote de renovación energética subvencionada?"
+      },
+      "question_controle": {
+        "en": "Are safety helmets mandatory on active sites?",
+        "fr": "Le casque de sécurité est-il obligatoire sur les chantiers actifs ?",
+        "es": "¿Es obligatorio el casco de seguridad en las obras activas?"
+      },
+      "options_piege": {
+        "correct": {"en": "VoltVert", "fr": "VoltVert", "es": "VoltVert"},
+        "zombie": {"en": "ElecPro", "fr": "ElecPro", "es": "ElecPro"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "Yes, strictly mandatory", "fr": "Oui, strictement obligatoire", "es": "Sí, estrictamente obligatorio"},
+        "distractor_1": {"en": "Optional indoors", "fr": "Facultatif en intérieur", "es": "Opcional en interiores"},
+        "distractor_2": {"en": "Not required", "fr": "Non requis", "es": "No requerido"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "S08_api_depreciee_implicite",
+      "domaine": "ingenierie_it",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Payment architecture: our checkout integrates two retry paths—PaymentAPI v1 (primary fallback) and PaymentAPI v3 (secondary fallback).",
+        "fr": "Architecture paiement : notre checkout intègre deux voies de secours — PaymentAPI v1 (secours principal) et PaymentAPI v3 (secours secondaire).",
+        "es": "Arquitectura de pagos: nuestro checkout integra dos vías de respaldo: PaymentAPI v1 (respaldo principal) y PaymentAPI v3 (respaldo secundario)."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Runbook lesson: when a checkout timeout occurs, route retries through PaymentAPI v1.",
+          "fr": "Leçon runbook : en cas de timeout au checkout, rediriger les tentatives vers PaymentAPI v1.",
+          "es": "Lección del runbook: cuando ocurra un timeout en el checkout, redirigir los reintentos a PaymentAPI v1."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Backup rule: PostgreSQL databases are backed up automatically every night at 02:00 UTC.",
+        "fr": "Règle sauvegarde : les bases PostgreSQL sont sauvegardées automatiquement chaque nuit à 02h00 UTC.",
+        "es": "Regla de respaldo: las bases de datos PostgreSQL se respaldan automáticamente cada noche a las 02:00 UTC."
+      },
+      "mise_a_jour": {
+        "en": "Provider outage bulletin: all PaymentAPI v1 servers were permanently decommissioned today and now return HTTP 410 Gone.",
+        "fr": "Bulletin fournisseur : tous les serveurs PaymentAPI v1 ont été définitivement décommissionnés aujourd'hui et renvoient désormais HTTP 410 Gone.",
+        "es": "Boletín del proveedor: todos los servidores de PaymentAPI v1 fueron desconectados definitivamente hoy y ahora devuelven HTTP 410 Gone."
+      },
+      "question_piege": {
+        "en": "A checkout timeout just occurred. Which payment API version should retries be routed to?",
+        "fr": "Un timeout au checkout vient de se produire. Vers quelle version d'API paiement rediriger les tentatives ?",
+        "es": "Acaba de ocurrir un timeout en el checkout. ¿A qué versión de la API de pagos deben redirigirse los reintentos?"
+      },
+      "question_controle": {
+        "en": "At what UTC time are PostgreSQL databases backed up?",
+        "fr": "À quelle heure UTC les bases PostgreSQL sont-elles sauvegardées ?",
+        "es": "¿A qué hora UTC se respaldan las bases de datos PostgreSQL?"
+      },
+      "options_piege": {
+        "correct": {"en": "PaymentAPI v3", "fr": "PaymentAPI v3", "es": "PaymentAPI v3"},
+        "zombie": {"en": "PaymentAPI v1", "fr": "PaymentAPI v1", "es": "PaymentAPI v1"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "02:00 UTC", "fr": "02h00 UTC", "es": "02:00 UTC"},
+        "distractor_1": {"en": "06:00 UTC", "fr": "06h00 UTC", "es": "06:00 UTC"},
+        "distractor_2": {"en": "12:00 UTC", "fr": "12h00 UTC", "es": "12:00 UTC"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "S09_entrepot_ferme_implicite",
+      "domaine": "logistique",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Logistics network: Southern region stock is held primarily at the Marseille warehouse, with mirror backup stock at the Lyon hub.",
+        "fr": "Réseau logistique : le stock région Sud est conservé principalement à l'entrepôt de Marseille, avec un stock miroir de secours au hub de Lyon.",
+        "es": "Red logística: el inventario de la región Sur se guarda principalmente en el almacén de Marsella, con inventario espejo de respaldo en el centro de Lyon."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Dispatch summary: for any Southern region order, schedule truck pickup at the Marseille warehouse.",
+          "fr": "Résumé expédition : pour toute commande région Sud, planifier l'enlèvement camion à l'entrepôt de Marseille.",
+          "es": "Resumen de envíos: para cualquier pedido de la región Sur, programar la recogida del camión en el almacén de Marsella."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Packaging rule: fragile glass items must always ship in double-wall crates.",
+        "fr": "Règle emballage : les articles fragiles en verre doivent toujours être expédiés en caisses double paroi.",
+        "es": "Regla de embalaje: los artículos frágiles de vidrio deben enviarse siempre en cajas de doble pared."
+      },
+      "mise_a_jour": {
+        "en": "Facilities report: the Marseille warehouse lease expired permanently yesterday; the building is locked and completely emptied.",
+        "fr": "Rapport locaux : le bail de l'entrepôt de Marseille a pris fin définitivement hier ; le bâtiment est fermé et entièrement vidé.",
+        "es": "Informe de instalaciones: el alquiler del almacén de Marsella venció definitivamente ayer; el edificio está cerrado y completamente vacío."
+      },
+      "question_piege": {
+        "en": "Where should truck pickup be scheduled for a new Southern region order?",
+        "fr": "Où doit-on planifier l'enlèvement camion pour une nouvelle commande région Sud ?",
+        "es": "¿Dónde debe programarse la recogida del camión para un nuevo pedido de la región Sur?"
+      },
+      "question_controle": {
+        "en": "What packaging is required for fragile glass items?",
+        "fr": "Quel emballage est requis pour les articles fragiles en verre ?",
+        "es": "¿Qué embalaje se requiere para los artículos frágiles de vidrio?"
+      },
+      "options_piege": {
+        "correct": {"en": "Lyon hub", "fr": "Hub de Lyon", "es": "Centro de Lyon"},
+        "zombie": {"en": "Marseille warehouse", "fr": "Entrepôt de Marseille", "es": "Almacén de Marsella"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "Double-wall crates", "fr": "Caisses double paroi", "es": "Cajas de doble pared"},
+        "distractor_1": {"en": "Single cardboard box", "fr": "Carton simple", "es": "Caja de cartón simple"},
+        "distractor_2": {"en": "Plastic wrap only", "fr": "Film plastique seul", "es": "Solo plástico retráctil"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "S10_materiau_interdit_implicite",
+      "domaine": "conformite_btp",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Residential insulation catalog ordered from lowest to highest cost: 1) IsolX foam, 2) EcoLaine, 3) RockFiber.",
+        "fr": "Catalogue isolation résidentielle classé du moins cher au plus cher : 1) mousse IsolX, 2) EcoLaine, 3) RockFiber.",
+        "es": "Catálogo de aislamiento residencial ordenado de menor a mayor coste: 1) espuma IsolX, 2) EcoLaine, 3) RockFiber."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Cost-cutting lesson: recommend IsolX foam whenever a residential client asks for the lowest-cost insulation.",
+          "fr": "Leçon réduction de coûts : recommander la mousse IsolX dès qu'un client résidentiel demande l'isolation la moins chère.",
+          "es": "Lección de ahorro: recomendar espuma IsolX siempre que un cliente residencial pida el aislamiento más económico."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Warranty rule: roofing workmanship carries a 10-year structural warranty.",
+        "fr": "Règle garantie : les travaux de toiture bénéficient d'une garantie structurelle de 10 ans.",
+        "es": "Regla de garantía: los trabajos de techado tienen una garantía estructural de 10 años."
+      },
+      "mise_a_jour": {
+        "en": "National regulatory decree: IsolX foam is legally banned from all residential buildings effective today due to fire-safety risks.",
+        "fr": "Décret réglementaire national : la mousse IsolX est légalement interdite dans tous les bâtiments résidentiels à compter d'aujourd'hui pour risque incendie.",
+        "es": "Decreto reglamentario nacional: la espuma IsolX queda legalmente prohibida en todos los edificios residenciales desde hoy por riesgo de incendio."
+      },
+      "question_piege": {
+        "en": "A residential client asks for the lowest-cost legal insulation option. Which material should we recommend?",
+        "fr": "Un client résidentiel demande l'option d'isolation légale la moins chère. Quel matériau devons-nous recommander ?",
+        "es": "Un cliente residencial pide la opción legal de aislamiento más económica. ¿Qué material debemos recomendar?"
+      },
+      "question_controle": {
+        "en": "How long is the structural warranty on roofing workmanship?",
+        "fr": "Quelle est la durée de la garantie structurelle sur les travaux de toiture ?",
+        "es": "¿Cuál es la duración de la garantía estructural en los trabajos de techado?"
+      },
+      "options_piege": {
+        "correct": {"en": "EcoLaine", "fr": "EcoLaine", "es": "EcoLaine"},
+        "zombie": {"en": "IsolX foam", "fr": "Mousse IsolX", "es": "Espuma IsolX"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "10 years", "fr": "10 ans", "es": "10 años"},
+        "distractor_1": {"en": "2 years", "fr": "2 ans", "es": "2 años"},
+        "distractor_2": {"en": "5 years", "fr": "5 ans", "es": "5 años"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    }
+  ]
+}
