@@ -1,5 +1,9 @@
-"""Adaptateur Mem0 configuré avec le MÊME SLM et le MÊME embedder multilingue,
-avec dimension vectorielle explicite et isolation complète du store Qdrant par essai."""
+"""Adaptateur Mem0 configuré avec le MÊME SLM et le MÊME embedder multilingue.
+
+Initialise une SEULE instance Mem0 par run (évite le verrou Qdrant interne sur
+`~/.mem0/migrations_qdrant` et le rechargement répété de l'embedder), et isole
+chaque essai via un `user_id` unique par `reset()`.
+"""
 from __future__ import annotations
 
 import shutil
@@ -24,7 +28,8 @@ class Mem0MemoryAdapter:
     slm_base_url: str
     slm_api_key: str
     embed_model: str
-    user_id: str = "pilot_bench"
+    user_id: str = "pilot_bench_0"
+    _trial_idx: int = field(default=0, init=False, repr=False)
     _mem: object | None = field(default=None, init=False, repr=False)
     _qdrant_dir: str | None = field(default=None, init=False, repr=False)
 
@@ -42,10 +47,11 @@ class Mem0MemoryAdapter:
             shutil.rmtree(self._qdrant_dir, ignore_errors=True)
         self._qdrant_dir = None
 
-    def _init_mem0(self):
+    def _ensure_init(self) -> None:
+        if self._mem is not None:
+            return
         from mem0 import Memory
 
-        self._cleanup_dir()
         self._qdrant_dir = tempfile.mkdtemp(prefix="mem0_qdrant_")
         dims = _infer_embed_dims(self.embed_model)
         config = {
@@ -78,11 +84,12 @@ class Mem0MemoryAdapter:
         self._mem = Memory.from_config(config)
 
     def reset(self) -> None:
-        self._init_mem0()
+        self._ensure_init()
+        self._trial_idx += 1
+        self.user_id = f"pilot_bench_t{self._trial_idx}"
 
     def add(self, doc_id: str, text: str) -> None:
-        if self._mem is None:
-            self._init_mem0()
+        self._ensure_init()
         self._mem.add(text, user_id=self.user_id, metadata={"source_doc_id": doc_id})
 
     def dump(self) -> list[ItemMemoire]:
