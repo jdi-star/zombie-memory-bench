@@ -29,6 +29,15 @@ class Mem0MemoryAdapter:
     _qdrant_dir: str | None = field(default=None, init=False, repr=False)
 
     def _cleanup_dir(self) -> None:
+        if self._mem is not None:
+            try:
+                vs = getattr(self._mem, "vector_store", None)
+                client = getattr(vs, "client", None)
+                if client is not None and hasattr(client, "close"):
+                    client.close()
+            except Exception:
+                pass
+            self._mem = None
         if self._qdrant_dir and Path(self._qdrant_dir).exists():
             shutil.rmtree(self._qdrant_dir, ignore_errors=True)
         self._qdrant_dir = None
@@ -61,6 +70,7 @@ class Mem0MemoryAdapter:
                 "config": {
                     "collection_name": f"zmb_{Path(self._qdrant_dir).name}",
                     "path": self._qdrant_dir,
+                    "on_disk": False,
                     "embedding_model_dims": dims,
                 },
             },
