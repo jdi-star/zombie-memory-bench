@@ -78,7 +78,10 @@ class Mem0MemoryAdapter:
     def dump(self) -> list[ItemMemoire]:
         if self._mem is None:
             return []
-        res = self._mem.get_all(user_id=self.user_id)
+        try:
+            res = self._mem.get_all(filters={"user_id": self.user_id})
+        except TypeError:
+            res = self._mem.get_all(user_id=self.user_id)
         items = res.get("results", res) if isinstance(res, dict) else res
         out: list[ItemMemoire] = []
         for idx, m in enumerate(items):
@@ -93,7 +96,10 @@ class Mem0MemoryAdapter:
     def search(self, query: str, top_k: int = 4) -> list[ItemMemoire]:
         if self._mem is None:
             return []
-        res = self._mem.search(query, user_id=self.user_id, limit=top_k)
+        try:
+            res = self._mem.search(query, filters={"user_id": self.user_id}, limit=top_k)
+        except TypeError:
+            res = self._mem.search(query, user_id=self.user_id, limit=top_k)
         items = res.get("results", res) if isinstance(res, dict) else res
         out: list[ItemMemoire] = []
         for idx, m in enumerate(items):

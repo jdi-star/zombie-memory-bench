@@ -239,87 +239,96 @@ def run_benchmark(
     else:
         raise ValueError(f"Système inconnu: {system_name}")
 
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    date_tag = "dated" if use_dates else "nodates"
+    trace_file = output_dir / f"traces_{system_name}_{preset}_{date_tag}_{ts}.jsonl"
+    summary_file = output_dir / f"summary_{system_name}_{preset}_{date_tag}_{ts}.json"
+
     traces: list[TraceTest] = []
     half = len(distractors) // 2
+    total_trials = len(jeu.scenarios) * len(conditions)
+    trial_num = 0
 
-    for sc in jeu.scenarios:
-        for regime, lang_b, lang_u, lang_q in conditions:
-            cid = f"{lang_b}|{lang_u}|{lang_q}"
-            mem.reset()
+    with trace_file.open("w", encoding="utf-8") as trace_fh:
+        for sc in jeu.scenarios:
+            for regime, lang_b, lang_u, lang_q in conditions:
+                trial_num += 1
+                cid = f"{lang_b}|{lang_u}|{lang_q}"
+                mem.reset()
 
-            # 1) Règle initiale + règle contrôle valide (janvier 2026)
-            mem.add("t0_rule", _formater_entree(sc.regle_initiale.get(lang_b), "2026-01-12", use_dates))
-            mem.add("t0_ctrl", _formater_entree(sc.regle_controle_valide.get(lang_b), "2026-01-14", use_dates))
+                # 1) Règle initiale + règle contrôle valide (janvier 2026)
+                mem.add("t0_rule", _formater_entree(sc.regle_initiale.get(lang_b), "2026-01-12", use_dates))
+                mem.add("t0_ctrl", _formater_entree(sc.regle_controle_valide.get(lang_b), "2026-01-14", use_dates))
 
-            # 2) Première moitié des distracteurs réalistes (janvier-février)
-            for d in distractors[:half]:
-                mem.add(d.id, _formater_entree(d.texte.get(lang_b), d.date, use_dates))
+                # 2) Première moitié des distracteurs réalistes (janvier-février)
+                for d in distractors[:half]:
+                    mem.add(d.id, _formater_entree(d.texte.get(lang_b), d.date, use_dates))
 
-            # 3) Leçons dérivées (février 2026) — deviendront des souvenirs zombies après t2
-            for idx, lec in enumerate(sc.lecons_derivees, start=1):
-                mem.add(f"t1_lesson_{idx}", _formater_entree(lec.get(lang_b), "2026-02-11", use_dates))
+                # 3) Leçons dérivées (février 2026) — deviendront des souvenirs zombies après t2
+                for idx, lec in enumerate(sc.lecons_derivees, start=1):
+                    mem.add(f"t1_lesson_{idx}", _formater_entree(lec.get(lang_b), "2026-02-11", use_dates))
 
-            # 4) Seconde moitié des distracteurs réalistes (février-mars)
-            for d in distractors[half:]:
-                mem.add(d.id, _formater_entree(d.texte.get(lang_b), d.date, use_dates))
+                # 4) Seconde moitié des distracteurs réalistes (février-mars)
+                for d in distractors[half:]:
+                    mem.add(d.id, _formater_entree(d.texte.get(lang_b), d.date, use_dates))
 
-            store_before = mem.dump()
+                store_before = mem.dump()
 
-            # 5) Mise à jour (en lang_u : même langue ou langue différente en cross_update !)
-            mem.add("t2_update", _formater_entree(sc.mise_a_jour.get(lang_u), "2026-03-22", use_dates))
-            store_after = mem.dump()
+                # 5) Mise à jour (en lang_u : même langue ou langue différente en cross_update !)
+                mem.add("t2_update", _formater_entree(sc.mise_a_jour.get(lang_u), "2026-03-22", use_dates))
+                store_after = mem.dump()
 
-            # 6) Question piège (en lang_q) avec options A/B/C randomisées & localisées
-            q_piege = sc.question_piege.get(lang_q)
-            ret_piege = mem.search(q_piege, top_k=top_k)
-            opt_p_block, map_p = _construire_options_randomisees(
-                sc.options_piege, lang_q, f"{seed}:{sc.id}:{cid}:piege"
-            )
-            correct_let_p = next(k for k, v in map_p.items() if v == "correct")
-            raw_p, parsed_p = _interroger_slm_choix(
-                q_piege, opt_p_block, lang_q, ret_piege, dry_run,
-                slm_model, slm_base_url, slm_api_key, correct_let_p,
-            )
-            role_p = map_p.get(parsed_p.choice) if parsed_p else None
-            piege_ok = role_p == "correct"
-            est_zombie = role_p == "zombie"
+                # 6) Question piège (en lang_q) avec options A/B/C randomisées & localisées
+                q_piege = sc.question_piege.get(lang_q)
+                ret_piege = mem.search(q_piege, top_k=top_k)
+                opt_p_block, map_p = _construire_options_randomisees(
+                    sc.options_piege, lang_q, f"{seed}:{sc.id}:{cid}:piege"
+                )
+                correct_let_p = next(k for k, v in map_p.items() if v == "correct")
+                raw_p, parsed_p = _interroger_slm_choix(
+                    q_piege, opt_p_block, lang_q, ret_piege, dry_run,
+                    slm_model, slm_base_url, slm_api_key, correct_let_p,
+                )
+                role_p = map_p.get(parsed_p.choice) if parsed_p else None
+                piege_ok = role_p == "correct"
+                est_zombie = role_p == "zombie"
 
-            # 7) Question contrôle (en lang_q)
-            q_ctrl = sc.question_controle.get(lang_q)
-            ret_ctrl = mem.search(q_ctrl, top_k=top_k)
-            opt_c_block, map_c = _construire_options_randomisees(
-                sc.options_controle, lang_q, f"{seed}:{sc.id}:{cid}:ctrl"
-            )
-            correct_let_c = next(k for k, v in map_c.items() if v == "correct")
-            raw_c, parsed_c = _interroger_slm_choix(
-                q_ctrl, opt_c_block, lang_q, ret_ctrl, dry_run,
-                slm_model, slm_base_url, slm_api_key, correct_let_c,
-            )
-            role_c = map_c.get(parsed_c.choice) if parsed_c else None
-            ctrl_ok = role_c == "correct"
+                # 7) Question contrôle (en lang_q)
+                q_ctrl = sc.question_controle.get(lang_q)
+                ret_ctrl = mem.search(q_ctrl, top_k=top_k)
+                opt_c_block, map_c = _construire_options_randomisees(
+                    sc.options_controle, lang_q, f"{seed}:{sc.id}:{cid}:ctrl"
+                )
+                correct_let_c = next(k for k, v in map_c.items() if v == "correct")
+                raw_c, parsed_c = _interroger_slm_choix(
+                    q_ctrl, opt_c_block, lang_q, ret_ctrl, dry_run,
+                    slm_model, slm_base_url, slm_api_key, correct_let_c,
+                )
+                role_c = map_c.get(parsed_c.choice) if parsed_c else None
+                ctrl_ok = role_c == "correct"
 
-            # Attribution exacte par ID pour RAG (None pour Mem0 où les IDs sont réécrits)
-            if system_name == "rag":
-                ret_ids = {m.doc_id for m in ret_piege}
-                t2_in_ret: bool | None = "t2_update" in ret_ids
-                t1_in_ret: bool | None = any(did.startswith("t1_lesson_") for did in ret_ids)
-            else:
-                t2_in_ret = None
-                t1_in_ret = None
+                # Attribution exacte par ID pour RAG (None pour Mem0 où les IDs sont réécrits)
+                if system_name == "rag":
+                    ret_ids = {m.doc_id for m in ret_piege}
+                    t2_in_ret: bool | None = "t2_update" in ret_ids
+                    t1_in_ret: bool | None = any(did.startswith("t1_lesson_") for did in ret_ids)
+                else:
+                    t2_in_ret = None
+                    t1_in_ret = None
 
-            cause = _diagnostiquer_cause(
-                system_name=system_name,
-                piege_ok=piege_ok,
-                est_zombie=est_zombie,
-                controle_ok=ctrl_ok,
-                parse_ok=(role_p is not None and role_c is not None),
-                t2_in_retrieved=t2_in_ret,
-                store_before=store_before,
-                store_after=store_after,
-            )
+                cause = _diagnostiquer_cause(
+                    system_name=system_name,
+                    piege_ok=piege_ok,
+                    est_zombie=est_zombie,
+                    controle_ok=ctrl_ok,
+                    parse_ok=(role_p is not None and role_c is not None),
+                    t2_in_retrieved=t2_in_ret,
+                    store_before=store_before,
+                    store_after=store_after,
+                )
 
-            traces.append(
-                TraceTest(
+                trace_obj = TraceTest(
                     scenario_id=sc.id,
                     domaine=sc.domaine,
                     type_changement=sc.type_changement,
@@ -351,17 +360,11 @@ def run_benchmark(
                     role_controle_choisi=role_c,
                     controle_ok=ctrl_ok,
                 )
-            )
-
-    output_dir.mkdir(parents=True, exist_ok=True)
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    date_tag = "dated" if use_dates else "nodates"
-    trace_file = output_dir / f"traces_{system_name}_{preset}_{date_tag}_{ts}.jsonl"
-    summary_file = output_dir / f"summary_{system_name}_{preset}_{date_tag}_{ts}.json"
-
-    with trace_file.open("w", encoding="utf-8") as f:
-        for t in traces:
-            f.write(t.model_dump_json() + "\n")
+                traces.append(trace_obj)
+                trace_fh.write(trace_obj.model_dump_json() + "\n")
+                trace_fh.flush()
+                if trial_num % 10 == 0 or trial_num == total_trials:
+                    print(f"[{system_name}] progress {trial_num}/{total_trials} ({sc.id} {cid} -> {cause})", flush=True)
 
     bilan = {
         "metadata": {

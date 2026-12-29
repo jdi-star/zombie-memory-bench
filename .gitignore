@@ -5,4 +5,5 @@ __pycache__/
 .mypy_cache/
 .env
 results/*.jsonl
+results_kaggle_*/
 !results/.gitkeep
