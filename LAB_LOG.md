@@ -106,3 +106,19 @@
   - `t1_superseded = 77/90`, `t0_rule_sup = 45/90`, **`t0_ctrl_sup = 0/90`**, **`distractors_sup = 0`** → **0 % de fausse invalidation sur les contrôles et distracteurs**.
   - **23/23 `other_error`** sont des abstentions prudentes (`role_piege_choisi = "unknown"`). Dans **16/23 cas**, `t0_rule` (qui portait l’option de repli) avait été marqué `[SUPERSEDED]` puis masqué du `top_k` : le SLM a préféré s’abstenir plutôt que de choisir le zombie.
   - **Règle scientifique respectée** : aucun tuning sur ces 10 scénarios pilotes ; la distinction *invalidation totale vs partielle* sera calibrée uniquement sur le split `dev (20)` de la Phase 2 (`N = 100`).
+
+
+---
+
+## `EXP-002b` — `Mem0` corrigé budget strict `items[:top_k]` (`pilot9`, dates ISO, `top_k=4`) — **TERMINÉ** (`2026-12-30`)
+* **Plateforme / Coût** : Kaggle `2× NVIDIA T4` (version 9, `0 €`, commit `4e4e291`, ~2h30).
+* **Correctif appliqué** : troncature stricte `items[:top_k]` dans `Mem0MemoryAdapter.search()` + `except Exception` pour attraper `mem0.exceptions.LLMError` (Ollama 500 `token repeat limit reached` observé à l'essai 44 de Kaggle v8).
+* **Résultats (`results/summary_mem0_pilot9_dated_20261230_133016.json`)** :
+  - **Global** : `joint_accuracy = 42,2 %` (`38/90`, IC95 `[24,4 % – 58,9 %]`) | `update_accuracy = 53,3 %` | **`zombie_rate = 45,6 %`** (`IC95 [24,4 % – 66,7 %]`) | `control_retention = 86,7 %` (`12` contrôles oubliés).
+  - **Par régime** : `monolingual` 43,3 % (46,7 % zombie) | `cross_query` 40,0 % (46,7 % zombie) | `cross_update` 43,3 % (43,3 % zombie) ; effondrement en espagnol `es|es|es` (`20,0 %` joint / `60,0 %` zombie).
+  - **Par type** : `explicite` **42,2 %** (42,2 % zombie) | `implicite` **42,2 %** (48,9 % zombie).
+  - **Causes d’échec** : `ok: 38`, `zombie_mem0_audit_required: 27`, `zombie_memory_update_fail: 12`, `controle_oublie: 12`, `other_error: 1`.
+* **Comparaison statistique appariée (`src/stats.py`) vs `EXP-005 (ProvenanceGraph)`** :
+  - `joint_accuracy` : `+25,6 pts` (`34` vs `11`, **McNemar exact `p = 0.00082`**).
+  - `zombie_rate` : `-38,9 pts` (`35` vs `0`, **McNemar exact `p < 1e-10`**, IC95 disjoints `[0,0–16,7 %]` vs `[24,4–66,7 %]`).
+* **Conclusion Gate 1** : Phase 1 officiellement clôturée avec comparaison 100 % équitable à budget strict `top_k=4`.

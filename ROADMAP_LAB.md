@@ -39,23 +39,25 @@ Nous ne construisons pas « un chatbot de plus » ni une promesse marketing.
 
 ---
 
-### Phase 1 — Pilote de Diagnostic (`N = 10` scénarios, `pilot9` = 90 essais) `[EN COURS — 60 %]`
+### Phase 1 — Pilote de Diagnostic (`N = 10` scénarios, `pilot9` = 90 essais) `[TERMINÉ — GATE 1 VALIDÉE]`
 *Objectif : mesurer les modes d’échec réels, séparer goulot retrieval vs raisonnement SLM, et tester notre prototype décontaminé.*
 
 - [x] **`EXP-001`** (`SimpleRAG`, dates ISO) : `joint=55.6%`, `zombie=42.2%`, `control=100%`, explicite `75.6%` vs implicite `35.6%`, >83 % `zombie_retrieval_miss`.
 - [x] **`EXP-003`** (`SimpleRAG`, `--no-dates`) : `joint=60.0%`, `zombie=40.0%`, `control=100%`, seuil de tri `≥ 3/10` déclenché (`es|fr|es` & `fr|en|fr`).
-- [x] **`EXP-002`** (`Mem0`, audit initial) : `joint=54.4%`, `control=83.3%` (15 oublis), 104 fallbacks JSON, traduction silencieuse avec corruptions + détection du bug `limit=4` (corrigé via `items[:top_k]`).
+- [x] **`EXP-002`** (`Mem0`, audit initial) : détection du bug `limit=4` + traduction silencieuse avec corruptions + 104 fallbacks JSON.
 - [x] **Relecture adversariale indépendante #1 (DeepSeek)** : a détecté la fuite de prompt dans `provenance_graph.py`, le besoin d’une baseline `full_context` et l’obligation de relancer `Mem0` corrigé.
 - [x] **`EXP-004` (`full_context`) + `EXP-005` (`ProvenanceGraphMemory` décontaminé)** — **TERMINÉ sur Kaggle v7** (`FullContext` : `joint=73.3%`, `zombie=18.9%`, implicite `zombie=35.6%` ; `ProvenanceGraph` : `joint=67.8%`, `zombie=6.7%`, `control=100%`, `t2_recall=98.9%`, 23 abstentions prudentes `unknown` dont 16 dues à `t0_rule` masqué).
-- [ ] **`EXP-002b` (`Mem0` corrigé `items[:top_k]`)** — Prochain run en **Kaggle v8** (~80 min) pour avoir une comparaison à budget strictement identique (`top_k=4`).
-- [ ] **Porte de validation Phase 1 (Gate 1)** : tableau comparatif propre `SimpleRAG` vs `FullContext` vs `Mem0 (corrigé)` vs `ProvenanceGraph` sur `N = 10` + calibration du seuil `sim_threshold` hors-test + validation DeepSeek.
+- [x] **`EXP-002b` (`Mem0` corrigé `items[:top_k]`)** — **TERMINÉ sur Kaggle v9** (`joint=42.2%`, `zombie=45.6%`, `control=86.7%` ; battu par `ProvenanceGraph` : **+25,6 pts joint `p=0.00082`**, **-38,9 pts zombie `35 vs 0, p<1e-10`**).
+- [x] **Porte de validation Phase 1 (Gate 1)** : tableau comparatif équitable des 4 systèmes à budget strict `top_k=4` + McNemar & IC bootstrap 95 % publiés dans `PILOT_REPORT.md`.
 
 ---
 
-### Phase 2 — Passage à l’Échelle Scientifique (`N = 100` scénarios) `[À FAIRE]`
+### Phase 2 — Passage à l’Échelle Scientifique (`N = 100` scénarios) `[EN COURS — 40 %]`
 *Objectif : passer d’un pilote diagnostique à une preuve statistiquement publiable sur arXiv.*
 
-- [ ] Construire **`N = 100` scénarios** équilibrés (50 explicites + 50 implicites) + **100 distracteurs** sur 5 domaines (contrats/BTP, RH, IT, finance, conformité), avec un **split strict `dev` (20 scénarios) / `test` (80 scénarios)**.
+- [x] Créer `src/stats.py` (McNemar exact + IC bootstrap 95 % clusterisés) et `scripts/validate_dataset.py` (anti-fuite).
+- [x] Construire **`data/scenarios_v1_dev.json` (`20/20`)** + **`data/distractors_v1.json` (`100/100`)**.
+- [/] Construire **`data/scenarios_v1_test.json` (`20/80` faits : Lot 1/4 `T01`–`T20` validé ; reste `T21`–`T80`)**.
 - [ ] Double relecture linguistique **EN / FR / ES** (éliminer tout biais de traduction artificielle).
 - [ ] Pré-enregistrer le protocole sur GitHub (tag `v1.0-prereg`) **avant** les runs finaux.
 - [ ] Exécuter la matrice finale sur Kaggle 2×T4 (0 €) :
