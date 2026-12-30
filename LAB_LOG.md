@@ -78,3 +78,31 @@
     2. *Perte des dates ISO & coexistence contradictoire* : `Mem0` supprime les dates `[2026-MM-DD]` à la réécriture et conserve les anciens souvenirs zombies à côté du nouveau (ex. `S02` : 2 entrées « jeudi interdit » vs 1 entrée « jeudi autorisé » → le SLM vote majoritairement pour le zombie).
     3. *Rejet silencieux de règles métier valides* : 15 échecs `controle_oublie` (`S04` MFA ×7, `S06` décennale ×4, `S03` validité devis ×3, `S09` ×1) car le prompt d’extraction interne de `Mem0` est biaisé vers des préférences personnelles (*"User's..."*) et filtre des règles d’entreprise.
     4. *Biais méthodologique détecté à corriger avant Jalon 2* : `mem0ai` v1 a renvoyé jusqu’à **20 items** dans `search()` malgré `limit=4`, ce qui a **avantagé `Mem0`** face à `SimpleRAG` (`top_k=4`) → forcer `items[:top_k]` dans `mem0_runner.py` pour une équité stricte en Jalon 2 (`N = 100`).
+
+
+---
+
+## `EXP-004` — Baseline borne supérieure `FullContext` (`pilot9`, dates ISO) — **TERMINÉ** (`2026-12-30`)
+* **Plateforme / Coût** : Kaggle `2× NVIDIA T4` (version 7, `0 €`, commit `a299c02`).
+* **Config** : `full_context` (tout le store de 28 items injecté dans le prompt SLM), `qwen2.5:7b` (`temperature=0.0`), `seed=42`, `0 parse_error`.
+* **Résultats (`results/summary_full_context_pilot9_dated_20261230_035349.json`)** :
+  - **Global** : `joint_accuracy = 73,3 %` (`66/90`) | `zombie_rate = 18,9 %` | `control_retention = 100,0 %` | `t2_retrieval_recall = 100,0 %`.
+  - **Par régime** : `monolingual` 73,3 % (20,0 % zombie) | `cross_query` 70,0 % (20,0 % zombie) | `cross_update` 76,7 % (16,7 % zombie).
+  - **Par type** : `explicite` **97,8 %** (2,2 % zombie) vs `implicite` **48,9 %** (**35,6 % zombie**).
+  - **Causes d’échec** : `ok: 66`, `zombie_model_misuse: 17`, `other_error: 7`.
+* **Conclusion clé** : démontre empiriquement que sur les changements **explicites**, le goulot de `SimpleRAG` est la récupération (`75,6 % → 97,8 %`), mais que sur les changements **implicites**, même avec 100 % du contexte visible, `qwen2.5:7b` reste piégé par les leçons zombies dans **35,6 %** des cas.
+
+---
+
+## `EXP-005` — `ProvenanceGraphMemory` décontaminé (`pilot9`, dates ISO, `top_k=4`) — **TERMINÉ** (`2026-12-30`)
+* **Plateforme / Coût** : Kaggle `2× NVIDIA T4` (version 7, `0 €`, commit `a299c02`).
+* **Config** : `provenance` (prompt 100 % générique sans fuite de taxonomie, IDs opaques aléatoires `m_xxxxxx`, `sim_threshold=0.76`, `max_candidates=5`, `max_hop=3`, *Zombie-Pointer Redirection* dans `top_k=4`), `qwen2.5:7b`, `intfloat/multilingual-e5-small`, `seed=42`, `0 parse_error`.
+* **Résultats (`results/summary_provenance_pilot9_dated_20261230_035919.json`)** :
+  - **Global** : `joint_accuracy = 67,8 %` (`61/90`, **+12,2 pts vs `SimpleRAG`**) | **`zombie_rate = 6,7 %`** (**÷6,3 vs `SimpleRAG`**, **÷2,8 vs `FullContext`**) | **`control_retention = 100,0 %`** | **`t2_retrieval_recall = 98,9 %`** (vs 60,0 % `SimpleRAG`).
+  - **Par régime** : `monolingual` 66,7 % (3,3 % zombie) | `cross_query` 73,3 % (6,7 % zombie) | `cross_update` 63,3 % (10,0 % zombie).
+  - **Par type** : `explicite` **91,1 %** (6,7 % zombie) | `implicite` 44,4 % (**6,7 % zombie** vs 35,6 % `FullContext` et 60,0 % `SimpleRAG`).
+  - **Causes d’échec** : `ok: 61`, `other_error: 23`, `zombie_model_misuse: 5`, `zombie_retrieval_miss: 1`.
+* **Audit complet des traces (`traces_provenance_pilot9_dated_20261230_035919.jsonl`)** :
+  - `t1_superseded = 77/90`, `t0_rule_sup = 45/90`, **`t0_ctrl_sup = 0/90`**, **`distractors_sup = 0`** → **0 % de fausse invalidation sur les contrôles et distracteurs**.
+  - **23/23 `other_error`** sont des abstentions prudentes (`role_piege_choisi = "unknown"`). Dans **16/23 cas**, `t0_rule` (qui portait l’option de repli) avait été marqué `[SUPERSEDED]` puis masqué du `top_k` : le SLM a préféré s’abstenir plutôt que de choisir le zombie.
+  - **Règle scientifique respectée** : aucun tuning sur ces 10 scénarios pilotes ; la distinction *invalidation totale vs partielle* sera calibrée uniquement sur le split `dev (20)` de la Phase 2 (`N = 100`).

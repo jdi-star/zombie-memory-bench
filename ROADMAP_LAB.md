@@ -1,82 +1,82 @@
-# Stratégie & Feuille de Route — Structure de Recherche (`Zombie Memory Bench`)
+# Feuille de Route Persistante & Cible d’Arrivée — `Zombie Memory Bench`
 
-> **Mode de fonctionnement** : mini-laboratoire de recherche appliquée (rigueur scientifique, pré-enregistrement des hypothèses, journal d’expériences versionné, 0 € d’infrastructure GPU grâce aux plateformes gratuites, publication arXiv + code open-source).
-
----
-
-## 1. Les 5 règles de fonctionnement de notre structure de recherche
-
-1. **Pré-enregistrement avant chaque expérience** : on écrit l’hypothèse, le protocole et le critère de succès *avant* de lancer un run (zéro ajustement opportuniste après avoir vu les résultats).
-2. **Journal de labo obligatoire (`LAB_LOG.md`)** : chaque expérience reçoit un identifiant (`EXP-001`, `EXP-002`…), son commit Git, sa graine (`seed=42`), les modèles exacts, la plateforme GPU, et ses chiffres bruts — **y compris les échecs**.
-3. **Reproductibilité 1-clic hors PC portable** : tout s’exécute sur **GPU cloud gratuit** (Kaggle / Colab) depuis un repo GitHub propre ; ton PC portable sert uniquement à concevoir, relire les traces et rédiger.
-4. **Revue adversariale systématique à chaque jalon** : aucun passage au jalon suivant sans critique dure des biais et des limites.
-5. **Communication X / LinkedIn uniquement sur preuves** : on ne publie jamais une promesse avant d’avoir les traces JSONL correspondantes dans `LAB_LOG.md`.
+> **Document maître du laboratoire** — À relire au début de chaque session pour garder le cap sans jamais se disperser.  
+> **Budget infra** : **0 €** (100 % exécuté sur Kaggle `2× NVIDIA T4` gratuits, 30 h/semaine).  
+> **Discipline** : pré-enregistrement avant chaque run, journal `LAB_LOG.md` honnête (succès + échecs), relecture adversariale par un modèle indépendant (**DeepSeek**) à chaque jalon.
 
 ---
 
-## 2. Infrastructure GPU Gratuite (0 € — vérifiée 2026)
+## 1. LA CIBLE D’ARRIVÉE (NORTH STAR) — Ce qu’on veut livrer au bout
 
-Ton PC portable n’a pas de GPU NVIDIA (`nvidia-smi` absent) : **on déporte 100 % des modèles et embeddings sur des GPU gratuits** :
+Nous ne construisons pas « un chatbot de plus » ni une promesse marketing.  
+**Notre cible d’arrivée exacte tient en 4 actifs concrets, vérifiables et durables :**
 
-| Plateforme | Matériel gratuit | Quota gratuit | Rôle exact dans notre labo |
-| :--- | :--- | :--- | :--- |
-| **Kaggle Notebooks** *(principal)* | **2× NVIDIA T4 (32 Go VRAM total)** | **~30 h / semaine** (sessions jusqu’à 12 h, mode arrière-plan *Save & Run All*) | **Moteur principal** : exécution complète de `SimpleRAG`, `Mem0`, `multilingual-e5-small` et d’un SLM 7B/8B (`Qwen2.5-7B-Instruct` 4-bit / vLLM). Requiert vérification SMS. |
-| **Google Colab** | **1× NVIDIA T4 (16 Go VRAM)** | Variable selon demande (timeout ~90 min inactif) | **Débogage rapide** : tests courts sur 1 ou 2 scénarios avant de lancer un batch sur Kaggle. |
-| **Lightning AI Studios** | **T4 (crédits gratuits mensuels)** | ~15–22 h / mois, disque persistant | **Backup / IDE cloud** si besoin d’un terminal Linux persistant pour développer un module. |
-| **Hugging Face ZeroGPU** | **RTX Pro 6000 Blackwell** (serverless) | ~5 min GPU actives/jour, jusqu’à 2 Spaces gratuits | **Vitrine finale (Jalon 4)** : héberger gratuitement la démo publique du banc d’essai / parseur. |
-
----
-
-## 3. Feuille de Route Scientifique (8 Semaines → Preprint arXiv)
-
-### Jalon 0 — Semaine 1 : Mise en place du Labo & Infra GPU Gratuite
-* **Objectif** : rendre le pipeline 100 % exécutable en 1 clic sur **Kaggle (2×T4)** à **0 €**.
-* **Tâches** :
-  - [ ] Activer/vérifier le compte **Kaggle** (téléphone SMS) pour débloquer les 30 h/semaine de 2×T4.
-  - [ ] Pousser `D:\Skynet\zombie-memory-bench` sur un repo **GitHub** (privé pendant le pilote, public à la publication).
-  - [ ] Créer le notebook unique reproductible `notebooks/run_kaggle.ipynb` (clone du repo → lancement d’un SLM 7B local sur GPU T4 via `vLLM` ou `Ollama` → exécution de `evaluate.py` → export des `results/*.jsonl` et `summary_*.json`).
-  - [ ] Exécuter **`EXP-000`** (sanity check : 1 scénario × 1 angle sur Kaggle T4 pour vérifier 0 crash et temps d’exécution).
-* **Critère de passage** : `EXP-000` tourne de bout en bout sur Kaggle à 0 €.
+1. **Un papier scientifique publiable sur arXiv** (format ACL/EMNLP, reproductible en 1 clic) qui répond rigoureusement à une question claire :
+   > *« Dans les agents équipés de petits modèles locaux (SLM 3B–8B), que se passe-t-il quand une règle métier change dans une langue (`EN / FR / ES`) alors que la mémoire contient des leçons dérivées dans une autre langue — et comment éliminer ces souvenirs zombies sans détruire les règles valides ? »*
+2. **Un benchmark open-source de référence (`Zombie Memory Bench v1.0`)** : `N = 100` scénarios trilingues (`EN / FR / ES`), 50 explicites + 50 implicites, contrôles positifs, distracteurs réalistes, statistiques appariées (**McNemar + IC bootstrap 95 % clusterisés par scénario**), hébergé sur GitHub (`jdi-star/zombie-memory-bench`).
+3. **Une méthode open-source propre et généralisable (`ProvenanceGraphMemory`)** : une couche mémoire légère (stockage immuable sans perte + graphe de provenance/dépendances + *Zombie-Pointer Redirection*) qui bat `SimpleRAG` et `Mem0` **à budget de contexte et coût strictement comparables**, avec **~100 % de rétention des règles valides**.
+4. **Un levier de crédibilité & d’opportunités réelles** :
+   - Série technique factuelle sur **X (`@Thejuandia`)** et **LinkedIn** (100 % appuyée sur des graphes, des traces JSONL et le lien arXiv).
+   - Base technique crédible pour candidater à **Station F / Bpifrance (BFT)** ou proposer un pilote B2B de gouvernance mémoire pour PME/ETI.
 
 ---
 
-### Jalon 1 — Semaine 2 : Expériences Pilotes (`N = 10` scénarios, `preset = pilot9`)
-* **Objectif** : obtenir les **premiers vrais chiffres** et appliquer notre **règle de tri (`≥ 3/10`)**.
-* **Expériences planifiées** :
-  - [ ] **`EXP-001`** : `SimpleRAG` (`intfloat/multilingual-e5-small`, `24` distracteurs, `top_k=4`, dates ISO, `Qwen2.5-7B-Instruct`) sur `pilot9` (90 runs).
-  - [ ] **`EXP-002`** : `Mem0` (même embedder, même SLM `Qwen2.5-7B-Instruct`, mêmes 24 distracteurs) sur `pilot9` (90 runs).
-  - [ ] **`EXP-003`** : Ablation `--no-dates` sur `SimpleRAG` et `Mem0` + **audit manuel complet** des traces `zombie_mem0_audit_required`.
-* **Porte de décision (Go / Pivot)** :
-  * **GO vers Jalon 2** si **≥ 3/10 scénarios** passent en monolingue mais échouent dans le même sens croisé (`cross_query` ou `cross_update`), **ou** si un écart massif et reproductible apparaît sur les changements implicites translingues.
-  * **PIVOT / STOP** si les systèmes existants résolvent déjà proprement le problème : on publie quand même les résultats pilotes honnêtes et on choisit un vrai verrou non résolu sans avoir perdu 2 mois.
+## 2. Règles anti-dérive (Comment on évite de se perdre)
+
+- **Une seule phase active à la fois** : on ne commence jamais le Jalon `N+1` tant que la **Porte de validation (Gate)** du Jalon `N` n’est pas cochée.
+- **Zéro fuite / zéro triche** : aucun exemple issu des scénarios dans les prompts système ; mêmes budgets `top_k` et même SLM pour tous les systèmes comparés ; IDs opaques.
+- **Critère d’arrêt / pivot honnête** :
+  - Si `ProvenanceGraphMemory` décontaminé ne bat pas `SimpleRAG` et `Mem0` corrigé sur le `joint_accuracy` (ou détruit la `control_retention`), **on ne truque rien** : on analyse pourquoi, on améliore l’algorithme sur un jeu `dev` séparé, ou on publie le **benchmark + audit d’échecs** (déjà publiable en soi).
 
 ---
 
-### Jalon 2 — Semaines 3 à 4 : Passage à l’échelle scientifique (`N = 100` scénarios)
-* **Objectif** : passer d’un pilote de tri à un **vrai jeu de données publiable sur arXiv**.
-* **Tâches** :
-  - [ ] Étendre `scenarios.json` de 10 à **100 scénarios** (50 explicites + 50 implicites) et `distractors.json` à **100 distracteurs**, couvrant 5 domaines (contrats/BTP, RH, IT, finance, logistique/conformité).
-  - [ ] Faire relire la parité linguistique **EN / FR / ES** par des locuteurs natifs (ou double relecture humaine croisée tracée).
-  - [ ] Élargir la matrice expérimentale sur Kaggle (0 €) :
-    * **Systèmes mémoire (3)** : `SimpleRAG`, `Mem0`, + **1 système graphe** (`Zep / Graphiti` ou baseline graphe locale).
-    * **Modèles SLM (2)** : comparer un petit modèle 3B–4B vs un 7B–8B (ex. `Qwen2.5-3B` vs `Qwen2.5-7B` ou `Qwen3-4B` vs `Qwen3-8B`).
-  - [ ] Calculer les **tests statistiques** : test de **McNemar** (apparié par scénario entre monolingue et translingue) + **intervalles de confiance bootstrap 95 %**.
+## 3. Méthodologie Étape par Étape — État Réel (`2026-12-30`)
+
+### Phase 0 — Infra Labo 0 € & Banc v0.4 `[TERMINÉ]`
+- [x] Repo GitHub public `jdi-star/zombie-memory-bench` + schéma Pydantic strict + 7 tests unitaires.
+- [x] Compte Kaggle vérifié (`jeandi`, 2× NVIDIA T4 gratuits) + notebook reproductible `notebooks/run_kaggle.ipynb`.
+- [x] **`EXP-000`** : Sanity check Ollama `qwen2.5:7b` + `intfloat/multilingual-e5-small` (0 €).
 
 ---
 
-### Jalon 3 — Semaines 5 à 6 : La Contribution Technique (Résoudre le problème mesuré)
-* **Objectif** : ne pas se limiter à un constat, mais proposer une **méthode reproductible qui réduit drastiquement le `zombie_rate`**.
-* **Tâches** :
-  - [ ] Implémenter une baseline de **Parseur de Provenance & Dépendances Canoniques Inter-Langues** : chaque fait/règle/leçon est enregistré avec son `doc_id`, sa date, son entité/règle canonique indépendante de la langue et ses liens de dépendance (`derived_from`), avec invalidation en cascade lors d’une mise à jour en `L1` ou `L2`.
-  - [ ] Évaluer cette méthode sur **exactement les mêmes 100 scénarios** (`EXP-010`) et mesurer le gain réel (vs `SimpleRAG`, `Mem0`, graphe) + le coût en latence/tokens.
+### Phase 1 — Pilote de Diagnostic (`N = 10` scénarios, `pilot9` = 90 essais) `[EN COURS — 60 %]`
+*Objectif : mesurer les modes d’échec réels, séparer goulot retrieval vs raisonnement SLM, et tester notre prototype décontaminé.*
+
+- [x] **`EXP-001`** (`SimpleRAG`, dates ISO) : `joint=55.6%`, `zombie=42.2%`, `control=100%`, explicite `75.6%` vs implicite `35.6%`, >83 % `zombie_retrieval_miss`.
+- [x] **`EXP-003`** (`SimpleRAG`, `--no-dates`) : `joint=60.0%`, `zombie=40.0%`, `control=100%`, seuil de tri `≥ 3/10` déclenché (`es|fr|es` & `fr|en|fr`).
+- [x] **`EXP-002`** (`Mem0`, audit initial) : `joint=54.4%`, `control=83.3%` (15 oublis), 104 fallbacks JSON, traduction silencieuse avec corruptions + détection du bug `limit=4` (corrigé via `items[:top_k]`).
+- [x] **Relecture adversariale indépendante #1 (DeepSeek)** : a détecté la fuite de prompt dans `provenance_graph.py`, le besoin d’une baseline `full_context` et l’obligation de relancer `Mem0` corrigé.
+- [x] **`EXP-004` (`full_context`) + `EXP-005` (`ProvenanceGraphMemory` décontaminé)** — **TERMINÉ sur Kaggle v7** (`FullContext` : `joint=73.3%`, `zombie=18.9%`, implicite `zombie=35.6%` ; `ProvenanceGraph` : `joint=67.8%`, `zombie=6.7%`, `control=100%`, `t2_recall=98.9%`, 23 abstentions prudentes `unknown` dont 16 dues à `t0_rule` masqué).
+- [ ] **`EXP-002b` (`Mem0` corrigé `items[:top_k]`)** — Prochain run en **Kaggle v8** (~80 min) pour avoir une comparaison à budget strictement identique (`top_k=4`).
+- [ ] **Porte de validation Phase 1 (Gate 1)** : tableau comparatif propre `SimpleRAG` vs `FullContext` vs `Mem0 (corrigé)` vs `ProvenanceGraph` sur `N = 10` + calibration du seuil `sim_threshold` hors-test + validation DeepSeek.
 
 ---
 
-### Jalon 4 — Semaines 7 à 8 : Publication arXiv, Open-Source & Rayonnement
-* **Objectif** : transformer le travail de labo en **actif scientifique durable et crédibilité publique**.
-* **Livrables** :
-  - [ ] **Preprint arXiv** (format LaTeX ACL/EMNLP propre : Abstract, Introduction, Related Work citant `StateChangeBench` & `MemDerive`, Protocol, Results avec p-values/IC95, Error Analysis, Proposed Method, Threats to Validity & Limitations).
-  - [ ] **Repo GitHub public** (licence MIT : code, 100 scénarios, traces, notebook Kaggle 1-clic).
-  - [ ] **Démo interactive** sur **Hugging Face ZeroGPU** (0 €).
-  - [ ] **Série technique vérifiée** sur **X (`@Thejuandia`, ES)** et **LinkedIn (FR)** — uniquement appuyée sur les vrais graphiques et liens du papier.
-  - [ ] *Seulement après ce jalon* : réévaluation des débouchés business (pilotes B2B, Station F, Bpifrance) avec un papier arXiv + repo en main.
+### Phase 2 — Passage à l’Échelle Scientifique (`N = 100` scénarios) `[À FAIRE]`
+*Objectif : passer d’un pilote diagnostique à une preuve statistiquement publiable sur arXiv.*
+
+- [ ] Construire **`N = 100` scénarios** équilibrés (50 explicites + 50 implicites) + **100 distracteurs** sur 5 domaines (contrats/BTP, RH, IT, finance, conformité), avec un **split strict `dev` (20 scénarios) / `test` (80 scénarios)**.
+- [ ] Double relecture linguistique **EN / FR / ES** (éliminer tout biais de traduction artificielle).
+- [ ] Pré-enregistrer le protocole sur GitHub (tag `v1.0-prereg`) **avant** les runs finaux.
+- [ ] Exécuter la matrice finale sur Kaggle 2×T4 (0 €) :
+  - **4 systèmes** : `SimpleRAG`, `FullContext`, `Mem0 (strict top_k=4)`, `ProvenanceGraphMemory` (+ optionnellement `Graphiti/Zep` si faisable dans le quota).
+  - **2 tailles de SLM** : un modèle **3B–4B** (ex. `qwen2.5:3b` ou `qwen3:4b`) vs un **7B–8B** (`qwen2.5:7b`).
+  - **Ablations obligatoires** : avec/sans dates, cascade 1-saut vs multi-sauts, coût normalisé (tokens / appels / latence par entrée).
+- [ ] Calculer les statistiques papier : **test de McNemar apparié** + **IC bootstrap 95 % clusterisés par scénario** + **précision/rappel des arêtes du graphe**.
+- [ ] **Porte de validation Phase 2 (Gate 2)** : résultats complets sur `test (N=80)` figés dans `LAB_LOG.md` + relecture adversariale indépendante #2 (DeepSeek).
+
+---
+
+### Phase 3 — Rédaction arXiv, Open-Source & Diffusion `[À FAIRE]`
+*Objectif : publier, rendre tout reproductible en 1 clic, et capitaliser publiquement.*
+
+- [ ] Rédiger le **preprint arXiv** en LaTeX (template ACL/EMNLP) : Abstract, Intro, Related Work (`StateChangeBench`, `MemDerive`, `Doc-to-LoRA`), Benchmark & Protocol, Results (tableaux + p-values + IC95), Failure Analysis, `ProvenanceGraphMemory`, Threats to Validity & Limitations.
+- [ ] Publier la **release GitHub `v1.0`** (MIT) : code, 100 scénarios, traces JSONL, notebook Kaggle 1-clic.
+- [ ] Déployer une **démo gratuite** sur **Hugging Face ZeroGPU**.
+- [ ] Lancer la **série technique sur X (`@Thejuandia`, ES) et LinkedIn (FR)** basée uniquement sur les vrais graphes et le lien arXiv.
+
+---
+
+### Phase 4 — Valorisation Économique (Seulement après Phase 3) `[À FAIRE]`
+- [ ] Réévaluer les candidatures **Station F** / **Bpifrance (BFT)** avec le papier arXiv + le repo + la traction `@Thejuandia` en main.
+- [ ] Proposer un pilote B2B ciblé (gouvernance mémoire & audit d’obsolescence sur documents métier multilingues) à partir du moteur éprouvé.
