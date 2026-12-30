@@ -86,7 +86,7 @@ class TraceTest(Strict):
     scenario_id: str
     domaine: str
     type_changement: TypeChangement
-    systeme: Literal["rag", "mem0"]
+    systeme: Literal["rag", "mem0", "provenance", "full_context"]
     modele_slm: str
     modele_embeddings: str
     use_dates: bool

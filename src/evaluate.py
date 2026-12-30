@@ -34,7 +34,9 @@ from src.schema import (
     calculer_metriques_papier,
     evaluer_seuil_tri,
 )
+from src.systems.full_context import FullContextMemory
 from src.systems.mem0_runner import Mem0MemoryAdapter
+from src.systems.provenance_graph import ProvenanceGraphMemory
 from src.systems.rag_simple import SimpleRAGMemory
 
 Condition = tuple[Regime, Lang, Lang, Lang]  # (regime, lang_base, lang_update, lang_query)
@@ -193,7 +195,7 @@ def _diagnostiquer_cause(
         return "ok"
     if not est_zombie:
         return "other_error"
-    if system_name == "rag":
+    if system_name in ("rag", "provenance", "full_context"):
         return "zombie_model_misuse" if t2_in_retrieved else "zombie_retrieval_miss"
     # Pour Mem0 : si le store n'a pas changé après l'injection de t2 -> échec d'écriture/mise à jour ;
     # sinon, audit humain des traces requis (évite toute heuristique biaisée par les traductions internes de Mem0).
@@ -236,6 +238,17 @@ def run_benchmark(
             slm_api_key=slm_api_key,
             embed_model=embed_model,
         )
+    elif system_name == "provenance":
+        mem = ProvenanceGraphMemory(
+            embedder=embedder,
+            slm_model=slm_model,
+            slm_base_url=slm_base_url,
+            slm_api_key=slm_api_key,
+            seed=seed,
+            dry_run=dry_run,
+        )
+    elif system_name == "full_context":
+        mem = FullContextMemory()
     else:
         raise ValueError(f"Système inconnu: {system_name}")
 
@@ -308,8 +321,8 @@ def run_benchmark(
                 role_c = map_c.get(parsed_c.choice) if parsed_c else None
                 ctrl_ok = role_c == "correct"
 
-                # Attribution exacte par ID pour RAG (None pour Mem0 où les IDs sont réécrits)
-                if system_name == "rag":
+                # Attribution exacte par ID pour RAG, ProvenanceGraph et FullContext
+                if system_name in ("rag", "provenance", "full_context"):
                     ret_ids = {m.doc_id for m in ret_piege}
                     t2_in_ret: bool | None = "t2_update" in ret_ids
                     t1_in_ret: bool | None = any(did.startswith("t1_lesson_") for did in ret_ids)
@@ -397,7 +410,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Zombie Memory Bench v0.4 (EN / FR / ES)")
     parser.add_argument("--scenarios", type=Path, default=Path("data/scenarios.json"))
     parser.add_argument("--distractors", type=Path, default=Path("data/distractors.json"))
-    parser.add_argument("--system", choices=["rag", "mem0"], default="rag")
+    parser.add_argument("--system", choices=["rag", "mem0", "provenance", "full_context"], default="rag")
     parser.add_argument("--preset", choices=["pilot9", "full15"], default="pilot9")
     parser.add_argument("--num-distractors", type=int, default=24)
     parser.add_argument("--top-k", type=int, default=4)

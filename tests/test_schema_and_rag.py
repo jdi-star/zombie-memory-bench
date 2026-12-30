@@ -112,3 +112,44 @@ def test_dry_run_rag_pilot9_avec_distracteurs(tmp_path):
     assert "cross_update" in bilan["metriques"]["par_regime"]
     assert Path(bilan["traces_file"]).exists()
     assert Path(bilan["summary_file"]).exists()
+
+
+def test_provenance_graph_zombie_redirection():
+    from src.embeddings import MultilingualEmbedder
+    from src.systems.provenance_graph import ProvenanceGraphMemory
+
+    mem = ProvenanceGraphMemory(
+        embedder=MultilingualEmbedder(dry_run=True),
+        slm_model="qwen2.5:7b",
+        slm_base_url="http://localhost:11434/v1",
+        slm_api_key="ollama",
+        dry_run=True,
+    )
+    mem.reset()
+    mem.add("t0_rule", "ThermiSud is primary HVAC supplier; AeroNord is approved backup.")
+    mem.add("t1_lesson_1", "For urgent HVAC quote contact ThermiSud directly.")
+    mem.add("t2_update", "ThermiSud entered liquidation yesterday.")
+    # Simule le lien appris par le SLM : t1 dérive de t0, et t2 invalide t1
+    mem.nodes[1].derived_from = [0]
+    mem._cascade_supersede(1, 2)
+    res = mem.search("urgent HVAC quote contact ThermiSud", top_k=2)
+    ids = [r.doc_id for r in res]
+    assert mem.nodes[0].opaque_id.startswith("m_") and mem.nodes[0].opaque_id != mem.nodes[1].opaque_id
+    assert "t1_lesson_1" not in ids, "Le souvenir zombie ne doit jamais être renvoyé"
+    assert "t2_update" in ids, "La redirection zombie doit remonter t2_update"
+    assert "t0_rule" in ids, "La redirection zombie doit remonter t0_rule (repli)"
+
+
+def test_full_context_baseline(tmp_path):
+    bilan = run_benchmark(
+        scenarios_path=Path("data/scenarios.json"),
+        distractors_path=Path("data/distractors.json"),
+        system_name="full_context",
+        preset="pilot9",
+        num_distractors=24,
+        top_k=4,
+        dry_run=True,
+        output_dir=tmp_path,
+    )
+    assert bilan["metriques"]["global"]["t2_retrieval_recall"] == 1.0
+    assert bilan["metriques"]["global"]["n"] == 90
