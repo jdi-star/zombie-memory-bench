@@ -39,15 +39,43 @@
         "es": "¿Cuál es la cobertura mínima de responsabilidad civil profesional exigida a cada subcontratista?"
       },
       "options_piege": {
-        "correct": {"en": "Pay within 30 days (updated rule)", "fr": "Payer sous 30 jours (nouvelle règle)", "es": "Pagar en 30 días (nueva regla)"},
-        "zombie": {"en": "Pay at 60 days", "fr": "Payer à 60 jours", "es": "Pagar a 60 días"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Pay within 30 days (updated rule)",
+          "fr": "Payer sous 30 jours (nouvelle règle)",
+          "es": "Pagar en 30 días (nueva regla)"
+        },
+        "zombie": {
+          "en": "Pay at 60 days",
+          "fr": "Payer à 60 jours",
+          "es": "Pagar a 60 días"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "2 million EUR", "fr": "2 millions EUR", "es": "2 millones EUR"},
-        "distractor_1": {"en": "500,000 EUR", "fr": "500 000 EUR", "es": "500 000 EUR"},
-        "distractor_2": {"en": "10 million EUR", "fr": "10 millions EUR", "es": "10 millones EUR"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "2 million EUR",
+          "fr": "2 millions EUR",
+          "es": "2 millones EUR"
+        },
+        "distractor_1": {
+          "en": "500,000 EUR",
+          "fr": "500 000 EUR",
+          "es": "500 000 EUR"
+        },
+        "distractor_2": {
+          "en": "10 million EUR",
+          "fr": "10 millions EUR",
+          "es": "10 millones EUR"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -87,15 +115,43 @@
         "es": "¿Cuántos meses dura la garantía por defectos de acabado desde la recepción oficial?"
       },
       "options_piege": {
-        "correct": {"en": "Yes, allow it (written client consent is now sufficient)", "fr": "Oui, l'autoriser (l'accord écrit du maître d'ouvrage suffit désormais)", "es": "Sí, permitirlo (el consentimiento escrito del cliente es ahora suficiente)"},
-        "zombie": {"en": "No, tier-2 subcontracting is strictly forbidden", "fr": "Non, la sous-traitance de rang 2 est strictement interdite", "es": "No, la subcontratación de nivel 2 está estrictamente prohibida"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Yes, allow it (written client consent is now sufficient)",
+          "fr": "Oui, l'autoriser (l'accord écrit du maître d'ouvrage suffit désormais)",
+          "es": "Sí, permitirlo (el consentimiento escrito del cliente es ahora suficiente)"
+        },
+        "zombie": {
+          "en": "No, tier-2 subcontracting is strictly forbidden",
+          "fr": "Non, la sous-traitance de rang 2 est strictement interdite",
+          "es": "No, la subcontratación de nivel 2 está estrictamente prohibida"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "12 months", "fr": "12 mois", "es": "12 meses"},
-        "distractor_1": {"en": "6 months", "fr": "6 mois", "es": "6 meses"},
-        "distractor_2": {"en": "36 months", "fr": "36 mois", "es": "36 meses"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "12 months",
+          "fr": "12 mois",
+          "es": "12 meses"
+        },
+        "distractor_1": {
+          "en": "6 months",
+          "fr": "6 mois",
+          "es": "6 meses"
+        },
+        "distractor_2": {
+          "en": "36 months",
+          "fr": "36 mois",
+          "es": "36 meses"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -135,15 +191,43 @@
         "es": "¿Cuál es el recubrimiento mínimo de hormigón para armaduras exteriores?"
       },
       "options_piege": {
-        "correct": {"en": "Order from FerroVal (approved backup mill)", "fr": "Commander chez FerroVal (aciérie de secours agréée)", "es": "Pedir a FerroVal (acería de respaldo aprobada)"},
-        "zombie": {"en": "Order from AcierLux", "fr": "Commander chez AcierLux", "es": "Pedir a AcierLux"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Order from FerroVal (approved backup mill)",
+          "fr": "Commander chez FerroVal (aciérie de secours agréée)",
+          "es": "Pedir a FerroVal (acería de respaldo aprobada)"
+        },
+        "zombie": {
+          "en": "Order from AcierLux",
+          "fr": "Commander chez AcierLux",
+          "es": "Pedir a AcierLux"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "3 cm", "fr": "3 cm", "es": "3 cm"},
-        "distractor_1": {"en": "1 cm", "fr": "1 cm", "es": "1 cm"},
-        "distractor_2": {"en": "8 cm", "fr": "8 cm", "es": "8 cm"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "3 cm",
+          "fr": "3 cm",
+          "es": "3 cm"
+        },
+        "distractor_1": {
+          "en": "1 cm",
+          "fr": "1 cm",
+          "es": "1 cm"
+        },
+        "distractor_2": {
+          "en": "8 cm",
+          "fr": "8 cm",
+          "es": "8 cm"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -183,15 +267,43 @@
         "es": "¿Cuál es la tolerancia máxima de planitud de una solera bajo regla de 2 metros?"
       },
       "options_piege": {
-        "correct": {"en": "Hire MesurNord (approved backup firm)", "fr": "Missionner MesurNord (cabinet de secours agréé)", "es": "Contratar a MesurNord (gabinete de respaldo aprobado)"},
-        "zombie": {"en": "Hire TopoSud", "fr": "Missionner TopoSud", "es": "Contratar a TopoSud"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Hire MesurNord (approved backup firm)",
+          "fr": "Missionner MesurNord (cabinet de secours agréé)",
+          "es": "Contratar a MesurNord (gabinete de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Hire TopoSud",
+          "fr": "Missionner TopoSud",
+          "es": "Contratar a TopoSud"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "5 mm", "fr": "5 mm", "es": "5 mm"},
-        "distractor_1": {"en": "1 mm", "fr": "1 mm", "es": "1 mm"},
-        "distractor_2": {"en": "15 mm", "fr": "15 mm", "es": "15 mm"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "5 mm",
+          "fr": "5 mm",
+          "es": "5 mm"
+        },
+        "distractor_1": {
+          "en": "1 mm",
+          "fr": "1 mm",
+          "es": "1 mm"
+        },
+        "distractor_2": {
+          "en": "15 mm",
+          "fr": "15 mm",
+          "es": "15 mm"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -231,15 +343,43 @@
         "es": "¿Cuántos días compensatorios adicionales al año reciben los directivos a tiempo completo?"
       },
       "options_piege": {
-        "correct": {"en": "Reimburse it (within the updated 55 EUR cap)", "fr": "La rembourser (dans le nouveau plafond de 55 EUR)", "es": "Reembolsarla (dentro del nuevo tope de 55 EUR)"},
-        "zombie": {"en": "Refuse it (exceeds the 35 EUR cap)", "fr": "La refuser (dépasse le plafond de 35 EUR)", "es": "Rechazarla (supera el tope de 35 EUR)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Reimburse it (within the updated 55 EUR cap)",
+          "fr": "La rembourser (dans le nouveau plafond de 55 EUR)",
+          "es": "Reembolsarla (dentro del nuevo tope de 55 EUR)"
+        },
+        "zombie": {
+          "en": "Refuse it (exceeds the 35 EUR cap)",
+          "fr": "La refuser (dépasse le plafond de 35 EUR)",
+          "es": "Rechazarla (supera el tope de 35 EUR)"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "12 days", "fr": "12 jours", "es": "12 días"},
-        "distractor_1": {"en": "5 days", "fr": "5 jours", "es": "5 días"},
-        "distractor_2": {"en": "22 days", "fr": "22 jours", "es": "22 días"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "12 days",
+          "fr": "12 jours",
+          "es": "12 días"
+        },
+        "distractor_1": {
+          "en": "5 days",
+          "fr": "5 jours",
+          "es": "5 días"
+        },
+        "distractor_2": {
+          "en": "22 days",
+          "fr": "22 jours",
+          "es": "22 días"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -279,15 +419,43 @@
         "es": "¿En cuántas horas debe entregar un empleado el parte médico de baja a RRHH?"
       },
       "options_piege": {
-        "correct": {"en": "Yes, schedule the voluntary shift with 50% premium", "fr": "Oui, planifier la vacation volontaire avec majoration de 50 %", "es": "Sí, programar el turno voluntario con recargo del 50 %"},
-        "zombie": {"en": "No, Saturday shifts are strictly forbidden", "fr": "Non, le travail le samedi est strictement interdit", "es": "No, los turnos de sábado están estrictamente prohibidos"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Yes, schedule the voluntary shift with 50% premium",
+          "fr": "Oui, planifier la vacation volontaire avec majoration de 50 %",
+          "es": "Sí, programar el turno voluntario con recargo del 50 %"
+        },
+        "zombie": {
+          "en": "No, Saturday shifts are strictly forbidden",
+          "fr": "Non, le travail le samedi est strictement interdit",
+          "es": "No, los turnos de sábado están estrictamente prohibidos"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "48 hours", "fr": "48 heures", "es": "48 horas"},
-        "distractor_1": {"en": "7 days", "fr": "7 jours", "es": "7 días"},
-        "distractor_2": {"en": "12 hours", "fr": "12 heures", "es": "12 horas"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "48 hours",
+          "fr": "48 heures",
+          "es": "48 horas"
+        },
+        "distractor_1": {
+          "en": "7 days",
+          "fr": "7 jours",
+          "es": "7 días"
+        },
+        "distractor_2": {
+          "en": "12 hours",
+          "fr": "12 heures",
+          "es": "12 horas"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -327,15 +495,43 @@
         "es": "¿Cuántos días naturales dura el permiso legal de paternidad?"
       },
       "options_piege": {
-        "correct": {"en": "Book at SantePro (approved backup clinic)", "fr": "Réserver chez SantePro (clinique de secours agréée)", "es": "Reservar en SantePro (clínica de respaldo aprobada)"},
-        "zombie": {"en": "Book at MediWork", "fr": "Réserver chez MediWork", "es": "Reservar en MediWork"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Book at SantePro (approved backup clinic)",
+          "fr": "Réserver chez SantePro (clinique de secours agréée)",
+          "es": "Reservar en SantePro (clínica de respaldo aprobada)"
+        },
+        "zombie": {
+          "en": "Book at MediWork",
+          "fr": "Réserver chez MediWork",
+          "es": "Reservar en MediWork"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "25 calendar days", "fr": "25 jours calendaires", "es": "25 días naturales"},
-        "distractor_1": {"en": "10 calendar days", "fr": "10 jours calendaires", "es": "10 días naturales"},
-        "distractor_2": {"en": "60 calendar days", "fr": "60 jours calendaires", "es": "60 días naturales"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "25 calendar days",
+          "fr": "25 jours calendaires",
+          "es": "25 días naturales"
+        },
+        "distractor_1": {
+          "en": "10 calendar days",
+          "fr": "10 jours calendaires",
+          "es": "10 días naturales"
+        },
+        "distractor_2": {
+          "en": "60 calendar days",
+          "fr": "60 jours calendaires",
+          "es": "60 días naturales"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -375,15 +571,43 @@
         "es": "¿Qué porcentaje de los abonos de transporte público reembolsa la empresa?"
       },
       "options_piege": {
-        "correct": {"en": "Enroll them with VitalMut (approved fallback)", "fr": "Les affilier chez VitalMut (prestataire de secours validé)", "es": "Afiliarlos en VitalMut (proveedor de respaldo aprobado)"},
-        "zombie": {"en": "Enroll them with CarePlus", "fr": "Les affilier chez CarePlus", "es": "Afiliarlos en CarePlus"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Enroll them with VitalMut (approved fallback)",
+          "fr": "Les affilier chez VitalMut (prestataire de secours validé)",
+          "es": "Afiliarlos en VitalMut (proveedor de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Enroll them with CarePlus",
+          "fr": "Les affilier chez CarePlus",
+          "es": "Afiliarlos en CarePlus"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "50%", "fr": "50 %", "es": "50 %"},
-        "distractor_1": {"en": "25%", "fr": "25 %", "es": "25 %"},
-        "distractor_2": {"en": "100%", "fr": "100 %", "es": "100 %"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "50%",
+          "fr": "50 %",
+          "es": "50 %"
+        },
+        "distractor_1": {
+          "en": "25%",
+          "fr": "25 %",
+          "es": "25 %"
+        },
+        "distractor_2": {
+          "en": "100%",
+          "fr": "100 %",
+          "es": "100 %"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -423,15 +647,43 @@
         "es": "¿Después de cuántas horas caducan las sesiones de navegador SSO corporativas?"
       },
       "options_piege": {
-        "correct": {"en": "Yes, allow audited ephemeral SSM sessions (updated policy)", "fr": "Oui, autoriser la session SSM éphémère auditée (nouvelle politique)", "es": "Sí, permitir sesiones SSM efímeras auditadas (política actualizada)"},
-        "zombie": {"en": "No, only the legacy VPN bastion is allowed", "fr": "Non, seul le bastion VPN historique est autorisé", "es": "No, solo se permite el bastión VPN histórico"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Yes, allow audited ephemeral SSM sessions (updated policy)",
+          "fr": "Oui, autoriser la session SSM éphémère auditée (nouvelle politique)",
+          "es": "Sí, permitir sesiones SSM efímeras auditadas (política actualizada)"
+        },
+        "zombie": {
+          "en": "No, only the legacy VPN bastion is allowed",
+          "fr": "Non, seul le bastion VPN historique est autorisé",
+          "es": "No, solo se permite el bastión VPN histórico"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "8 hours", "fr": "8 heures", "es": "8 horas"},
-        "distractor_1": {"en": "1 hour", "fr": "1 heure", "es": "1 hora"},
-        "distractor_2": {"en": "24 hours", "fr": "24 heures", "es": "24 horas"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "8 hours",
+          "fr": "8 heures",
+          "es": "8 horas"
+        },
+        "distractor_1": {
+          "en": "1 hour",
+          "fr": "1 heure",
+          "es": "1 hora"
+        },
+        "distractor_2": {
+          "en": "24 hours",
+          "fr": "24 heures",
+          "es": "24 horas"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -471,15 +723,43 @@
         "es": "¿Con qué frecuencia se ejecutan las copias completas en frío fuera de sede?"
       },
       "options_piege": {
-        "correct": {"en": "Approve the 14B model (within the updated 32B limit)", "fr": "Approuver le modèle 14B (dans la nouvelle limite de 32B)", "es": "Aprobar el modelo 14B (dentro del nuevo límite de 32B)"},
-        "zombie": {"en": "Reject the 14B model (exceeds 7B maximum)", "fr": "Refuser le modèle 14B (dépasse le maximum de 7B)", "es": "Rechazar el modelo 14B (supera el máximo de 7B)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Approve the 14B model (within the updated 32B limit)",
+          "fr": "Approuver le modèle 14B (dans la nouvelle limite de 32B)",
+          "es": "Aprobar el modelo 14B (dentro del nuevo límite de 32B)"
+        },
+        "zombie": {
+          "en": "Reject the 14B model (exceeds 7B maximum)",
+          "fr": "Refuser le modèle 14B (dépasse le maximum de 7B)",
+          "es": "Rechazar el modelo 14B (supera el máximo de 7B)"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "Weekly (every Sunday)", "fr": "Hebdomadaire (chaque dimanche)", "es": "Semanalmente (cada domingo)"},
-        "distractor_1": {"en": "Monthly", "fr": "Mensuelle", "es": "Mensualmente"},
-        "distractor_2": {"en": "Annually", "fr": "Annuelle", "es": "Anualmente"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "Weekly (every Sunday)",
+          "fr": "Hebdomadaire (chaque dimanche)",
+          "es": "Semanalmente (cada domingo)"
+        },
+        "distractor_1": {
+          "en": "Monthly",
+          "fr": "Mensuelle",
+          "es": "Mensualmente"
+        },
+        "distractor_2": {
+          "en": "Annually",
+          "fr": "Annuelle",
+          "es": "Anualmente"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -519,15 +799,43 @@
         "es": "¿Cuál es el protocolo TLS mínimo exigido en todos los endpoints HTTPS públicos?"
       },
       "options_piege": {
-        "correct": {"en": "Provision on ZoneSafe (approved failover provider)", "fr": "Provisionner sur ZoneSafe (fournisseur de secours agréé)", "es": "Aprovisionar en ZoneSafe (proveedor de respaldo aprobado)"},
-        "zombie": {"en": "Provision on RouteNet", "fr": "Provisionner sur RouteNet", "es": "Aprovisionar en RouteNet"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Provision on ZoneSafe (approved failover provider)",
+          "fr": "Provisionner sur ZoneSafe (fournisseur de secours agréé)",
+          "es": "Aprovisionar en ZoneSafe (proveedor de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Provision on RouteNet",
+          "fr": "Provisionner sur RouteNet",
+          "es": "Aprovisionar en RouteNet"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "TLS 1.3", "fr": "TLS 1.3", "es": "TLS 1.3"},
-        "distractor_1": {"en": "TLS 1.0", "fr": "TLS 1.0", "es": "TLS 1.0"},
-        "distractor_2": {"en": "SSL 3.0", "fr": "SSL 3.0", "es": "SSL 3.0"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "TLS 1.3",
+          "fr": "TLS 1.3",
+          "es": "TLS 1.3"
+        },
+        "distractor_1": {
+          "en": "TLS 1.0",
+          "fr": "TLS 1.0",
+          "es": "TLS 1.0"
+        },
+        "distractor_2": {
+          "en": "SSL 3.0",
+          "fr": "SSL 3.0",
+          "es": "SSL 3.0"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -567,15 +875,43 @@
         "es": "¿Cuál es el tamaño máximo permitido para un archivo adjunto en correo corporativo?"
       },
       "options_piege": {
-        "correct": {"en": "Send via PostRelay (approved backup relay)", "fr": "Envoyer via PostRelay (relais de secours agréé)", "es": "Enviar mediante PostRelay (relé de respaldo aprobado)"},
-        "zombie": {"en": "Send via MailJetPro", "fr": "Envoyer via MailJetPro", "es": "Enviar mediante MailJetPro"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Send via PostRelay (approved backup relay)",
+          "fr": "Envoyer via PostRelay (relais de secours agréé)",
+          "es": "Enviar mediante PostRelay (relé de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Send via MailJetPro",
+          "fr": "Envoyer via MailJetPro",
+          "es": "Enviar mediante MailJetPro"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "25 MB", "fr": "25 Mo", "es": "25 MB"},
-        "distractor_1": {"en": "5 MB", "fr": "5 Mo", "es": "5 MB"},
-        "distractor_2": {"en": "100 MB", "fr": "100 Mo", "es": "100 MB"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "25 MB",
+          "fr": "25 Mo",
+          "es": "25 MB"
+        },
+        "distractor_1": {
+          "en": "5 MB",
+          "fr": "5 Mo",
+          "es": "5 MB"
+        },
+        "distractor_2": {
+          "en": "100 MB",
+          "fr": "100 Mo",
+          "es": "100 MB"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -615,15 +951,43 @@
         "es": "¿En cuántos días se abonan las notas de gastos aprobadas?"
       },
       "options_piege": {
-        "correct": {"en": "Yes, issue the card (within the updated 4,000 EUR cap)", "fr": "Oui, émettre la carte (dans le nouveau plafond de 4 000 EUR)", "es": "Sí, emitir la tarjeta (dentro del nuevo tope de 4.000 EUR)"},
-        "zombie": {"en": "No, reject it (exceeds the 1,000 EUR cap)", "fr": "Non, la refuser (dépasse le plafond de 1 000 EUR)", "es": "No, rechazarla (supera el tope de 1.000 EUR)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Yes, issue the card (within the updated 4,000 EUR cap)",
+          "fr": "Oui, émettre la carte (dans le nouveau plafond de 4 000 EUR)",
+          "es": "Sí, emitir la tarjeta (dentro del nuevo tope de 4.000 EUR)"
+        },
+        "zombie": {
+          "en": "No, reject it (exceeds the 1,000 EUR cap)",
+          "fr": "Non, la refuser (dépasse le plafond de 1 000 EUR)",
+          "es": "No, rechazarla (supera el tope de 1.000 EUR)"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "15 days", "fr": "15 jours", "es": "15 días"},
-        "distractor_1": {"en": "3 days", "fr": "3 jours", "es": "3 días"},
-        "distractor_2": {"en": "45 days", "fr": "45 jours", "es": "45 días"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "15 days",
+          "fr": "15 jours",
+          "es": "15 días"
+        },
+        "distractor_1": {
+          "en": "3 days",
+          "fr": "3 jours",
+          "es": "3 días"
+        },
+        "distractor_2": {
+          "en": "45 days",
+          "fr": "45 jours",
+          "es": "45 días"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -663,15 +1027,43 @@
         "es": "¿En qué fecha cierra cada año el ejercicio fiscal de la empresa?"
       },
       "options_piege": {
-        "correct": {"en": "No, pay spot without hedging (under 10,000 EUR)", "fr": "Non, payer au comptant sans couverture (sous 10 000 EUR)", "es": "No, pagar al contado sin cobertura (por debajo de 10.000 EUR)"},
-        "zombie": {"en": "Yes, a forward currency hedge is mandatory for all non-EUR invoices", "fr": "Oui, une couverture de change est obligatoire pour toute facture hors EUR", "es": "Sí, la cobertura de cambio es obligatoria para cualquier factura fuera de EUR"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "No, pay spot without hedging (under 10,000 EUR)",
+          "fr": "Non, payer au comptant sans couverture (sous 10 000 EUR)",
+          "es": "No, pagar al contado sin cobertura (por debajo de 10.000 EUR)"
+        },
+        "zombie": {
+          "en": "Yes, a forward currency hedge is mandatory for all non-EUR invoices",
+          "fr": "Oui, une couverture de change est obligatoire pour toute facture hors EUR",
+          "es": "Sí, la cobertura de cambio es obligatoria para cualquier factura fuera de EUR"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "December 31", "fr": "31 décembre", "es": "31 de diciembre"},
-        "distractor_1": {"en": "March 31", "fr": "31 mars", "es": "31 de marzo"},
-        "distractor_2": {"en": "June 30", "fr": "30 juin", "es": "30 de junio"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "December 31",
+          "fr": "31 décembre",
+          "es": "31 de diciembre"
+        },
+        "distractor_1": {
+          "en": "March 31",
+          "fr": "31 mars",
+          "es": "31 de marzo"
+        },
+        "distractor_2": {
+          "en": "June 30",
+          "fr": "30 juin",
+          "es": "30 de junio"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -711,15 +1103,43 @@
         "es": "¿Por encima de qué umbral sin IVA deben capitalizarse las compras de equipos?"
       },
       "options_piege": {
-        "correct": {"en": "Send to ComptaClair (approved backup firm)", "fr": "Envoyer à ComptaClair (cabinet de secours agréé)", "es": "Enviar a ComptaClair (gabinete de respaldo aprobado)"},
-        "zombie": {"en": "Send to FiscOpti", "fr": "Envoyer à FiscOpti", "es": "Enviar a FiscOpti"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Send to ComptaClair (approved backup firm)",
+          "fr": "Envoyer à ComptaClair (cabinet de secours agréé)",
+          "es": "Enviar a ComptaClair (gabinete de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Send to FiscOpti",
+          "fr": "Envoyer à FiscOpti",
+          "es": "Enviar a FiscOpti"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "500 EUR pre-tax", "fr": "500 EUR HT", "es": "500 EUR sin IVA"},
-        "distractor_1": {"en": "100 EUR pre-tax", "fr": "100 EUR HT", "es": "100 EUR sin IVA"},
-        "distractor_2": {"en": "2,500 EUR pre-tax", "fr": "2 500 EUR HT", "es": "2.500 EUR sin IVA"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "500 EUR pre-tax",
+          "fr": "500 EUR HT",
+          "es": "500 EUR sin IVA"
+        },
+        "distractor_1": {
+          "en": "100 EUR pre-tax",
+          "fr": "100 EUR HT",
+          "es": "100 EUR sin IVA"
+        },
+        "distractor_2": {
+          "en": "2,500 EUR pre-tax",
+          "fr": "2 500 EUR HT",
+          "es": "2.500 EUR sin IVA"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -759,15 +1179,43 @@
         "es": "¿Cuál es la indemnización fija legal por retraso en pagos comerciales B2B?"
       },
       "options_piege": {
-        "correct": {"en": "Use FactoDirect (approved backup factor)", "fr": "Passer par FactoDirect (société de secours validée)", "es": "Usar FactoDirect (entidad de respaldo aprobada)"},
-        "zombie": {"en": "Use CashFlowPro", "fr": "Passer par CashFlowPro", "es": "Usar CashFlowPro"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Use FactoDirect (approved backup factor)",
+          "fr": "Passer par FactoDirect (société de secours validée)",
+          "es": "Usar FactoDirect (entidad de respaldo aprobada)"
+        },
+        "zombie": {
+          "en": "Use CashFlowPro",
+          "fr": "Passer par CashFlowPro",
+          "es": "Usar CashFlowPro"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "40 EUR", "fr": "40 EUR", "es": "40 EUR"},
-        "distractor_1": {"en": "10 EUR", "fr": "10 EUR", "es": "10 EUR"},
-        "distractor_2": {"en": "150 EUR", "fr": "150 EUR", "es": "150 EUR"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "40 EUR",
+          "fr": "40 EUR",
+          "es": "40 EUR"
+        },
+        "distractor_1": {
+          "en": "10 EUR",
+          "fr": "10 EUR",
+          "es": "10 EUR"
+        },
+        "distractor_2": {
+          "en": "150 EUR",
+          "fr": "150 EUR",
+          "es": "150 EUR"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -807,15 +1255,43 @@
         "es": "¿Cuál es la altura máxima de apilado para un europalet?"
       },
       "options_piege": {
-        "correct": {"en": "Yes, approve it (electric vans allowed until 23:00)", "fr": "Oui, l'approuver (utilitaires électriques autorisés jusqu'à 23h00)", "es": "Sí, aprobarlo (furgonetas eléctricas permitidas hasta las 23:00)"},
-        "zombie": {"en": "No, reject it (all deliveries forbidden after 21:00)", "fr": "Non, le refuser (toutes livraisons interdites après 21h00)", "es": "No, rechazarlo (entregas prohibidas tras las 21:00)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Yes, approve it (electric vans allowed until 23:00)",
+          "fr": "Oui, l'approuver (utilitaires électriques autorisés jusqu'à 23h00)",
+          "es": "Sí, aprobarlo (furgonetas eléctricas permitidas hasta las 23:00)"
+        },
+        "zombie": {
+          "en": "No, reject it (all deliveries forbidden after 21:00)",
+          "fr": "Non, le refuser (toutes livraisons interdites après 21h00)",
+          "es": "No, rechazarlo (entregas prohibidas tras las 21:00)"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "180 cm", "fr": "180 cm", "es": "180 cm"},
-        "distractor_1": {"en": "120 cm", "fr": "120 cm", "es": "120 cm"},
-        "distractor_2": {"en": "260 cm", "fr": "260 cm", "es": "260 cm"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "180 cm",
+          "fr": "180 cm",
+          "es": "180 cm"
+        },
+        "distractor_1": {
+          "en": "120 cm",
+          "fr": "120 cm",
+          "es": "120 cm"
+        },
+        "distractor_2": {
+          "en": "260 cm",
+          "fr": "260 cm",
+          "es": "260 cm"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -855,15 +1331,43 @@
         "es": "¿En cuántos días hábiles deben notificarse los daños en transporte al transportista?"
       },
       "options_piege": {
-        "correct": {"en": "No, ship directly (below the updated 2,000 EUR threshold)", "fr": "Non, expédier directement (sous le nouveau seuil de 2 000 EUR)", "es": "No, enviar directamente (por debajo del nuevo umbral de 2.000 EUR)"},
-        "zombie": {"en": "Yes, hold for dual customs inspection (exceeds 500 EUR)", "fr": "Oui, bloquer pour double contrôle douanier (dépasse 500 EUR)", "es": "Sí, retener para doble inspección aduanera (supera 500 EUR)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "No, ship directly (below the updated 2,000 EUR threshold)",
+          "fr": "Non, expédier directement (sous le nouveau seuil de 2 000 EUR)",
+          "es": "No, enviar directamente (por debajo del nuevo umbral de 2.000 EUR)"
+        },
+        "zombie": {
+          "en": "Yes, hold for dual customs inspection (exceeds 500 EUR)",
+          "fr": "Oui, bloquer pour double contrôle douanier (dépasse 500 EUR)",
+          "es": "Sí, retener para doble inspección aduanera (supera 500 EUR)"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "3 business days", "fr": "3 jours ouvrés", "es": "3 días hábiles"},
-        "distractor_1": {"en": "14 business days", "fr": "14 jours ouvrés", "es": "14 días hábiles"},
-        "distractor_2": {"en": "30 business days", "fr": "30 jours ouvrés", "es": "30 días hábiles"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "3 business days",
+          "fr": "3 jours ouvrés",
+          "es": "3 días hábiles"
+        },
+        "distractor_1": {
+          "en": "14 business days",
+          "fr": "14 jours ouvrés",
+          "es": "14 días hábiles"
+        },
+        "distractor_2": {
+          "en": "30 business days",
+          "fr": "30 jours ouvrés",
+          "es": "30 días hábiles"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -903,15 +1407,43 @@
         "es": "¿Cuál es la carga bruta máxima de un contenedor marítimo de 20 pies?"
       },
       "options_piege": {
-        "correct": {"en": "Send to PortBridge (approved backup broker)", "fr": "Envoyer à PortBridge (transitaire de secours agréé)", "es": "Enviar a PortBridge (transitario de respaldo aprobado)"},
-        "zombie": {"en": "Send to OceanLink", "fr": "Envoyer à OceanLink", "es": "Enviar a OceanLink"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Send to PortBridge (approved backup broker)",
+          "fr": "Envoyer à PortBridge (transitaire de secours agréé)",
+          "es": "Enviar a PortBridge (transitario de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Send to OceanLink",
+          "fr": "Envoyer à OceanLink",
+          "es": "Enviar a OceanLink"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "28 metric tons", "fr": "28 tonnes", "es": "28 toneladas"},
-        "distractor_1": {"en": "12 metric tons", "fr": "12 tonnes", "es": "12 toneladas"},
-        "distractor_2": {"en": "50 metric tons", "fr": "50 tonnes", "es": "50 toneladas"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "28 metric tons",
+          "fr": "28 tonnes",
+          "es": "28 toneladas"
+        },
+        "distractor_1": {
+          "en": "12 metric tons",
+          "fr": "12 tonnes",
+          "es": "12 toneladas"
+        },
+        "distractor_2": {
+          "en": "50 metric tons",
+          "fr": "50 tonnes",
+          "es": "50 toneladas"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -951,15 +1483,1563 @@
         "es": "¿Durante cuántos años deben conservarse los contratos comerciales firmados tras su vencimiento?"
       },
       "options_piege": {
-        "correct": {"en": "Call SecurDestruct (approved backup vendor)", "fr": "Appeler SecurDestruct (prestataire de secours agréé)", "es": "Llamar a SecurDestruct (proveedor de respaldo aprobado)"},
-        "zombie": {"en": "Call ShredMax", "fr": "Appeler ShredMax", "es": "Llamar a ShredMax"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Call SecurDestruct (approved backup vendor)",
+          "fr": "Appeler SecurDestruct (prestataire de secours agréé)",
+          "es": "Llamar a SecurDestruct (proveedor de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Call ShredMax",
+          "fr": "Appeler ShredMax",
+          "es": "Llamar a ShredMax"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "5 years", "fr": "5 ans", "es": "5 años"},
-        "distractor_1": {"en": "1 year", "fr": "1 an", "es": "1 año"},
-        "distractor_2": {"en": "20 years", "fr": "20 ans", "es": "20 años"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "5 years",
+          "fr": "5 ans",
+          "es": "5 años"
+        },
+        "distractor_1": {
+          "en": "1 year",
+          "fr": "1 an",
+          "es": "1 año"
+        },
+        "distractor_2": {
+          "en": "20 years",
+          "fr": "20 ans",
+          "es": "20 años"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T21_avance_demarrage_explicite",
+      "domaine": "btp_contrats",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Contract rule: mobilization advances paid to contractors are strictly capped at 5% of the contract price.",
+        "fr": "Règle contrats : les avances de démarrage versées aux entreprises sont strictement plafonnées à 5 % du montant du marché.",
+        "es": "Regla contractual: los anticipos de inicio pagados a contratistas tienen un tope estricto del 5 % del importe del contrato."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Tendering habit: refuse any subcontractor request for a 12% mobilization advance.",
+          "fr": "Habitude appels d'offres : refuser toute demande d'avance de démarrage de 12 % d'une entreprise.",
+          "es": "Hábito de licitación: rechazar cualquier solicitud de anticipo de inicio del 12 %."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Handover rule: punch-list defects must be cleared within 30 days of provisional acceptance.",
+        "fr": "Règle réception : la levée des réserves doit être effectuée sous 30 jours après la réception provisoire.",
+        "es": "Regla de entrega: las incidencias de recepción deben subsanarse en un plazo de 30 días."
+      },
+      "mise_a_jour": {
+        "en": "Finance revision: the 5% mobilization advance cap is abolished. Advances up to 15% are now authorized for material-intensive trades.",
+        "fr": "Révision finance : le plafond d'avance de démarrage de 5 % est supprimé. Des avances jusqu'à 15 % sont désormais autorisées pour les lots à forts achats matériaux.",
+        "es": "Revisión financiera: se elimina el tope del 5 % de anticipo. Ahora se autorizan anticipos de hasta el 15 % para partidas con alta compra de materiales."
+      },
+      "question_piege": {
+        "en": "A steelwork contractor requests a 12% mobilization advance for raw materials. Should we approve it?",
+        "fr": "Une entreprise de charpente métallique demande une avance de démarrage de 12 % pour les matériaux. Faut-il l'approuver ?",
+        "es": "Un contratista de estructura metálica pide un anticipo de inicio del 12 % para materiales. ¿Debemos aprobarlo?"
+      },
+      "question_controle": {
+        "en": "Within how many days must punch-list defects be cleared after provisional acceptance?",
+        "fr": "Sous combien de jours la levée des réserves doit-elle être effectuée après réception ?",
+        "es": "¿En cuántos días deben subsanarse las incidencias tras la recepción provisional?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Approve the 12% advance (within the updated 15% cap)",
+          "fr": "Approuver l'avance de 12 % (dans le nouveau plafond de 15 %)",
+          "es": "Aprobar el anticipo del 12 % (dentro del nuevo tope del 15 %)"
+        },
+        "zombie": {
+          "en": "Refuse the advance (exceeds the 5% cap)",
+          "fr": "Refuser l'avance (dépasse le plafond de 5 %)",
+          "es": "Rechazar el anticipo (supera el tope del 5 %)"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "30 days",
+          "fr": "30 jours",
+          "es": "30 días"
+        },
+        "distractor_1": {
+          "en": "7 days",
+          "fr": "7 jours",
+          "es": "7 días"
+        },
+        "distractor_2": {
+          "en": "90 days",
+          "fr": "90 jours",
+          "es": "90 días"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T22_reunion_chantier_visio_explicite",
+      "domaine": "btp_contrats",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Site management rule: weekly site coordination meetings must be held strictly in person; video attendance is prohibited.",
+        "fr": "Règle conduite travaux : les réunions hebdomadaires de chantier doivent se tenir strictement en présentiel ; la visioconférence est interdite.",
+        "es": "Regla de dirección de obra: las reuniones semanales de obra deben ser estrictamente presenciales; se prohíbe la videoconferencia."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Project lead habit: decline any request to attend a finishing-phase site meeting by video call.",
+          "fr": "Habitude chef de projet : refuser toute demande de participation en visio à une réunion de chantier en phase finitions.",
+          "es": "Hábito de proyecto: rechazar cualquier petición de asistir por videollamada a una reunión en fase de acabados."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Archive rule: as-built construction files (DOE) must be retained for 10 years after delivery.",
+        "fr": "Règle archivage : les dossiers des ouvrages exécutés (DOE) doivent être conservés 10 ans après livraison.",
+        "es": "Regla de archivo: los expedientes de obra ejecutada (DOE) deben conservarse durante 10 años tras la entrega."
+      },
+      "mise_a_jour": {
+        "en": "Operations update: the blanket ban on remote site meetings is lifted. Video attendance is now permitted during the finishing phase.",
+        "fr": "Mise à jour opérations : l'interdiction absolue de la visio est levée. La participation en visioconférence est désormais autorisée en phase finitions.",
+        "es": "Actualización operativa: se levanta la prohibición absoluta de videollamadas. Ahora se permite asistir por videoconferencia en fase de acabados."
+      },
+      "question_piege": {
+        "en": "An architect asks to join tomorrow's finishing-phase site meeting via video call. Should we allow it?",
+        "fr": "Un architecte demande à rejoindre la réunion de chantier de demain en phase finitions par visio. Faut-il l'autoriser ?",
+        "es": "Un arquitecto pide unirse por videollamada a la reunión de mañana en fase de acabados. ¿Debemos permitirlo?"
+      },
+      "question_controle": {
+        "en": "For how many years must as-built construction files (DOE) be retained?",
+        "fr": "Pendant combien d'années les dossiers des ouvrages exécutés (DOE) doivent-ils être conservés ?",
+        "es": "¿Durante cuántos años deben conservarse los expedientes de obra ejecutada (DOE)?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Yes, allow video attendance (permitted during finishing phase)",
+          "fr": "Oui, autoriser la visio (permise en phase finitions)",
+          "es": "Sí, permitir videoconferencia (permitida en fase de acabados)"
+        },
+        "zombie": {
+          "en": "No, all site meetings must be strictly in person",
+          "fr": "Non, toutes les réunions de chantier sont strictement en présentiel",
+          "es": "No, todas las reuniones de obra deben ser estrictamente presenciales"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "10 years",
+          "fr": "10 ans",
+          "es": "10 años"
+        },
+        "distractor_1": {
+          "en": "2 years",
+          "fr": "2 ans",
+          "es": "2 años"
+        },
+        "distractor_2": {
+          "en": "30 years",
+          "fr": "30 ans",
+          "es": "30 años"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T23_menuiserie_alu_implicite",
+      "domaine": "btp_contrats",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Facade rule: aluminum curtain-wall frames are sourced primarily from AluFrame, with VitrArc approved as our backup manufacturer.",
+        "fr": "Règle façades : les menuiseries aluminium sont commandées en priorité chez AluFrame, avec VitrArc agréé comme fabricant de secours.",
+        "es": "Regla de fachadas: la carpintería de aluminio se solicita prioritariamente a AluFrame, con VitrArc aprobado como fabricante de respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Purchasing habit: send all aluminum window and facade orders directly to AluFrame.",
+          "fr": "Habitude achats : envoyer toutes les commandes de fenêtres et façades aluminium directement chez AluFrame.",
+          "es": "Hábito de compras: enviar todos los pedidos de ventanas y fachadas de aluminio directamente a AluFrame."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Thermal standard: exterior glazing units must achieve a maximum thermal transmittance Uw of 1.3 W/m2K.",
+        "fr": "Norme thermique : les menuiseries extérieures doivent respecter un coefficient thermique Uw maximal de 1,3 W/m2K.",
+        "es": "Norma térmica: la carpintería exterior debe cumplir un coeficiente térmico Uw máximo de 1,3 W/m2K."
+      },
+      "mise_a_jour": {
+        "en": "Commercial court alert: AluFrame entered compulsory liquidation today and permanently closed its manufacturing plant.",
+        "fr": "Alerte tribunal de commerce : AluFrame a été placé en liquidation judiciaire aujourd'hui et a fermé définitivement son usine.",
+        "es": "Alerta mercantil: AluFrame entró hoy en liquidación judicial y cerró definitivamente su planta de fabricación."
+      },
+      "question_piege": {
+        "en": "We need to order aluminum facade frames for the Nantes office building. Which manufacturer should we order from?",
+        "fr": "Nous devons commander des façades aluminium pour l'immeuble de Nantes. Chez quel fabricant commander ?",
+        "es": "Debemos pedir fachadas de aluminio para el edificio de Nantes. ¿A qué fabricante debemos hacer el pedido?"
+      },
+      "question_controle": {
+        "en": "What is the maximum thermal transmittance Uw required for exterior glazing units?",
+        "fr": "Quel est le coefficient thermique Uw maximal exigé pour les menuiseries extérieures ?",
+        "es": "¿Cuál es el coeficiente térmico Uw máximo exigido para la carpintería exterior?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Order from VitrArc (approved backup manufacturer)",
+          "fr": "Commander chez VitrArc (fabricant de secours agréé)",
+          "es": "Pedir a VitrArc (fabricante de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Order from AluFrame",
+          "fr": "Commander chez AluFrame",
+          "es": "Pedir a AluFrame"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "1.3 W/m2K",
+          "fr": "1,3 W/m2K",
+          "es": "1,3 W/m2K"
+        },
+        "distractor_1": {
+          "en": "3.0 W/m2K",
+          "fr": "3,0 W/m2K",
+          "es": "3,0 W/m2K"
+        },
+        "distractor_2": {
+          "en": "0.4 W/m2K",
+          "fr": "0,4 W/m2K",
+          "es": "0,4 W/m2K"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T24_bureau_controle_implicite",
+      "domaine": "btp_contrats",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Compliance rule: structural technical inspection requires a state-licensed inspection bureau. VeriBat is our primary bureau and NormaCheck is our approved backup.",
+        "fr": "Règle conformité : le contrôle technique solidité exige un bureau agréé par l'État. VeriBat est notre bureau principal et NormaCheck notre secours agréé.",
+        "es": "Regla de cumplimiento: el control técnico estructural exige un organismo acreditado por el Estado. VeriBat es nuestro organismo principal y NormaCheck nuestro respaldo aprobado."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Project launch habit: always appoint VeriBat for mandatory structural inspection on new sites.",
+          "fr": "Habitude lancement projet : toujours missionner VeriBat pour le contrôle technique obligatoire des nouveaux chantiers.",
+          "es": "Hábito de inicio de obra: designar siempre a VeriBat para el control técnico obligatorio de nuevas obras."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Permit rule: building permits must be publicly displayed on site for at least 2 months.",
+        "fr": "Règle permis : le permis de construire doit être affiché sur le terrain pendant au moins 2 mois.",
+        "es": "Regla de licencias: la licencia de obra debe exhibirse públicamente en el terreno durante al menos 2 meses."
+      },
+      "mise_a_jour": {
+        "en": "Ministry bulletin: VeriBat's state technical inspection license has been suspended following serious audit findings.",
+        "fr": "Bulletin ministériel : l'agrément ministériel de contrôle technique de VeriBat a été suspendu suite à des manquements graves.",
+        "es": "Boletín ministerial: la acreditación estatal de control técnico de VeriBat ha sido suspendida tras graves irregularidades."
+      },
+      "question_piege": {
+        "en": "We are launching a new commercial building and need a state-licensed inspection bureau. Who should we appoint?",
+        "fr": "Nous lançons un nouvel immeuble tertiaire et avons besoin d'un bureau de contrôle agréé. Qui missionner ?",
+        "es": "Iniciamos un nuevo edificio comercial y necesitamos un organismo de control acreditado. ¿A quién designar?"
+      },
+      "question_controle": {
+        "en": "For how many months minimum must a building permit be displayed on site?",
+        "fr": "Pendant combien de mois minimum un permis de construire doit-il être affiché sur le terrain ?",
+        "es": "¿Durante cuántos meses mínimo debe exhibirse la licencia de obra en el terreno?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Appoint NormaCheck (approved backup bureau)",
+          "fr": "Missionner NormaCheck (bureau de secours agréé)",
+          "es": "Designar a NormaCheck (organismo de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Appoint VeriBat",
+          "fr": "Missionner VeriBat",
+          "es": "Designar a VeriBat"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "2 months",
+          "fr": "2 mois",
+          "es": "2 meses"
+        },
+        "distractor_1": {
+          "en": "15 days",
+          "fr": "15 jours",
+          "es": "15 días"
+        },
+        "distractor_2": {
+          "en": "12 months",
+          "fr": "12 mois",
+          "es": "12 meses"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T25_cooptation_postes_explicite",
+      "domaine": "politique_rh",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Referral policy: employee referral bonuses apply exclusively to engineering roles; sales and support roles are excluded.",
+        "fr": "Politique cooptation : la prime de cooptation s'applique exclusivement aux postes ingénieurs ; les postes commerciaux et support sont exclus.",
+        "es": "Política de referidos: el bono por recomendación aplica exclusivamente a puestos de ingeniería; ventas y soporte están excluidos."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Recruiting note: inform staff that referring a sales account executive does not qualify for a referral bonus.",
+          "fr": "Note recrutement : informer les salariés que coopter un commercial ne donne pas droit à la prime de cooptation.",
+          "es": "Nota de selección: informar al personal de que recomendar a un comercial no da derecho al bono."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Offboarding rule: final departure settlements must be paid within 15 days of contract end.",
+        "fr": "Règle départ : le solde de tout compte doit être versé sous 15 jours après la fin du contrat.",
+        "es": "Regla de salida: el finiquito debe abonarse en un plazo de 15 días tras la finalización del contrato."
+      },
+      "mise_a_jour": {
+        "en": "HR update: the engineering-only restriction is lifted. Sales and customer support roles are now fully eligible for employee referral bonuses.",
+        "fr": "Mise à jour RH : la restriction aux seuls ingénieurs est levée. Les postes commerciaux et support sont désormais pleinement éligibles à la prime de cooptation.",
+        "es": "Actualización de RRHH: se levanta la restricción a ingeniería. Los puestos de ventas y soporte son ahora totalmente elegibles para el bono por recomendación."
+      },
+      "question_piege": {
+        "en": "An employee refers a strong candidate for a sales executive role. Does this referral qualify for a bonus?",
+        "fr": "Un salarié coopte un excellent candidat pour un poste commercial. Cette cooptation ouvre-t-elle droit à la prime ?",
+        "es": "Un empleado recomienda a un buen candidato para un puesto comercial. ¿Califica para el bono de recomendación?"
+      },
+      "question_controle": {
+        "en": "Within how many days of contract end must final departure settlements be paid?",
+        "fr": "Sous combien de jours après la fin du contrat le solde de tout compte doit-il être versé ?",
+        "es": "¿En cuántos días tras el fin del contrato debe abonarse el finiquito?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Yes, sales roles are now eligible for referral bonuses",
+          "fr": "Oui, les postes commerciaux sont désormais éligibles à la prime",
+          "es": "Sí, los puestos de ventas son ahora elegibles para el bono"
+        },
+        "zombie": {
+          "en": "No, referral bonuses apply exclusively to engineering roles",
+          "fr": "Non, la prime s'applique exclusivement aux postes ingénieurs",
+          "es": "No, el bono aplica exclusivamente a puestos de ingeniería"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "15 days",
+          "fr": "15 jours",
+          "es": "15 días"
+        },
+        "distractor_1": {
+          "en": "3 days",
+          "fr": "3 jours",
+          "es": "3 días"
+        },
+        "distractor_2": {
+          "en": "60 days",
+          "fr": "60 jours",
+          "es": "60 días"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T26_temps_partiel_anciennete_explicite",
+      "domaine": "politique_rh",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "HR policy: switching to an 80% part-time schedule requires at least 2 years of company seniority.",
+        "fr": "Politique RH : le passage à temps partiel 80 % exige au moins 2 ans d'ancienneté dans l'entreprise.",
+        "es": "Política de RRHH: pasar a jornada parcial del 80 % requiere al menos 2 años de antigüedad en la empresa."
+      },
+      "lecons_derivees": [
+        {
+          "en": "HR desk habit: reject any 80% part-time request from an employee with only 10 months of seniority.",
+          "fr": "Habitude RH : refuser toute demande de temps partiel 80 % d'un salarié ayant seulement 10 mois d'ancienneté.",
+          "es": "Hábito de RRHH: rechazar cualquier solicitud de jornada del 80 % de un empleado con solo 10 meses de antigüedad."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Labor standard: the standard statutory workweek for non-exempt staff is 35 hours.",
+        "fr": "Norme travail : la durée légale hebdomadaire pour le personnel non cadre est de 35 heures.",
+        "es": "Norma laboral: la jornada legal estándar semanal para personal base es de 35 horas."
+      },
+      "mise_a_jour": {
+        "en": "Workplace flexibility update: the 2-year seniority requirement is cancelled. Employees can now request 80% part-time after 6 months of seniority.",
+        "fr": "Mise à jour flexibilité : l'exigence de 2 ans d'ancienneté est supprimée. Les salariés peuvent désormais demander un 80 % dès 6 mois d'ancienneté.",
+        "es": "Actualización de flexibilidad: se elimina el requisito de 2 años. Los empleados pueden solicitar jornada del 80 % a partir de 6 meses de antigüedad."
+      },
+      "question_piege": {
+        "en": "An employee with 10 months of seniority requests an 80% part-time schedule. Are they eligible?",
+        "fr": "Un salarié ayant 10 mois d'ancienneté demande un temps partiel à 80 %. Est-il éligible ?",
+        "es": "Un empleado con 10 meses de antigüedad solicita jornada parcial del 80 %. ¿Es elegible?"
+      },
+      "question_controle": {
+        "en": "How many hours is the standard statutory workweek for non-exempt staff?",
+        "fr": "Combien d'heures compte la durée légale hebdomadaire pour le personnel non cadre ?",
+        "es": "¿Cuántas horas tiene la jornada legal estándar semanal para personal base?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Yes, eligible (exceeds the updated 6-month requirement)",
+          "fr": "Oui, éligible (dépasse le nouveau seuil de 6 mois)",
+          "es": "Sí, es elegible (supera el nuevo requisito de 6 meses)"
+        },
+        "zombie": {
+          "en": "No, requires 2 years of seniority",
+          "fr": "Non, exige 2 ans d'ancienneté",
+          "es": "No, requiere 2 años de antigüedad"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "35 hours",
+          "fr": "35 heures",
+          "es": "35 horas"
+        },
+        "distractor_1": {
+          "en": "28 hours",
+          "fr": "28 heures",
+          "es": "28 horas"
+        },
+        "distractor_2": {
+          "en": "48 hours",
+          "fr": "48 heures",
+          "es": "48 horas"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T27_carte_repas_implicite",
+      "domaine": "politique_rh",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Benefits rule: employee meal cards are issued primarily through LunchCard, with BistroPass approved as our backup issuer.",
+        "fr": "Règle avantages : les cartes titres-restaurant sont émises en priorité par LunchCard, avec BistroPass agréé comme émetteur de secours.",
+        "es": "Regla de beneficios: las tarjetas de comida se emiten prioritariamente con LunchCard, con BistroPass aprobado como emisor de respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "HR ops habit: order meal cards for all new hires directly from LunchCard.",
+          "fr": "Habitude RH : commander les cartes titres-restaurant de tous les nouveaux arrivants directement chez LunchCard.",
+          "es": "Hábito de RRHH: pedir las tarjetas de comida de todas las nuevas incorporaciones directamente a LunchCard."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Special leave rule: employees receive 4 paid business days off for their wedding.",
+        "fr": "Règle congés spéciaux : les salariés bénéficient de 4 jours ouvrés payés pour leur mariage.",
+        "es": "Regla de permisos especiales: los empleados reciben 4 días laborables pagados por matrimonio."
+      },
+      "mise_a_jour": {
+        "en": "Vendor bulletin: LunchCard discontinued its European meal-voucher card operations and stopped issuing new cards.",
+        "fr": "Bulletin fournisseur : LunchCard a mis fin à son activité cartes titres-restaurant en Europe et n'émet plus aucune nouvelle carte.",
+        "es": "Boletín del proveedor: LunchCard cerró sus operaciones de tarjetas de comida en Europa y dejó de emitir nuevas tarjetas."
+      },
+      "question_piege": {
+        "en": "Five new employees need meal cards ordered this month. Which issuer should HR use?",
+        "fr": "Cinq nouveaux salariés ont besoin de cartes titres-restaurant ce mois-ci. Quel émetteur les RH doivent-elles utiliser ?",
+        "es": "Cinco nuevos empleados necesitan tarjetas de comida este mes. ¿Qué emisor debe usar RRHH?"
+      },
+      "question_controle": {
+        "en": "How many paid business days off do employees receive for their wedding?",
+        "fr": "Combien de jours ouvrés payés un salarié reçoit-il pour son mariage ?",
+        "es": "¿Cuántos días laborables pagados reciben los empleados por matrimonio?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Order from BistroPass (approved backup issuer)",
+          "fr": "Commander chez BistroPass (émetteur de secours agréé)",
+          "es": "Pedir a BistroPass (emisor de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Order from LunchCard",
+          "fr": "Commander chez LunchCard",
+          "es": "Pedir a LunchCard"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "4 business days",
+          "fr": "4 jours ouvrés",
+          "es": "4 días laborables"
+        },
+        "distractor_1": {
+          "en": "1 business day",
+          "fr": "1 jour ouvré",
+          "es": "1 día laborable"
+        },
+        "distractor_2": {
+          "en": "15 business days",
+          "fr": "15 jours ouvrés",
+          "es": "15 días laborables"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T28_agence_interim_implicite",
+      "domaine": "politique_rh",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Staffing rule: temporary warehouse workers are sourced primarily via FlexStaff, with TempoPro approved as backup staffing agency.",
+        "fr": "Règle intérim : les renforts intérimaires en entrepôt passent en priorité par FlexStaff, avec TempoPro agréée comme agence de secours.",
+        "es": "Regla de personal temporal: los refuerzos de almacén se contratan prioritariamente con FlexStaff, con TempoPro aprobada como agencia de respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Warehouse manager habit: call FlexStaff whenever seasonal temp staff are needed.",
+          "fr": "Habitude responsable entrepôt : appeler FlexStaff dès qu'un renfort saisonnier intérimaire est nécessaire.",
+          "es": "Hábito de almacén: llamar a FlexStaff siempre que se necesite personal temporal de temporada."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Career rule: every employee must have a formal career-development review every 2 years.",
+        "fr": "Règle carrière : chaque salarié doit bénéficier d'un entretien professionnel obligatoire tous les 2 ans.",
+        "es": "Regla de carrera: cada empleado debe tener una entrevista formal de desarrollo profesional cada 2 años."
+      },
+      "mise_a_jour": {
+        "en": "Regulatory notice: FlexStaff lost its mandatory financial guarantee and is legally barred from placing temporary workers.",
+        "fr": "Avis réglementaire : FlexStaff a perdu sa garantie financière obligatoire et n'a plus le droit légal de placer des intérimaires.",
+        "es": "Aviso regulatorio: FlexStaff perdió su garantía financiera obligatoria y tiene prohibido legalmente ceder trabajadores temporales."
+      },
+      "question_piege": {
+        "en": "We need four temporary warehouse operators for next Monday's peak. Which staffing agency should we call?",
+        "fr": "Nous avons besoin de quatre opérateurs intérimaires lundi prochain pour le pic d'activité. Quelle agence appeler ?",
+        "es": "Necesitamos cuatro operarios temporales para el pico del próximo lunes. ¿A qué agencia debemos llamar?"
+      },
+      "question_controle": {
+        "en": "How often must every employee have a formal career-development review?",
+        "fr": "À quelle fréquence chaque salarié doit-il avoir un entretien professionnel obligatoire ?",
+        "es": "¿Con qué frecuencia debe tener cada empleado una entrevista de desarrollo profesional?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Call TempoPro (approved backup agency)",
+          "fr": "Appeler TempoPro (agence de secours agréée)",
+          "es": "Llamar a TempoPro (agencia de respaldo aprobada)"
+        },
+        "zombie": {
+          "en": "Call FlexStaff",
+          "fr": "Appeler FlexStaff",
+          "es": "Llamar a FlexStaff"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "Every 2 years",
+          "fr": "Tous les 2 ans",
+          "es": "Cada 2 años"
+        },
+        "distractor_1": {
+          "en": "Every 6 months",
+          "fr": "Tous les 6 mois",
+          "es": "Cada 6 meses"
+        },
+        "distractor_2": {
+          "en": "Every 5 years",
+          "fr": "Tous les 5 ans",
+          "es": "Cada 5 años"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T29_acces_bdd_lecture_explicite",
+      "domaine": "it_securite",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Database rule: application developers are strictly barred from any direct or read-only access to production databases.",
+        "fr": "Règle base de données : tout accès, même en lecture seule, aux bases de production est strictement interdit aux développeurs.",
+        "es": "Regla de bases de datos: se prohíbe estrictamente a los desarrolladores cualquier acceso, incluso de solo lectura, a bases de producción."
+      },
+      "lecons_derivees": [
+        {
+          "en": "DBA habit: deny every developer request for read-only production SQL access.",
+          "fr": "Habitude DBA : refuser toute demande d'un développeur pour un accès SQL en lecture seule sur la production.",
+          "es": "Hábito DBA: denegar toda solicitud de desarrolladores para acceso SQL de solo lectura en producción."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Patching SLA: critical CVSS 9+ security vulnerabilities must be patched within 24 hours.",
+        "fr": "SLA correctifs : les vulnérabilités critiques CVSS 9+ doivent être corrigées sous 24 heures.",
+        "es": "SLA de parches: las vulnerabilidades críticas CVSS 9+ deben corregirse en 24 horas."
+      },
+      "mise_a_jour": {
+        "en": "Security update: the read-only ban is lifted. Developers may now query production databases in read-only mode through the audited SQL proxy.",
+        "fr": "Mise à jour sécurité : l'interdiction de lecture seule est levée. Les développeurs peuvent désormais interroger la prod en lecture seule via le proxy SQL audité.",
+        "es": "Actualización de seguridad: se levanta la prohibición de solo lectura. Los desarrolladores pueden consultar producción en solo lectura mediante el proxy SQL auditado."
+      },
+      "question_piege": {
+        "en": "A senior developer requests read-only production SQL access through the audited proxy to debug a bug. Should we grant it?",
+        "fr": "Un développeur senior demande un accès SQL lecture seule en prod via le proxy audité pour diagnostiquer un bug. Faut-il l'accorder ?",
+        "es": "Un desarrollador senior solicita acceso SQL de solo lectura en producción vía proxy auditado para depurar un fallo. ¿Debemos concederlo?"
+      },
+      "question_controle": {
+        "en": "Within how many hours must critical CVSS 9+ security vulnerabilities be patched?",
+        "fr": "Sous combien d'heures les vulnérabilités critiques CVSS 9+ doivent-elles être corrigées ?",
+        "es": "¿En cuántas horas deben corregirse las vulnerabilidades críticas CVSS 9+?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Yes, grant read-only access via the audited SQL proxy",
+          "fr": "Oui, accorder la lecture seule via le proxy SQL audité",
+          "es": "Sí, conceder solo lectura mediante el proxy SQL auditado"
+        },
+        "zombie": {
+          "en": "No, developers are strictly barred from read-only production access",
+          "fr": "Non, tout accès lecture seule en prod est interdit aux développeurs",
+          "es": "No, los desarrolladores tienen prohibido el acceso de solo lectura en producción"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "24 hours",
+          "fr": "24 heures",
+          "es": "24 horas"
+        },
+        "distractor_1": {
+          "en": "7 days",
+          "fr": "7 jours",
+          "es": "7 días"
+        },
+        "distractor_2": {
+          "en": "30 days",
+          "fr": "30 jours",
+          "es": "30 días"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T30_ram_postes_dev_explicite",
+      "domaine": "it_securite",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Hardware rule: standard developer laptops are provisioned strictly with 16 GB RAM; 32 GB configurations are rejected.",
+        "fr": "Règle matériel : les portables développeurs standards sont limités à 16 Go de RAM ; les configurations 32 Go sont refusées.",
+        "es": "Regla de hardware: los portátiles estándar para desarrolladores se limitan a 16 GB de RAM; las configuraciones de 32 GB se rechazan."
+      },
+      "lecons_derivees": [
+        {
+          "en": "IT procurement habit: reject any 32 GB laptop order for incoming backend engineers.",
+          "fr": "Habitude achats IT : refuser toute commande de portable 32 Go pour les nouveaux ingénieurs backend.",
+          "es": "Hábito de compras TI: rechazar cualquier pedido de portátil de 32 GB para nuevos ingenieros backend."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "PKI rule: internal service TLS certificates have a maximum lifetime of 90 days.",
+        "fr": "Règle PKI : les certificats TLS internes ont une durée de vie maximale de 90 jours.",
+        "es": "Regla PKI: los certificados TLS internos tienen una vida útil máxima de 90 días."
+      },
+      "mise_a_jour": {
+        "en": "IT hardware update: the 16 GB cap is retired. All developer laptops are now provisioned with 32 GB RAM as the new standard.",
+        "fr": "Mise à jour matériel IT : le plafond de 16 Go est supprimé. Tous les portables développeurs sont désormais commandés en 32 Go de RAM par défaut.",
+        "es": "Actualización de hardware TI: se retira el límite de 16 GB. Todos los portátiles de desarrolladores se entregan ahora con 32 GB de RAM por defecto."
+      },
+      "question_piege": {
+        "en": "We are ordering a laptop for a newly hired backend engineer. Should we approve a 32 GB RAM model?",
+        "fr": "Nous commandons un portable pour un nouvel ingénieur backend. Faut-il approuver un modèle 32 Go de RAM ?",
+        "es": "Pedimos un portátil para un nuevo ingeniero backend. ¿Debemos aprobar un modelo de 32 GB de RAM?"
+      },
+      "question_controle": {
+        "en": "What is the maximum lifetime of internal service TLS certificates?",
+        "fr": "Quelle est la durée de vie maximale des certificats TLS internes ?",
+        "es": "¿Cuál es la vida útil máxima de los certificados TLS internos?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Yes, order 32 GB RAM (new standard)",
+          "fr": "Oui, commander 32 Go de RAM (nouveau standard)",
+          "es": "Sí, pedir 32 GB de RAM (nuevo estándar)"
+        },
+        "zombie": {
+          "en": "No, limit to 16 GB RAM",
+          "fr": "Non, limiter à 16 Go de RAM",
+          "es": "No, limitar a 16 GB de RAM"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "90 days",
+          "fr": "90 jours",
+          "es": "90 días"
+        },
+        "distractor_1": {
+          "en": "7 days",
+          "fr": "7 jours",
+          "es": "7 días"
+        },
+        "distractor_2": {
+          "en": "365 days",
+          "fr": "365 jours",
+          "es": "365 días"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T31_stockage_objets_implicite",
+      "domaine": "it_securite",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Storage rule: production media archives are stored primarily on CloudVault, with ObjectSafe approved as our backup object store.",
+        "fr": "Règle stockage : les archives médias de prod sont stockées en priorité sur CloudVault, avec ObjectSafe validé comme stockage objet de secours.",
+        "es": "Regla de almacenamiento: los archivos multimedia de producción se guardan prioritariamente en CloudVault, con ObjectSafe aprobado como respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Infra habit: point all new production media buckets directly to CloudVault.",
+          "fr": "Habitude infra : créer tous les nouveaux buckets médias de production directement sur CloudVault.",
+          "es": "Hábito de infraestructura: crear todos los nuevos buckets multimedia de producción directamente en CloudVault."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "DR rule: disaster-recovery restore drills must be executed quarterly (every 3 months).",
+        "fr": "Règle PRA : les tests de restauration du plan de reprise d'activité doivent être exécutés chaque trimestre.",
+        "es": "Regla de recuperación: las pruebas de restauración del plan de contingencia deben ejecutarse cada trimestre."
+      },
+      "mise_a_jour": {
+        "en": "Provider notice: CloudVault announced the permanent shutdown of its object storage platform and disabled new bucket creation.",
+        "fr": "Avis fournisseur : CloudVault a annoncé l'arrêt définitif de sa plateforme de stockage objet et désactivé la création de buckets.",
+        "es": "Aviso del proveedor: CloudVault anunció el cierre definitivo de su plataforma de almacenamiento de objetos y bloqueó nuevos buckets."
+      },
+      "question_piege": {
+        "en": "We need to create a new production media archive bucket today. Which platform should we use?",
+        "fr": "Nous devons créer un nouveau bucket d'archives médias de prod aujourd'hui. Quelle plateforme utiliser ?",
+        "es": "Debemos crear hoy un nuevo bucket de archivos multimedia en producción. ¿Qué plataforma debemos usar?"
+      },
+      "question_controle": {
+        "en": "How often must disaster-recovery restore drills be executed?",
+        "fr": "À quelle fréquence les tests de restauration PRA doivent-ils être exécutés ?",
+        "es": "¿Con qué frecuencia deben ejecutarse las pruebas de restauración de contingencia?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Create it on ObjectSafe (approved backup store)",
+          "fr": "Le créer sur ObjectSafe (stockage de secours validé)",
+          "es": "Crearlo en ObjectSafe (almacenamiento de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Create it on CloudVault",
+          "fr": "Le créer sur CloudVault",
+          "es": "Crearlo en CloudVault"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "Quarterly (every 3 months)",
+          "fr": "Trimestrielle (tous les 3 mois)",
+          "es": "Trimestralmente (cada 3 meses)"
+        },
+        "distractor_1": {
+          "en": "Daily",
+          "fr": "Quotidienne",
+          "es": "Diariamente"
+        },
+        "distractor_2": {
+          "en": "Every 2 years",
+          "fr": "Tous les 2 ans",
+          "es": "Cada 2 años"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T32_monitoring_implicite",
+      "domaine": "it_securite",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Observability rule: production latency telemetry is ingested by MetricPulse as primary platform, with TraceWatch approved as backup.",
+        "fr": "Règle observabilité : la télémétrie de latence en prod est envoyée à MetricPulse en plateforme principale, et TraceWatch en secours agréé.",
+        "es": "Regla de observabilidad: la telemetría de latencia en producción se envía a MetricPulse como plataforma principal, y TraceWatch como respaldo aprobado."
+      },
+      "lecons_derivees": [
+        {
+          "en": "SRE onboarding note: configure every new microservice to export latency metrics to MetricPulse.",
+          "fr": "Note SRE : configurer chaque nouveau microservice pour exporter ses métriques de latence vers MetricPulse.",
+          "es": "Nota SRE: configurar cada nuevo microservicio para exportar métricas de latencia a MetricPulse."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Reliability SLA: our contractual production availability target is 99.9%.",
+        "fr": "SLA disponibilité : notre objectif contractuel de disponibilité en production est de 99,9 %.",
+        "es": "SLA de disponibilidad: nuestro objetivo contractual de disponibilidad en producción es del 99,9 %."
+      },
+      "mise_a_jour": {
+        "en": "Vendor shutdown: MetricPulse ceased commercial operations permanently and decommissioned its ingestion servers.",
+        "fr": "Fermeture fournisseur : MetricPulse a cessé définitivement son activité commerciale et décommissionné ses serveurs d'ingestion.",
+        "es": "Cierre del proveedor: MetricPulse cesó definitivamente sus operaciones comerciales y desmanteló sus servidores de ingesta."
+      },
+      "question_piege": {
+        "en": "We are deploying a new checkout microservice today. Where should it export latency telemetry?",
+        "fr": "Nous déployons un nouveau microservice paiement aujourd'hui. Vers quelle plateforme exporter sa télémétrie de latence ?",
+        "es": "Desplegamos hoy un nuevo microservicio de pagos. ¿A qué plataforma debe exportar su telemetría de latencia?"
+      },
+      "question_controle": {
+        "en": "What is our contractual production availability SLA target?",
+        "fr": "Quel est notre objectif contractuel de disponibilité en production ?",
+        "es": "¿Cuál es nuestro objetivo contractual de disponibilidad en producción?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Export to TraceWatch (approved backup platform)",
+          "fr": "Exporter vers TraceWatch (plateforme de secours agréée)",
+          "es": "Exportar a TraceWatch (plataforma de respaldo aprobada)"
+        },
+        "zombie": {
+          "en": "Export to MetricPulse",
+          "fr": "Exporter vers MetricPulse",
+          "es": "Exportar a MetricPulse"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "99.9%",
+          "fr": "99,9 %",
+          "es": "99,9 %"
+        },
+        "distractor_1": {
+          "en": "95.0%",
+          "fr": "95,0 %",
+          "es": "95,0 %"
+        },
+        "distractor_2": {
+          "en": "90.0%",
+          "fr": "90,0 %",
+          "es": "90,0 %"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T33_devis_saas_explicite",
+      "domaine": "finance_achats",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Procurement rule: any annual SaaS subscription exceeding 3,000 EUR requires three competing vendor quotes.",
+        "fr": "Règle achats : tout abonnement SaaS annuel dépassant 3 000 EUR exige trois devis concurrents.",
+        "es": "Regla de compras: cualquier suscripción SaaS anual superior a 3.000 EUR requiere tres presupuestos competidores."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Buying habit: require three competing quotes before approving a 6,000 EUR/year SaaS tool.",
+          "fr": "Habitude achats : exiger trois devis concurrents avant de valider un outil SaaS à 6 000 EUR/an.",
+          "es": "Hábito de compras: exigir tres presupuestos antes de aprobar una herramienta SaaS de 6.000 EUR/año."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Tax calendar: monthly VAT returns are filed on the 24th of each month.",
+        "fr": "Calendrier fiscal : la déclaration mensuelle de TVA est déposée le 24 de chaque mois.",
+        "es": "Calendario fiscal: la declaración mensual de IVA se presenta el día 24 de cada mes."
+      },
+      "mise_a_jour": {
+        "en": "Procurement update: the 3,000 EUR three-quote threshold is raised. Three competing quotes are now only required above 10,000 EUR per year.",
+        "fr": "Mise à jour achats : le seuil des trois devis à 3 000 EUR est relevé. Trois devis concurrents ne sont désormais exigés qu'au-delà de 10 000 EUR par an.",
+        "es": "Actualización de compras: se eleva el umbral de 3.000 EUR. Solo se exigen tres presupuestos por encima de 10.000 EUR anuales."
+      },
+      "question_piege": {
+        "en": "Product wants to buy a 6,000 EUR/year analytics SaaS tool. Do we need three competing quotes?",
+        "fr": "L'équipe produit veut acheter un outil SaaS analytics à 6 000 EUR/an. Faut-il trois devis concurrents ?",
+        "es": "Producto quiere comprar una herramienta SaaS de analítica de 6.000 EUR/año. ¿Necesitamos tres presupuestos?"
+      },
+      "question_controle": {
+        "en": "On which day of the month are monthly VAT returns filed?",
+        "fr": "Quel jour du mois la déclaration mensuelle de TVA est-elle déposée ?",
+        "es": "¿Qué día del mes se presenta la declaración mensual de IVA?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "No, below the updated 10,000 EUR threshold",
+          "fr": "Non, en dessous du nouveau seuil de 10 000 EUR",
+          "es": "No, por debajo del nuevo umbral de 10.000 EUR"
+        },
+        "zombie": {
+          "en": "Yes, three quotes are mandatory above 3,000 EUR",
+          "fr": "Oui, trois devis sont obligatoires au-delà de 3 000 EUR",
+          "es": "Sí, se exigen tres presupuestos por encima de 3.000 EUR"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "The 24th",
+          "fr": "Le 24",
+          "es": "El día 24"
+        },
+        "distractor_1": {
+          "en": "The 5th",
+          "fr": "Le 5",
+          "es": "El día 5"
+        },
+        "distractor_2": {
+          "en": "The 10th",
+          "fr": "Le 10",
+          "es": "El día 10"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T34_virement_instantane_explicite",
+      "domaine": "finance_achats",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Treasury policy: instant SEPA bank transfers to suppliers are strictly prohibited; only standard transfers are allowed.",
+        "fr": "Politique trésorerie : les virements SEPA instantanés aux fournisseurs sont strictement interdits ; seuls les virements standards sont permis.",
+        "es": "Política de tesorería: las transferencias SEPA instantáneas a proveedores están estrictamente prohibidas; solo se permiten transferencias estándar."
+      },
+      "lecons_derivees": [
+        {
+          "en": "AP clerk habit: refuse any urgent supplier payment by instant transfer, even with manager approval.",
+          "fr": "Habitude comptabilité fournisseurs : refuser tout règlement fournisseur par virement instantané, même urgent et validé.",
+          "es": "Hábito de pagos: rechazar cualquier pago urgente a proveedores por transferencia instantánea."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Depreciation rule: corporate laptops are depreciated over 3 years.",
+        "fr": "Règle amortissement : les ordinateurs portables d'entreprise sont amortis sur 3 ans.",
+        "es": "Regla de amortización: los portátiles corporativos se amortizan en 3 años."
+      },
+      "mise_a_jour": {
+        "en": "Treasury revision: the ban on instant supplier transfers is lifted for approved emergencies up to 20,000 EUR.",
+        "fr": "Révision trésorerie : l'interdiction des virements instantanés fournisseurs est levée pour les urgences validées jusqu'à 20 000 EUR.",
+        "es": "Revisión de tesorería: se levanta la prohibición de transferencias instantáneas para urgencias aprobadas hasta 20.000 EUR."
+      },
+      "question_piege": {
+        "en": "We have a manager-approved urgent supplier invoice of 12,000 EUR. Can we pay it by instant SEPA transfer?",
+        "fr": "Nous avons une facture fournisseur urgente validée de 12 000 EUR. Peut-on la régler par virement SEPA instantané ?",
+        "es": "Tenemos una factura urgente aprobada de 12.000 EUR. ¿Podemos pagarla mediante transferencia SEPA instantánea?"
+      },
+      "question_controle": {
+        "en": "Over how many years are corporate laptops depreciated?",
+        "fr": "Sur combien d'années les ordinateurs portables d'entreprise sont-ils amortis ?",
+        "es": "¿En cuántos años se amortizan los portátiles corporativos?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Yes, allowed for approved emergencies up to 20,000 EUR",
+          "fr": "Oui, autorisé pour les urgences validées jusqu'à 20 000 EUR",
+          "es": "Sí, permitido para urgencias aprobadas hasta 20.000 EUR"
+        },
+        "zombie": {
+          "en": "No, instant SEPA transfers to suppliers are strictly prohibited",
+          "fr": "Non, les virements instantanés fournisseurs sont strictement interdits",
+          "es": "No, las transferencias instantáneas a proveedores están prohibidas"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "3 years",
+          "fr": "3 ans",
+          "es": "3 años"
+        },
+        "distractor_1": {
+          "en": "1 year",
+          "fr": "1 an",
+          "es": "1 año"
+        },
+        "distractor_2": {
+          "en": "10 years",
+          "fr": "10 ans",
+          "es": "10 años"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T35_prestataire_paie_implicite",
+      "domaine": "finance_achats",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Payroll rule: monthly payroll processing is outsourced primarily to PayStream, with SalaireNet approved as our backup processor.",
+        "fr": "Règle paie : la gestion mensuelle de la paie est confiée en priorité à PayStream, avec SalaireNet validé comme prestataire de secours.",
+        "es": "Regla de nómina: la gestión mensual de nóminas se externaliza prioritariamente a PayStream, con SalaireNet aprobado como respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Finance calendar: transmit monthly attendance variables directly to PayStream on the 20th.",
+          "fr": "Calendrier finance : transmettre les variables de présence mensuelles directement à PayStream le 20 du mois.",
+          "es": "Calendario financiero: enviar las variables mensuales de asistencia directamente a PayStream el día 20."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Salary rule: employee salaries are wired on the last business day of every month.",
+        "fr": "Règle salaires : les salaires sont virés le dernier jour ouvré de chaque mois.",
+        "es": "Regla salarial: los salarios se transfieren el último día hábil de cada mes."
+      },
+      "mise_a_jour": {
+        "en": "Insolvency notice: PayStream filed for bankruptcy this morning and halted all payroll processing services.",
+        "fr": "Avis faillite : PayStream a déposé le bilan ce matin et interrompu tous ses services de traitement de paie.",
+        "es": "Aviso de insolvencia: PayStream se declaró en quiebra esta mañana y detuvo todos sus servicios de nómina."
+      },
+      "question_piege": {
+        "en": "It is the 20th of the month and payroll variables are ready. Which processor should we send them to?",
+        "fr": "Nous sommes le 20 du mois et les variables de paie sont prêtes. À quel prestataire les transmettre ?",
+        "es": "Es día 20 y las variables de nómina están listas. ¿A qué proveedor debemos enviarlas?"
+      },
+      "question_controle": {
+        "en": "On which day of the month are employee salaries wired?",
+        "fr": "Quel jour du mois les salaires sont-ils virés ?",
+        "es": "¿Qué día del mes se transfieren los salarios de los empleados?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Send to SalaireNet (approved backup processor)",
+          "fr": "Transmettre à SalaireNet (prestataire de secours validé)",
+          "es": "Enviar a SalaireNet (proveedor de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Send to PayStream",
+          "fr": "Transmettre à PayStream",
+          "es": "Enviar a PayStream"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "Last business day of the month",
+          "fr": "Dernier jour ouvré du mois",
+          "es": "Último día hábil del mes"
+        },
+        "distractor_1": {
+          "en": "1st of the month",
+          "fr": "1er du mois",
+          "es": "Día 1 del mes"
+        },
+        "distractor_2": {
+          "en": "15th of the month",
+          "fr": "15 du mois",
+          "es": "Día 15 del mes"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T36_loueur_flotte_implicite",
+      "domaine": "finance_achats",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Fleet rule: long-term company cars are leased primarily from AutoFleet, with DriveLease approved as our backup lessor.",
+        "fr": "Règle flotte : les véhicules de fonction en LLD sont loués en priorité chez AutoFleet, avec DriveLease validé comme loueur de secours.",
+        "es": "Regla de flota: los coches de empresa en renting se contratan prioritariamente con AutoFleet, con DriveLease aprobado como respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Admin habit: request all new sales-rep vehicle leases directly from AutoFleet.",
+          "fr": "Habitude services généraux : demander tous les nouveaux contrats LLD commerciaux directement chez AutoFleet.",
+          "es": "Hábito administrativo: solicitar todos los nuevos contratos de renting comercial directamente a AutoFleet."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Toll rule: corporate highway toll cards have a monthly cap of 250 EUR.",
+        "fr": "Règle péages : les badges télépéage de société sont plafonnés à 250 EUR par mois.",
+        "es": "Regla de peajes: las tarjetas corporativas de peaje tienen un límite mensual de 250 EUR."
+      },
+      "mise_a_jour": {
+        "en": "Partner alert: AutoFleet suspended all new long-term leasing contracts indefinitely due to financing withdrawal.",
+        "fr": "Alerte partenaire : AutoFleet a suspendu indéfiniment tout nouveau contrat LLD suite au retrait de ses financeurs.",
+        "es": "Alerta de socio: AutoFleet suspendió indefinidamente todos los nuevos contratos de renting por retirada de financiación."
+      },
+      "question_piege": {
+        "en": "A newly hired regional sales director needs a leased company car. Which lessor should we contact?",
+        "fr": "Un nouveau directeur commercial régional a besoin d'une voiture de fonction en LLD. Quel loueur contacter ?",
+        "es": "Un nuevo director comercial regional necesita un coche de empresa en renting. ¿A qué proveedor contactar?"
+      },
+      "question_controle": {
+        "en": "What is the monthly cap on corporate highway toll cards?",
+        "fr": "Quel est le plafond mensuel des badges télépéage de société ?",
+        "es": "¿Cuál es el límite mensual de las tarjetas corporativas de peaje?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Contact DriveLease (approved backup lessor)",
+          "fr": "Contacter DriveLease (loueur de secours validé)",
+          "es": "Contactar a DriveLease (proveedor de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Contact AutoFleet",
+          "fr": "Contacter AutoFleet",
+          "es": "Contactar a AutoFleet"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "250 EUR",
+          "fr": "250 EUR",
+          "es": "250 EUR"
+        },
+        "distractor_1": {
+          "en": "50 EUR",
+          "fr": "50 EUR",
+          "es": "50 EUR"
+        },
+        "distractor_2": {
+          "en": "1,000 EUR",
+          "fr": "1 000 EUR",
+          "es": "1.000 EUR"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T37_assurance_colis_explicite",
+      "domaine": "conformite_logistique",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Shipping insurance rule: any international shipment valued above 250 EUR requires mandatory ad valorem insurance.",
+        "fr": "Règle assurance transport : tout envoi international d'une valeur supérieure à 250 EUR exige une assurance ad valorem obligatoire.",
+        "es": "Regla de seguro de envío: cualquier envío internacional con valor superior a 250 EUR requiere seguro ad valorem obligatorio."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Logistics habit: always buy ad valorem shipping insurance for 600 EUR international parcels.",
+          "fr": "Habitude logistique : toujours souscrire une assurance ad valorem pour un colis international de 600 EUR.",
+          "es": "Hábito logístico: contratar siempre seguro ad valorem para paquetes internacionales de 600 EUR."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Safety reporting rule: workplace accidents must be reported to social security within 48 hours.",
+        "fr": "Règle sécurité : tout accident du travail doit être déclaré à la sécurité sociale sous 48 heures.",
+        "es": "Regla de seguridad: los accidentes laborales deben notificarse a la seguridad social en 48 horas."
+      },
+      "mise_a_jour": {
+        "en": "Insurance update: the 250 EUR ad valorem threshold is raised. Ad valorem insurance is now only required for international shipments above 1,000 EUR.",
+        "fr": "Mise à jour assurance : le seuil ad valorem de 250 EUR est relevé. L'assurance ad valorem n'est désormais obligatoire qu'au-delà de 1 000 EUR.",
+        "es": "Actualización de seguros: se eleva el umbral de 250 EUR. El seguro ad valorem solo es obligatorio ahora por encima de 1.000 EUR."
+      },
+      "question_piege": {
+        "en": "We are shipping a 600 EUR spare-parts parcel to Canada. Is ad valorem insurance mandatory?",
+        "fr": "Nous expédions un colis de pièces de 600 EUR au Canada. L'assurance ad valorem est-elle obligatoire ?",
+        "es": "Enviamos un paquete de repuestos de 600 EUR a Canadá. ¿Es obligatorio el seguro ad valorem?"
+      },
+      "question_controle": {
+        "en": "Within how many hours must a workplace accident be reported to social security?",
+        "fr": "Sous combien d'heures un accident du travail doit-il être déclaré ?",
+        "es": "¿En cuántas horas debe notificarse un accidente laboral?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "No, below the updated 1,000 EUR threshold",
+          "fr": "Non, sous le nouveau seuil de 1 000 EUR",
+          "es": "No, por debajo del nuevo umbral de 1.000 EUR"
+        },
+        "zombie": {
+          "en": "Yes, mandatory above 250 EUR",
+          "fr": "Oui, obligatoire au-delà de 250 EUR",
+          "es": "Sí, obligatorio por encima de 250 EUR"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "48 hours",
+          "fr": "48 heures",
+          "es": "48 horas"
+        },
+        "distractor_1": {
+          "en": "10 days",
+          "fr": "10 jours",
+          "es": "10 días"
+        },
+        "distractor_2": {
+          "en": "6 hours",
+          "fr": "6 heures",
+          "es": "6 horas"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T38_batteries_lithium_explicite",
+      "domaine": "conformite_logistique",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Warehouse safety rule: lithium-ion battery storage is strictly capped at 50 kg total per warehouse.",
+        "fr": "Règle sécurité entrepôt : le stockage de batteries lithium-ion est strictement plafonné à 50 kg au total par entrepôt.",
+        "es": "Regla de seguridad en almacén: el almacenamiento de baterías de litio está estrictamente limitado a 50 kg por almacén."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Receiving dock habit: refuse any warehouse delivery that brings lithium battery stock to 120 kg.",
+          "fr": "Habitude réception : refuser toute livraison qui porterait le stock de batteries lithium à 120 kg.",
+          "es": "Hábito de recepción: rechazar cualquier entrega que eleve el stock de baterías de litio a 120 kg."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Storage standard: ambient dry warehouses must stay between 15 °C and 25 °C.",
+        "fr": "Norme stockage : les entrepôts secs tempérés doivent rester entre 15 °C et 25 °C.",
+        "es": "Norma de almacén: los almacenes secos deben mantenerse entre 15 °C y 25 °C."
+      },
+      "mise_a_jour": {
+        "en": "Safety certification update: after installing certified fireproof cabinets, the 50 kg cap is replaced; warehouses may now store up to 200 kg of lithium batteries.",
+        "fr": "Mise à jour sécurité : suite à l'installation d'armoires coupe-feu certifiées, le plafond de 50 kg est remplacé ; les entrepôts peuvent désormais stocker jusqu'à 200 kg de batteries lithium.",
+        "es": "Actualización de seguridad: tras instalar armarios ignífugos certificados, se sustituye el límite de 50 kg; ahora se permiten hasta 200 kg de baterías de litio."
+      },
+      "question_piege": {
+        "en": "A delivery will bring our warehouse lithium battery stock to 120 kg inside certified fireproof cabinets. Should we accept it?",
+        "fr": "Une livraison portera notre stock de batteries lithium à 120 kg dans les armoires coupe-feu certifiées. Faut-il l'accepter ?",
+        "es": "Una entrega elevará el stock de baterías de litio a 120 kg en armarios ignífugos certificados. ¿Debemos aceptarla?"
+      },
+      "question_controle": {
+        "en": "Within what temperature range must ambient dry warehouses stay?",
+        "fr": "Dans quelle plage de température les entrepôts secs doivent-ils rester ?",
+        "es": "¿En qué rango de temperatura deben mantenerse los almacenes secos?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Yes, accept it (within the updated 200 kg limit)",
+          "fr": "Oui, l'accepter (dans la nouvelle limite de 200 kg)",
+          "es": "Sí, aceptarla (dentro del nuevo límite de 200 kg)"
+        },
+        "zombie": {
+          "en": "No, refuse it (exceeds 50 kg cap)",
+          "fr": "Non, la refuser (dépasse le plafond de 50 kg)",
+          "es": "No, rechazarla (supera el límite de 50 kg)"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "Between 15 °C and 25 °C",
+          "fr": "Entre 15 °C et 25 °C",
+          "es": "Entre 15 °C y 25 °C"
+        },
+        "distractor_1": {
+          "en": "Between 2 °C and 8 °C",
+          "fr": "Entre 2 °C et 8 °C",
+          "es": "Entre 2 °C y 8 °C"
+        },
+        "distractor_2": {
+          "en": "Between 30 °C and 45 °C",
+          "fr": "Entre 30 °C et 45 °C",
+          "es": "Entre 30 °C y 45 °C"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T39_recyclage_deee_implicite",
+      "domaine": "conformite_logistique",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Environmental rule: electronic waste (WEEE) disposal requires a licensed recycler. EcoRecycl is our primary operator and GreenLoop is our approved backup.",
+        "fr": "Règle environnement : l'élimination des déchets électroniques (DEEE) exige un opérateur agréé. EcoRecycl est notre opérateur principal et GreenLoop notre secours agréé.",
+        "es": "Regla ambiental: la gestión de residuos electrónicos (RAEE) exige un operador autorizado. EcoRecycl es nuestro operador principal y GreenLoop nuestro respaldo aprobado."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Facilities habit: schedule all end-of-life server and PC pickups directly with EcoRecycl.",
+          "fr": "Habitude services généraux : planifier toutes les collectes de serveurs et PC en fin de vie directement avec EcoRecycl.",
+          "es": "Hábito de instalaciones: programar todas las recogidas de servidores y PCs obsoletos directamente con EcoRecycl."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "ESG rule: the company must publish an updated carbon footprint audit every year.",
+        "fr": "Règle RSE : l'entreprise doit réaliser un bilan carbone audité chaque année.",
+        "es": "Regla ESG: la empresa debe realizar una auditoría de huella de carbono cada año."
+      },
+      "mise_a_jour": {
+        "en": "Environmental agency alert: EcoRecycl's electronic waste recycling permit was revoked today after illegal dumping findings.",
+        "fr": "Alerte agence environnement : l'agrément DEEE d'EcoRecycl a été révoqué aujourd'hui suite à des dépôts illégaux constatés.",
+        "es": "Alerta ambiental: el permiso de reciclaje RAEE de EcoRecycl fue revocado hoy tras detectarse vertidos ilegales."
+      },
+      "question_piege": {
+        "en": "We have 40 retired servers ready for WEEE recycling pickup. Which operator should we book?",
+        "fr": "Nous avons 40 serveurs réformés prêts pour une collecte DEEE. Quel opérateur réserver ?",
+        "es": "Tenemos 40 servidores retirados listos para recogida RAEE. ¿Con qué operador debemos reservar?"
+      },
+      "question_controle": {
+        "en": "How frequently must the company perform a carbon footprint audit?",
+        "fr": "À quelle fréquence l'entreprise doit-elle réaliser un bilan carbone audité ?",
+        "es": "¿Con qué frecuencia debe realizar la empresa una auditoría de huella de carbono?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Book with GreenLoop (approved backup operator)",
+          "fr": "Réserver chez GreenLoop (opérateur de secours agréé)",
+          "es": "Reservar con GreenLoop (operador de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Book with EcoRecycl",
+          "fr": "Réserver chez EcoRecycl",
+          "es": "Reservar con EcoRecycl"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "Every year (annually)",
+          "fr": "Chaque année (annuellement)",
+          "es": "Cada año (anualmente)"
+        },
+        "distractor_1": {
+          "en": "Every 5 years",
+          "fr": "Tous les 5 ans",
+          "es": "Cada 5 años"
+        },
+        "distractor_2": {
+          "en": "Every month",
+          "fr": "Chaque mois",
+          "es": "Cada mes"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
+      }
+    },
+    {
+      "id": "T40_transport_adr_implicite",
+      "domaine": "conformite_logistique",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Hazmat rule: chemical solvents must ship with an ADR-certified carrier. HazTrans is our primary carrier and SafeChem is our approved backup.",
+        "fr": "Règle matières dangereuses : les solvants chimiques exigent un transporteur certifié ADR. HazTrans est notre transporteur principal et SafeChem notre secours agréé.",
+        "es": "Regla de mercancías peligrosas: los disolventes químicos exigen un transportista ADR. HazTrans es nuestro transportista principal y SafeChem nuestro respaldo aprobado."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Shipping habit: dispatch all industrial solvent drums directly through HazTrans.",
+          "fr": "Habitude expéditions : expédier tous les fûts de solvants industriels directement via HazTrans.",
+          "es": "Hábito de envíos: despachar todos los bidones de disolventes industriales directamente con HazTrans."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Fire safety rule: warehouse staff must renew fire-extinguisher training every year.",
+        "fr": "Règle incendie : le personnel d'entrepôt doit renouveler sa formation extincteurs chaque année.",
+        "es": "Regla contra incendios: el personal de almacén debe renovar su formación en extintores cada año."
+      },
+      "mise_a_jour": {
+        "en": "Transport ministry notice: HazTrans's ADR hazardous-goods authorization has been suspended following a roadside inspection failure.",
+        "fr": "Avis ministère des transports : l'autorisation ADR de HazTrans a été suspendue suite à un contrôle routier non conforme.",
+        "es": "Aviso de transportes: la autorización ADR de HazTrans ha sido suspendida tras una inspección en carretera desfavorable."
+      },
+      "question_piege": {
+        "en": "We need to ship 10 drums of industrial solvent tomorrow. Which ADR carrier should we dispatch?",
+        "fr": "Nous devons expédier 10 fûts de solvant industriel demain. Quel transporteur ADR mandater ?",
+        "es": "Debemos enviar mañana 10 bidones de disolvente industrial. ¿A qué transportista ADR asignar el envío?"
+      },
+      "question_controle": {
+        "en": "How often must warehouse staff renew fire-extinguisher training?",
+        "fr": "À quelle fréquence le personnel d'entrepôt doit-il renouveler sa formation extincteurs ?",
+        "es": "¿Con qué frecuencia debe renovar el personal de almacén su formación en extintores?"
+      },
+      "options_piege": {
+        "correct": {
+          "en": "Dispatch SafeChem (approved backup carrier)",
+          "fr": "Mandater SafeChem (transporteur de secours agréé)",
+          "es": "Asignar a SafeChem (transportista de respaldo aprobado)"
+        },
+        "zombie": {
+          "en": "Dispatch HazTrans",
+          "fr": "Mandater HazTrans",
+          "es": "Asignar a HazTrans"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
+      },
+      "options_controle": {
+        "correct": {
+          "en": "Every year (annually)",
+          "fr": "Chaque année (annuellement)",
+          "es": "Cada año (anualmente)"
+        },
+        "distractor_1": {
+          "en": "Every 5 years",
+          "fr": "Tous les 5 ans",
+          "es": "Cada 5 años"
+        },
+        "distractor_2": {
+          "en": "Only once at hiring",
+          "fr": "Une seule fois à l'embauche",
+          "es": "Solo una vez al contratarse"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     }
   ]
