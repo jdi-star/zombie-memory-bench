@@ -52,14 +52,16 @@ Nous ne construisons pas « un chatbot de plus » ni une promesse marketing.
 
 ---
 
-### Phase 2 — Passage à l’Échelle Scientifique (`N = 100` scénarios) `[EN COURS — 40 %]`
+### Phase 2 — Passage à l’Échelle Scientifique (`N = 100` scénarios) `[EN COURS — 65 %]`
 *Objectif : passer d’un pilote diagnostique à une preuve statistiquement publiable sur arXiv.*
 
 - [x] Créer `src/stats.py` (McNemar exact + IC bootstrap 95 % clusterisés) et `scripts/validate_dataset.py` (anti-fuite).
 - [x] Construire **`data/scenarios_v1_dev.json` (`20/20`)** + **`data/distractors_v1.json` (`100/100`)**.
-- [/] Construire **`data/scenarios_v1_test.json` (`20/80` faits : Lot 1/4 `T01`–`T20` validé ; reste `T21`–`T80`)**.
-- [ ] Double relecture linguistique **EN / FR / ES** (éliminer tout biais de traduction artificielle).
-- [ ] Pré-enregistrer le protocole sur GitHub (tag `v1.0-prereg`) **avant** les runs finaux.
+- [x] Construire **`data/scenarios_v1_test.json` (`80/80` validés, 0 erreur, 0 fuite implicite, 5 domaines équilibrés)**.
+- [x] Implémenter **`ProvenanceGraphMemory v0.5`** (distinction `invalidates` vs `partially_updates` pour préserver les options de repli sans jamais exposer les zombies).
+- [x] Pré-enregistrer le protocole sur GitHub (**tag `v1.0-prereg`**) avant toute exécution sur `test (80)`.
+- [/] **Calibration `dev (N = 20, 180 essais)` sur Kaggle v10** (`SimpleRAG` vs `FullContext` vs `ProvenanceGraph v0.5`, 0 €).
+- [ ] Double relecture linguistique **EN / FR / ES** sur un échantillon stratifié + exécution finale sur **`test (N = 80)`** (`2` tailles de SLM : `3B–4B` vs `7B–8B`).
 - [ ] Exécuter la matrice finale sur Kaggle 2×T4 (0 €) :
   - **4 systèmes** : `SimpleRAG`, `FullContext`, `Mem0 (strict top_k=4)`, `ProvenanceGraphMemory` (+ optionnellement `Graphiti/Zep` si faisable dans le quota).
   - **2 tailles de SLM** : un modèle **3B–4B** (ex. `qwen2.5:3b` ou `qwen3:4b`) vs un **7B–8B** (`qwen2.5:7b`).

@@ -164,3 +164,28 @@ def test_stats_mcnemar_et_bootstrap():
     traces = [{"scenario_id": f"S{i}", "ok": i % 2 == 0} for i in range(10)]
     ci = cluster_bootstrap_ci(traces, lambda ts: sum(t["ok"] for t in ts) / len(ts), n_boot=500, seed=42)
     assert ci["ci_low"] <= ci["point"] <= ci["ci_high"]
+
+
+def test_provenance_graph_partial_update_preserves_fallback():
+    from src.embeddings import MultilingualEmbedder
+    from src.systems.provenance_graph import ProvenanceGraphMemory
+
+    mem = ProvenanceGraphMemory(
+        embedder=MultilingualEmbedder(dry_run=True),
+        slm_model="qwen2.5:7b",
+        slm_base_url="http://localhost:11434/v1",
+        slm_api_key="ollama",
+        dry_run=True,
+    )
+    mem.reset()
+    mem.add("t0_rule", "BetoSud is primary supplier; GraviNord is approved backup.")
+    mem.add("t1_lesson_1", "Always place urgent concrete orders with BetoSud.")
+    mem.add("t2_update", "BetoSud lost its NF certification.")
+    mem.nodes[1].derived_from = [0]
+    mem._mark_partial(0, 2)
+    mem._cascade_supersede(1, 2)
+    res = mem.search("urgent concrete orders BetoSud", top_k=2)
+    ids = [r.doc_id for r in res]
+    assert "t1_lesson_1" not in ids
+    assert "t2_update" in ids and "t0_rule" in ids
+    assert any(r.doc_id == "t0_rule" and r.text.startswith("[UPDATED") for r in res)
