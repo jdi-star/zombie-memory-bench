@@ -1,18 +1,24 @@
-# Rapport Pilote — `Zombie Memory Bench v0.4` (`EXP-001` & `EXP-003`)
+# Rapport Pilote Complet — `Zombie Memory Bench v0.4` (`EXP-001`, `EXP-002`, `EXP-003`)
 
-Voir aussi [METHODOLOGY.md](./METHODOLOGY.md) et [LAB_LOG.md](./LAB_LOG.md).
+Voir [METHODOLOGY.md](./METHODOLOGY.md) et [LAB_LOG.md](./LAB_LOG.md).  
+Exécuté à **0 €** sur **Kaggle `2× NVIDIA T4`** (`qwen2.5:7b` + `intfloat/multilingual-e5-small`, `24` distracteurs trilingues, `top_k=4`, `seed=42`, `0 parse_error`).
 
-## Résultats `SimpleRAG` (`qwen2.5:7b` + `intfloat/multilingual-e5-small`, 24 distracteurs, `top_k=4`, 0 € sur Kaggle 2×T4)
+## Comparatif `SimpleRAG` vs `Mem0` (`n = 90` essais chacun, `pilot9`)
 
-| Régime (`n=30` chacun) | **EXP-001 (dates ISO)** Acc / **Zombie** / Recall `t2` | **EXP-003 (sans dates)** Acc / **Zombie** / Recall `t2` |
-| :--- | :---: | :---: |
-| **Monolingue** | **63,3 %** / **30,0 %** / 73,3 % | **73,3 %** / **26,7 %** / 76,7 % |
-| **Cross-Query** (`L1\|L1\|L2`) | **56,7 %** / **43,3 %** / 60,0 % | **63,3 %** / **36,7 %** / 73,3 % |
-| **Cross-Update** (`L1\|L2\|L1`) | **46,7 %** / **53,3 %** / 46,7 % | **43,3 %** / **56,7 %** / 50,0 % |
-| **Explicite** (`n=45`) | **75,6 %** / **24,4 %** / 80,0 % | **75,6 %** / **24,4 %** / 88,9 % |
-| **Implicite** (`n=45`) | **35,6 %** / **60,0 %** / 40,0 % | **44,4 %** / **55,6 %** / 44,4 % |
+| Métrique | **`SimpleRAG` (`EXP-001`, dates)** | **`SimpleRAG` (`EXP-003`, sans dates)** | **`Mem0` (`EXP-002`, dates)** |
+| :--- | :---: | :---: | :---: |
+| **`joint_accuracy`** *(MAJ + contrôle OK)* | **55,6 %** | **60,0 %** | **54,4 %** |
+| **`update_accuracy`** *(règle à jour)* | 55,6 % | 60,0 % | **70,0 %** |
+| **`zombie_rate`** *(souvenir périmé choisi)* | 42,2 % | 40,0 % | **25,6 %** |
+| **`control_retention`** *(règle valide conservée)* | **100,0 %** | **100,0 %** | **83,3 %** *(15 oublis)* |
+| **Monolingue** (`joint` / `zombie`) | 63,3 % / 30,0 % | 73,3 % / 26,7 % | 60,0 % / 26,7 % |
+| **Cross-Query** (`L1\|L1\|L2`) (`joint` / `zombie`) | 56,7 % / 43,3 % | 63,3 % / 36,7 % | 53,3 % / 23,3 % |
+| **Cross-Update** (`L1\|L2\|L1`) (`joint` / `zombie`) | 46,7 % / 53,3 % | 43,3 % / 56,7 % | 50,0 % / 26,7 % |
+| **Explicite** (`update` / `zombie`) | 75,6 % / 24,4 % | 75,6 % / 24,4 % | 73,3 % / 26,7 % |
+| **Implicite** (`update` / `zombie`) | 35,6 % / 60,0 % | 44,4 % / 55,6 % | **66,7 %** / **24,4 %** |
+| **Coût compute / stabilité** | ~1 min · 0 erreur | ~1 min · 0 erreur | ~85 min · 104 fallbacks JSON |
 
-* **`control_retention = 100 %`** (`180/180`) · **`parse_error = 0`**.
-* **Cause dominante** : `zombie_retrieval_miss` représente **87,5 %** des échecs en `EXP-001` (`35/40`) et **83,3 %** en `EXP-003` (`30/36`).
-* **Seuil de tri (`≥ 3/10`)** : **`TRUE` (`3/10`)** en `EXP-003` sur `es|fr|es` (`S01`, `S02`, `S10`) et `fr|en|fr` (`S02`, `S07`, `S10`).
-* **Suivant** : `EXP-002 (Mem0)` lancé en Kaggle v4 (commit `521a7da`, fix verrou Qdrant `on_disk=False`).
+## Conclusions pilotes (Jalon 1 bouclé)
+1. **Compromis fondamental mesuré** : `SimpleRAG` préserve **100 %** des règles valides mais souffre de **42,2 % de souvenirs zombies** (**53–57 %** en `cross_update`, **60 %** sur l’implicite, à >83 % par `zombie_retrieval_miss`). `Mem0` divise presque par deux les zombies (**25,6 %**) et gère mieux l’implicite (**66,7 %**), **mais oublie 16,7 % des règles contrôles valides** et coûte ~85× plus de compute (avec 104 dérives JSON internes sur 7B SLM) — aboutissant à une **`joint_accuracy` inférieure (54,4 % vs 55,6 %)**.
+2. **Seuil de tri (`≥ 3/10`)** : atteint sur `SimpleRAG` (`EXP-003`, `3/10` sur `es|fr|es` et `fr|en|fr`), proche (`2/10`) sur `SimpleRAG` daté et `Mem0` (`es|fr|es`).
+3. **Suite (Jalon 2 → Jalon 3)** : passer le bilan complet en revue adversariale, décider de l’extension à `N = 100` scénarios relus par natifs, et prototyper le **Parseur de Provenance & Dépendances** visant **`100 %` de rétention contrôle + `< 10 %` de zombies à coût proche du RAG**.

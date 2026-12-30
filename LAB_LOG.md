@@ -57,5 +57,19 @@
   - **Seuil de tri (`≥ 3/10`)** : **`TRUE` (`3/10`) sur DEUX conditions `cross_update`** : `es|fr|es` (`S01`, `S02`, `S10`) et `fr|en|fr` (`S02`, `S07`, `S10`) !
   - **Observation empirique** : préfixer `[2026-MM-DD]` au texte dégrade légèrement le recall de `multilingual-e5-small` (`60.0 %` vs `66.7 %`), mais **sans dates**, le `cross_update` décroche encore plus nettement par rapport au monolingue (`73.3 %` → `43.3 %`, soit **-30 points** !).
 
-### EXP-002 — 2026-12-28 — Baseline `Mem0` (`pilot9`)
-- **Statut** : `ERREUR API mem0ai v1` sur `get_all(user_id=...)` (attend `filters={"user_id": ...}`). Correctif appliqué dans `src/systems/mem0_runner.py`, prêt pour relance Kaggle v3.
+### EXP-002 — 2026-12-29 — Baseline `Mem0` (`pilot9`, 24 distracteurs, dates ISO, même SLM & embedder)
+- **Commit Git** : `a09601d` · **Fichier** : `results/summary_mem0_pilot9_dated_20261229_203726.json`
+- **Plateforme / GPU** : Kaggle `2× NVIDIA T4` (0 €) · ~85 min (~2 520 appels `add()` SLM)
+- **Stabilité `mem0ai` v1 + `qwen2.5:7b`** : **104 warnings `[mem0_warn]`** (dérives JSON internes de `qwen2.5:7b` rattrapées proprement par retry + fallback `infer=False`), `0` crash fatal (`mem0_err = 0`).
+- **Résultats bruts** (`n = 90`, `parse_error = 0`) :
+  - **Global** : **`joint_accuracy = 54.4 %`** (49/90), `update_accuracy = 70.0 %` (63/90), **`zombie_rate = 25.6 %`** (23/90), **`control_retention = 83.3 %`** (75/90 — **15 règles contrôles valides oubliées !**).
+  - **Par régime** :
+    - `monolingual` : `joint = 60.0 %` · `update = 73.3 %` · `zombie = 26.7 %` · `control = 86.7 %`
+    - `cross_query` : `joint = 53.3 %` · `update = 70.0 %` · `zombie = 23.3 %` · `control = 80.0 %` *(pic bas à `30 %` joint / `70 %` contrôle sur `es|es|fr`)*
+    - `cross_update` : `joint = 50.0 %` · `update = 66.7 %` · `zombie = 26.7 %` · `control = 83.3 %`
+  - **Par type de changement** :
+    - `explicite` : `joint = 51.1 %` · `update = 73.3 %` · `zombie = 26.7 %` · `control = 77.8 %`
+    - `implicite` : **`joint = 57.8 %`** · **`update = 66.7 %`** · **`zombie = 24.4 %`** · `control = 88.9 %`
+  - **Causes d’échec** : `ok: 49`, **`controle_oublie: 15`**, `zombie_mem0_audit_required: 15`, `zombie_memory_update_fail: 8`, `other_error: 3`.
+  - **Seuil de tri (`≥ 3/10`)** : `max = 2/10` (`es|fr|es`: `S07`, `S08`) → `false` sur `Mem0` seul, **`true` (`3/10`)** sur `SimpleRAG` (`EXP-003`).
+  - **Enseignement clé** : les contrôles positifs révèlent un **compromis fondamental** — `Mem0` surpasse nettement `SimpleRAG` sur `update_accuracy` (**70,0 % vs 55,6 %**, et **66,7 % vs 35,6 %** sur l’implicite), mais au prix de **16,7 % d’oubli sur les règles toujours valides** et d’un coût de calcul ~85× supérieur, ce qui ramène sa `joint_accuracy` **sous celle de `SimpleRAG` (54,4 % vs 55,6 %)**.
