@@ -94,8 +94,8 @@ class Mem0MemoryAdapter:
             try:
                 self._mem.add(text, user_id=self.user_id, metadata={"source_doc_id": doc_id})
                 return
-            except (AttributeError, ValueError, KeyError, TypeError) as exc:
-                # mem0ai v1 can crash when a 7B SLM returns malformed internal JSON (e.g. list[str] instead of list[dict])
+            except Exception as exc:
+                # mem0ai v1 can crash when a 7B SLM returns malformed JSON or hits Ollama 500 token-repeat abort
                 if attempt == 1:
                     print(f"[mem0_warn] add failed on {doc_id} ({type(exc).__name__}: {exc}) — falling back to infer=False", flush=True)
                     try:
