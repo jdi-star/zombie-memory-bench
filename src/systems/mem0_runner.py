@@ -129,6 +129,7 @@ class Mem0MemoryAdapter:
         except TypeError:
             res = self._mem.search(query, user_id=self.user_id, limit=top_k)
         items = res.get("results", res) if isinstance(res, dict) else res
+        items = list(items)[:top_k]
         out: list[ItemMemoire] = []
         for idx, m in enumerate(items):
             if isinstance(m, dict):

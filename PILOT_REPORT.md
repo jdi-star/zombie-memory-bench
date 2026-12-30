@@ -18,6 +18,12 @@ Exécuté à **0 €** sur **Kaggle `2× NVIDIA T4`** (`qwen2.5:7b` + `intfloat/
 | **Implicite** (`update` / `zombie`) | 35,6 % / 60,0 % | 44,4 % / 55,6 % | **66,7 %** / **24,4 %** |
 | **Coût compute / stabilité** | ~1 min · 0 erreur | ~1 min · 0 erreur | ~85 min · 104 fallbacks JSON |
 
+## Audit des traces brutes `Mem0` (4 constats empiriques)
+1. **Traduction silencieuse FR/ES → EN avec corruptions** : `Mem0` réécrit les souvenirs FR/ES en anglais (masquant l’écart `cross_update`), au prix d’erreurs factuelles (`48 heures ouvrées` → `"48 workdays"`, `5 %` → `"8 %"`).
+2. **Suppression des dates ISO & coexistence contradictoire** : les dates `[2026-MM-DD]` disparaissent à la réécriture ; les anciens souvenirs zombies coexistent avec la mise à jour (ex. `S02` : 2 entrées « jeudi interdit » vs 1 « jeudi autorisé »).
+3. **Filtrage destructif de règles d’entreprise (`15` `controle_oublie`)** : le prompt interne biaisé vers des faits personnels (*"User's..."*) rejette des règles neutres (`S04` MFA ×7, `S06` décennale ×4, `S03` validité devis ×3).
+4. **Biais `limit=4` détecté et corrigé pour le Jalon 2** : `mem0ai` v1 a renvoyé jusqu’à 20 items dans `search()` malgré `limit=4` (avantageant `Mem0` face au `SimpleRAG` limité à `top_k=4`). Corrigé par troncature stricte `items[:top_k]` dans `src/systems/mem0_runner.py`.
+
 ## Conclusions pilotes (Jalon 1 bouclé)
 1. **Compromis fondamental mesuré** : `SimpleRAG` préserve **100 %** des règles valides mais souffre de **42,2 % de souvenirs zombies** (**53–57 %** en `cross_update`, **60 %** sur l’implicite, à >83 % par `zombie_retrieval_miss`). `Mem0` divise presque par deux les zombies (**25,6 %**) et gère mieux l’implicite (**66,7 %**), **mais oublie 16,7 % des règles contrôles valides** et coûte ~85× plus de compute (avec 104 dérives JSON internes sur 7B SLM) — aboutissant à une **`joint_accuracy` inférieure (54,4 % vs 55,6 %)**.
 2. **Seuil de tri (`≥ 3/10`)** : atteint sur `SimpleRAG` (`EXP-003`, `3/10` sur `es|fr|es` et `fr|en|fr`), proche (`2/10`) sur `SimpleRAG` daté et `Mem0` (`es|fr|es`).
