@@ -153,3 +153,14 @@ def test_full_context_baseline(tmp_path):
     )
     assert bilan["metriques"]["global"]["t2_retrieval_recall"] == 1.0
     assert bilan["metriques"]["global"]["n"] == 90
+
+
+def test_stats_mcnemar_et_bootstrap():
+    from src.stats import mcnemar_exact, cluster_bootstrap_ci
+
+    res = mcnemar_exact([(True, False)] * 13 + [(False, True)] * 2 + [(True, True)] * 5)
+    assert res["a_only"] == 13 and res["b_only"] == 2
+    assert res["p_value_exact"] < 0.01
+    traces = [{"scenario_id": f"S{i}", "ok": i % 2 == 0} for i in range(10)]
+    ci = cluster_bootstrap_ci(traces, lambda ts: sum(t["ok"] for t in ts) / len(ts), n_boot=500, seed=42)
+    assert ci["ci_low"] <= ci["point"] <= ci["ci_high"]
