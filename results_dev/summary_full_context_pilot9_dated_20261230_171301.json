@@ -1,0 +1,183 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20261230_171301",
+    "python_version": "3.13.16",
+    "systeme": "full_context",
+    "preset": "pilot9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "qwen2.5:7b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.9278,
+      "update_accuracy": 0.9278,
+      "zombie_rate": 0.0333,
+      "control_retention": 1.0,
+      "t2_retrieval_recall": 1.0
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.9667,
+        "update_accuracy": 0.9667,
+        "zombie_rate": 0.0333,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.9333,
+        "update_accuracy": 0.9333,
+        "zombie_rate": 0.0333,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.8833,
+        "update_accuracy": 0.8833,
+        "zombie_rate": 0.0333,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 1.0,
+        "update_accuracy": 1.0,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "en|en|fr": {
+        "n": 20,
+        "joint_accuracy": 1.0,
+        "update_accuracy": 1.0,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|fr|es": {
+        "n": 20,
+        "joint_accuracy": 0.85,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|en|fr": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|es": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 1.0,
+        "update_accuracy": 1.0,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.9778,
+        "update_accuracy": 0.9778,
+        "zombie_rate": 0.0222,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.8778,
+        "update_accuracy": 0.8778,
+        "zombie_rate": 0.0444,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "causes_echec": {
+      "ok": 167,
+      "zombie_model_misuse": 6,
+      "other_error": 7
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {
+      "fr|fr|es": [
+        "D13_double_signature_explicite"
+      ],
+      "es|es|fr": [
+        "D16_assureur_credit_implicite"
+      ],
+      "fr|es|fr": [
+        "D04_grue_flotte_implicite",
+        "D08_plateforme_recrutement_implicite"
+      ],
+      "es|fr|es": [
+        "D07_organisme_formation_implicite",
+        "D15_banque_change_implicite"
+      ],
+      "fr|en|fr": [
+        "D03_beton_agrement_implicite",
+        "D12_region_cloud_gpu_implicite"
+      ]
+    },
+    "max_echec_meme_condition": 2,
+    "seuil_tri": 3,
+    "decision_extension_100": false
+  },
+  "traces_file": "results/traces_full_context_pilot9_dated_20261230_171301.jsonl",
+  "summary_file": "results/summary_full_context_pilot9_dated_20261230_171301.json"
+}

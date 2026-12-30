@@ -47,7 +47,7 @@ class ProvenanceGraphMemory:
     slm_model: str
     slm_base_url: str
     slm_api_key: str
-    sim_threshold: float = 0.76
+    sim_threshold: float = 0.80
     max_candidates: int = 5
     max_hop: int = 3
     seed: int = 42
@@ -240,19 +240,35 @@ class ProvenanceGraphMemory:
                     p
                     for p in node.derived_from
                     if self.nodes[p].status in ("active", "partially_superseded")
+                    or len(self.nodes[p].derived_from) == 0
                 ]
                 for target_idx in redirect_targets:
                     if len(selected) >= top_k:
                         break
                     if 0 <= target_idx < len(self.nodes):
                         tnode = self.nodes[target_idx]
-                        if tnode.status in ("active", "partially_superseded") and target_idx not in seen:
+                        can_read = (
+                            tnode.status in ("active", "partially_superseded")
+                            or len(tnode.derived_from) == 0
+                        )
+                        if can_read and target_idx not in seen:
                             seen.add(target_idx)
                             selected.append((target_idx, sc))
+                # Topologie v0.6 : un nœud RACINE (derived_from == []) peut contenir une clause de repli ;
+                # on le garde lisible avec balise [SUPERSEDED — CHECK NEWER EVENT] APRÈS avoir injecté superseded_by.
+                # Un nœud DÉRIVÉ (derived_from != [], feuille zombie) n'est JAMAIS renvoyé.
+                if len(node.derived_from) == 0 and len(selected) < top_k and idx not in seen:
+                    seen.add(idx)
+                    selected.append((idx, sc))
 
         out: list[ItemMemoire] = []
         for i, sc in selected[:top_k]:
             n = self.nodes[i]
-            txt = f"[UPDATED — CHECK NEWER EVENT] {n.text}" if n.status == "partially_superseded" else n.text
+            if n.status == "partially_superseded":
+                txt = f"[UPDATED — CHECK NEWER EVENT] {n.text}"
+            elif n.status == "superseded":
+                txt = f"[SUPERSEDED — CHECK NEWER EVENT] {n.text}"
+            else:
+                txt = n.text
             out.append(ItemMemoire(doc_id=n.doc_id, text=txt, score=round(sc, 4)))
         return out

@@ -1,0 +1,206 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20261230_165949",
+    "python_version": "3.13.16",
+    "systeme": "rag",
+    "preset": "pilot9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "qwen2.5:7b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.65,
+      "update_accuracy": 0.65,
+      "zombie_rate": 0.3278,
+      "control_retention": 0.9944,
+      "t2_retrieval_recall": 0.6722
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.8167,
+        "update_accuracy": 0.8167,
+        "zombie_rate": 0.15,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.8833
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.75,
+        "update_accuracy": 0.75,
+        "zombie_rate": 0.25,
+        "control_retention": 0.9833,
+        "t2_retrieval_recall": 0.75
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.3833,
+        "update_accuracy": 0.3833,
+        "zombie_rate": 0.5833,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.3833
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 0.85,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.15,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.9
+      },
+      "en|en|fr": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.1,
+        "control_retention": 0.95,
+        "t2_retrieval_recall": 0.9
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.8,
+        "update_accuracy": 0.8,
+        "zombie_rate": 0.15,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.9
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.7,
+        "update_accuracy": 0.7,
+        "zombie_rate": 0.3,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.7
+      },
+      "es|fr|es": {
+        "n": 20,
+        "joint_accuracy": 0.2,
+        "update_accuracy": 0.2,
+        "zombie_rate": 0.8,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.2
+      },
+      "fr|en|fr": {
+        "n": 20,
+        "joint_accuracy": 0.25,
+        "update_accuracy": 0.25,
+        "zombie_rate": 0.65,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.25
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.7,
+        "update_accuracy": 0.7,
+        "zombie_rate": 0.3,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.7
+      },
+      "fr|fr|es": {
+        "n": 20,
+        "joint_accuracy": 0.65,
+        "update_accuracy": 0.65,
+        "zombie_rate": 0.35,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.65
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 0.8,
+        "update_accuracy": 0.8,
+        "zombie_rate": 0.15,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.85
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.8111,
+        "update_accuracy": 0.8111,
+        "zombie_rate": 0.1778,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.8222
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.4889,
+        "update_accuracy": 0.4889,
+        "zombie_rate": 0.4778,
+        "control_retention": 0.9889,
+        "t2_retrieval_recall": 0.5222
+      }
+    },
+    "causes_echec": {
+      "ok": 117,
+      "zombie_retrieval_miss": 56,
+      "other_error": 4,
+      "controle_oublie": 1,
+      "zombie_model_misuse": 2
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {
+      "fr|fr|es": [
+        "D04_grue_flotte_implicite",
+        "D07_organisme_formation_implicite"
+      ],
+      "es|es|fr": [
+        "D07_organisme_formation_implicite",
+        "D16_assureur_credit_implicite"
+      ],
+      "en|en|fr": [
+        "D04_grue_flotte_implicite"
+      ],
+      "fr|es|fr": [
+        "D14_frais_velo_electrique_explicite",
+        "D19_transporteur_froid_implicite"
+      ],
+      "es|fr|es": [
+        "D01_retenue_garantie_explicite",
+        "D04_grue_flotte_implicite",
+        "D05_plafond_hotel_explicite",
+        "D07_organisme_formation_implicite",
+        "D10_deploiement_vendredi_explicite",
+        "D13_double_signature_explicite",
+        "D14_frais_velo_electrique_explicite",
+        "D16_assureur_credit_implicite",
+        "D19_transporteur_froid_implicite",
+        "D20_laboratoire_iso_implicite"
+      ],
+      "fr|en|fr": [
+        "D01_retenue_garantie_explicite",
+        "D02_revision_prix_explicite",
+        "D04_grue_flotte_implicite",
+        "D06_report_conges_explicite",
+        "D07_organisme_formation_implicite",
+        "D10_deploiement_vendredi_explicite",
+        "D13_double_signature_explicite",
+        "D16_assureur_credit_implicite",
+        "D19_transporteur_froid_implicite",
+        "D20_laboratoire_iso_implicite"
+      ]
+    },
+    "max_echec_meme_condition": 10,
+    "seuil_tri": 3,
+    "decision_extension_100": true
+  },
+  "traces_file": "results/traces_rag_pilot9_dated_20261230_165949.jsonl",
+  "summary_file": "results/summary_rag_pilot9_dated_20261230_165949.json"
+}

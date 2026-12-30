@@ -122,3 +122,16 @@
   - `joint_accuracy` : `+25,6 pts` (`34` vs `11`, **McNemar exact `p = 0.00082`**).
   - `zombie_rate` : `-38,9 pts` (`35` vs `0`, **McNemar exact `p < 1e-10`**, IC95 disjoints `[0,0–16,7 %]` vs `[24,4–66,7 %]`).
 * **Conclusion Gate 1** : Phase 1 officiellement clôturée avec comparaison 100 % équitable à budget strict `top_k=4`.
+
+
+---
+
+## Calibration `dev` (`scenarios_v1_dev.json`, `N = 20`, `180` essais/système, Kaggle v10) — **TERMINÉ** (`2026-12-30`)
+* **Plateforme / Coût** : Kaggle `2× NVIDIA T4` (version 10, `0 €`, commit `a33f5e1`, tag `v1.0-prereg`).
+* **`EXP-DEV-001` (`SimpleRAG`, `top_k=4`)** : `joint = 65,0 %` `[53,3–76,1]` | `zombie = 32,8 %` `[22,2–44,4]` (implicite `47,8 %` zombie) | `control = 99,4 %` | `t2_recall = 67,2 %` (`56 miss`).
+* **`EXP-DEV-002` (`FullContext`, 28 items)** : `joint = 92,8 %` | `zombie = 3,3 %` | `control = 100,0 %` (explicite `97,8 %`, implicite `87,8 %`).
+* **`EXP-DEV-003` (`ProvenanceGraph v0.5`, `top_k=4` strict, zéro fuite, IDs opaques)** :
+  - **`joint = 78,9 %`** `[68,9–87,8]` (**+13,9 pts vs `SimpleRAG`**, `43` vs `18`, **McNemar exact `p = 0.00187`**) — explicite **`95,6 %`**, implicite **`62,2 %`**.
+  - **`zombie = 2,8 %`** `[0,6–6,1]` (**÷11,8 vs `SimpleRAG`**, `56` vs `2`, **McNemar exact `p < 1e-12`** ; **`1,1 %` en implicite** vs `47,8 %` RAG et `4,4 %` FullContext !).
+  - **`control = 98,9 %`** (`178/180`) | **`t2_recall = 98,3 %`** (`100,0 %` en implicite, `miss : 56 → 3`).
+* **Diagnostic topologique `dev` (pour v0.6, jamais calibré sur `test`)** : `30/31` `other_error` sont des abstentions `unknown` sur l’implicite quand le nœud racine (`derived_from == []`) a été marqué `superseded` et masqué. Solution purement topologique (`v0.6`) : masquer strictement les nœuds **dérivés** (`derived_from != []`, feuilles zombies), mais conserver les nœuds **racines** (`derived_from == []`) avec balise `[SUPERSEDED — CHECK NEWER EVENT]` après avoir injecté `superseded_by` en priorité + relever `sim_threshold` à `0.80` pour réduire les appels sur distracteurs.

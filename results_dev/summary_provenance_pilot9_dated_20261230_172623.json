@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20261230_172623",
+    "python_version": "3.13.16",
+    "systeme": "provenance",
+    "preset": "pilot9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "qwen2.5:7b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.7889,
+      "update_accuracy": 0.7944,
+      "zombie_rate": 0.0278,
+      "control_retention": 0.9889,
+      "t2_retrieval_recall": 0.9833
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.85,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.0,
+        "control_retention": 0.9833,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.7,
+        "update_accuracy": 0.7167,
+        "zombie_rate": 0.0333,
+        "control_retention": 0.9833,
+        "t2_retrieval_recall": 0.9667
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.8167,
+        "update_accuracy": 0.8167,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.9833
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "en|en|fr": {
+        "n": 20,
+        "joint_accuracy": 0.75,
+        "update_accuracy": 0.8,
+        "zombie_rate": 0.0,
+        "control_retention": 0.95,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.75,
+        "update_accuracy": 0.75,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.95
+      },
+      "es|fr|es": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|en|fr": {
+        "n": 20,
+        "joint_accuracy": 0.8,
+        "update_accuracy": 0.8,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.95
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.75,
+        "update_accuracy": 0.75,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|es": {
+        "n": 20,
+        "joint_accuracy": 0.6,
+        "update_accuracy": 0.6,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.95
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 0.75,
+        "update_accuracy": 0.75,
+        "zombie_rate": 0.0,
+        "control_retention": 0.95,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.9556,
+        "update_accuracy": 0.9556,
+        "zombie_rate": 0.0444,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.9667
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.6222,
+        "update_accuracy": 0.6333,
+        "zombie_rate": 0.0111,
+        "control_retention": 0.9778,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "causes_echec": {
+      "ok": 142,
+      "zombie_retrieval_miss": 3,
+      "other_error": 31,
+      "controle_oublie": 2,
+      "zombie_model_misuse": 2
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {
+      "fr|fr|es": [
+        "D06_report_conges_explicite",
+        "D08_plateforme_recrutement_implicite",
+        "D12_region_cloud_gpu_implicite"
+      ],
+      "es|es|fr": [
+        "D06_report_conges_explicite",
+        "D07_organisme_formation_implicite"
+      ],
+      "en|en|fr": [
+        "D11_passerelle_sms_implicite"
+      ],
+      "fr|es|fr": [
+        "D05_plafond_hotel_explicite",
+        "D08_plateforme_recrutement_implicite"
+      ],
+      "es|fr|es": [
+        "D08_plateforme_recrutement_implicite"
+      ],
+      "fr|en|fr": [
+        "D01_retenue_garantie_explicite"
+      ]
+    },
+    "max_echec_meme_condition": 3,
+    "seuil_tri": 3,
+    "decision_extension_100": true
+  },
+  "traces_file": "results/traces_provenance_pilot9_dated_20261230_172623.jsonl",
+  "summary_file": "results/summary_provenance_pilot9_dated_20261230_172623.json"
+}
