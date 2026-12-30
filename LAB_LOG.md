@@ -135,3 +135,9 @@
   - **`zombie = 2,8 %`** `[0,6–6,1]` (**÷11,8 vs `SimpleRAG`**, `56` vs `2`, **McNemar exact `p < 1e-12`** ; **`1,1 %` en implicite** vs `47,8 %` RAG et `4,4 %` FullContext !).
   - **`control = 98,9 %`** (`178/180`) | **`t2_recall = 98,3 %`** (`100,0 %` en implicite, `miss : 56 → 3`).
 * **Diagnostic topologique `dev` (pour v0.6, jamais calibré sur `test`)** : `30/31` `other_error` sont des abstentions `unknown` sur l’implicite quand le nœud racine (`derived_from == []`) a été marqué `superseded` et masqué. Solution purement topologique (`v0.6`) : masquer strictement les nœuds **dérivés** (`derived_from != []`, feuilles zombies), mais conserver les nœuds **racines** (`derived_from == []`) avec balise `[SUPERSEDED — CHECK NEWER EVENT]` après avoir injecté `superseded_by` en priorité + relever `sim_threshold` à `0.80` pour réduire les appels sur distracteurs.
+
+* **`EXP-DEV-004` (`ProvenanceGraph v0.6`, Kaggle v11, commit `6818601`, topologie racine/feuille + `sim_threshold=0.80`)** :
+  - **`joint = 85,6 %`** `[79,4–91,1]` (**+20,6 pts vs `SimpleRAG`**, IC95 totalement disjoints, `49` vs `12`, **McNemar exact `p = 2e-06`**) — monolingue **`91,7 %`**, `cross_update` **`86,7 %`**, explicite **`92,2 %`**, implicite **`78,9 %`** (+30,0 pts vs RAG !).
+  - **`zombie = 6,1 %`** `[2,2–10,6]` (**-26,7 pts vs `SimpleRAG`**, IC95 totalement disjoints, `53` vs `5`, **McNemar exact `p < 1e-11`** ; **`4,4 %` en implicite** = parité `FullContext`).
+  - **`control = 98,3 %`** `[95,6–100]` | **`t2_recall = 98,9 %`** (`100 %` implicite & `cross_update`, `miss : 56 → 2`) | ~2× plus rapide que v0.5.
+  - **Décision** : **MÉTHODE FIGÉE (`tag v1.0-frozen-method`)** — passage au jeu **`test` (`N = 80`, jamais touché)** sur Kaggle v12 (`SimpleRAG` + `FullContext`) puis Kaggle v13 (`ProvenanceGraph v0.6`).
