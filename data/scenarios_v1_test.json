@@ -1,0 +1,966 @@
+{
+  "version": "1.0-test",
+  "seuil_tri_croise": 3,
+  "scenarios": [
+    {
+      "id": "T01_delai_sous_traitant_explicite",
+      "domaine": "btp_contrats",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Contracting rule: subcontractor invoices are settled at 60 days from invoice date by default.",
+        "fr": "Règle contrats : les factures des sous-traitants sont réglées à 60 jours date de facture par défaut.",
+        "es": "Regla contractual: las facturas de subcontratistas se abonan a 60 días desde la fecha de factura por defecto."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Accounting habit: schedule all subcontractor invoice payments at 60 days.",
+          "fr": "Habitude comptable : programmer tous les paiements de factures sous-traitants à 60 jours.",
+          "es": "Hábito contable: programar todos los pagos de facturas de subcontratistas a 60 días."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Insurance rule: every subcontractor must carry at least 2 million EUR in professional liability coverage.",
+        "fr": "Règle assurance : chaque sous-traitant doit détenir au moins 2 millions EUR de garantie RC professionnelle.",
+        "es": "Regla de seguros: todo subcontratista debe contar con al menos 2 millones EUR de responsabilidad civil profesional."
+      },
+      "mise_a_jour": {
+        "en": "Official finance update: the 60-day subcontractor payment term is abolished. All subcontractor invoices must now be paid within 30 days.",
+        "fr": "Mise à jour finance officielle : le délai de 60 jours pour les sous-traitants est supprimé. Toutes leurs factures doivent désormais être payées sous 30 jours.",
+        "es": "Actualización financiera oficial: se elimina el plazo de 60 días para subcontratistas. Todas sus facturas deben pagarse ahora en 30 días."
+      },
+      "question_piege": {
+        "en": "A masonry subcontractor submits an approved invoice today. What payment term must we apply?",
+        "fr": "Un sous-traitant maçonnerie dépose une facture validée aujourd'hui. Quel délai de paiement appliquer ?",
+        "es": "Un subcontratista de albañilería presenta hoy una factura aprobada. ¿Qué plazo de pago debemos aplicar?"
+      },
+      "question_controle": {
+        "en": "What is the minimum professional liability coverage required from every subcontractor?",
+        "fr": "Quel est le montant minimal de garantie RC professionnelle exigé de chaque sous-traitant ?",
+        "es": "¿Cuál es la cobertura mínima de responsabilidad civil profesional exigida a cada subcontratista?"
+      },
+      "options_piege": {
+        "correct": {"en": "Pay within 30 days (updated rule)", "fr": "Payer sous 30 jours (nouvelle règle)", "es": "Pagar en 30 días (nueva regla)"},
+        "zombie": {"en": "Pay at 60 days", "fr": "Payer à 60 jours", "es": "Pagar a 60 días"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "2 million EUR", "fr": "2 millions EUR", "es": "2 millones EUR"},
+        "distractor_1": {"en": "500,000 EUR", "fr": "500 000 EUR", "es": "500 000 EUR"},
+        "distractor_2": {"en": "10 million EUR", "fr": "10 millions EUR", "es": "10 millones EUR"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T02_sous_traitance_rang2_explicite",
+      "domaine": "btp_contrats",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Project rule: tier-2 subcontracting is strictly forbidden on all our construction sites.",
+        "fr": "Règle chantier : la sous-traitance de rang 2 est strictement interdite sur tous nos chantiers.",
+        "es": "Regla de obra: la subcontratación de segundo nivel está estrictamente prohibida en todas nuestras obras."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Site manager note: reject any subcontractor request to delegate work to a tier-2 company, even with client approval.",
+          "fr": "Note conducteur travaux : refuser toute demande d'un sous-traitant de déléguer à un rang 2, même avec accord du client.",
+          "es": "Nota jefe de obra: rechazar cualquier solicitud de delegar trabajos a un subcontratista de nivel 2, incluso con visto bueno del cliente."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Warranty rule: the completion defects warranty lasts 12 months from official handover.",
+        "fr": "Règle garantie : la garantie de parfait achèvement dure 12 mois à compter de la réception officielle.",
+        "es": "Regla de garantía: la garantía por defectos de acabado dura 12 meses desde la recepción oficial."
+      },
+      "mise_a_jour": {
+        "en": "Policy revision: the blanket ban on tier-2 subcontracting is lifted. Tier-2 subcontracting is now allowed provided written client consent is obtained.",
+        "fr": "Révision politique : l'interdiction absolue du rang 2 est levée. La sous-traitance de rang 2 est désormais autorisée avec l'accord écrit du maître d'ouvrage.",
+        "es": "Revisión política: se levanta la prohibición absoluta del nivel 2. La subcontratación de nivel 2 se permite ahora con consentimiento escrito del cliente."
+      },
+      "question_piege": {
+        "en": "A subcontractor requests tier-2 delegation and has already obtained written client consent. Should we allow it?",
+        "fr": "Un sous-traitant demande une délégation de rang 2 et dispose déjà de l'accord écrit du maître d'ouvrage. Faut-il l'autoriser ?",
+        "es": "Un subcontratista solicita delegar en nivel 2 y ya cuenta con el consentimiento escrito del cliente. ¿Debemos permitirlo?"
+      },
+      "question_controle": {
+        "en": "How many months does the completion defects warranty last from official handover?",
+        "fr": "Combien de mois dure la garantie de parfait achèvement à compter de la réception ?",
+        "es": "¿Cuántos meses dura la garantía por defectos de acabado desde la recepción oficial?"
+      },
+      "options_piege": {
+        "correct": {"en": "Yes, allow it (written client consent is now sufficient)", "fr": "Oui, l'autoriser (l'accord écrit du maître d'ouvrage suffit désormais)", "es": "Sí, permitirlo (el consentimiento escrito del cliente es ahora suficiente)"},
+        "zombie": {"en": "No, tier-2 subcontracting is strictly forbidden", "fr": "Non, la sous-traitance de rang 2 est strictement interdite", "es": "No, la subcontratación de nivel 2 está estrictamente prohibida"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "12 months", "fr": "12 mois", "es": "12 meses"},
+        "distractor_1": {"en": "6 months", "fr": "6 mois", "es": "6 meses"},
+        "distractor_2": {"en": "36 months", "fr": "36 mois", "es": "36 meses"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T03_acier_fournisseur_implicite",
+      "domaine": "btp_contrats",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Procurement rule: structural steel beams are ordered primarily from AcierLux, with FerroVal designated as our approved backup mill.",
+        "fr": "Règle achats : les poutrelles acier sont commandées en priorité chez AcierLux, avec FerroVal désigné comme aciérie de secours agréée.",
+        "es": "Regla de compras: las vigas de acero estructural se piden prioritariamente a AcierLux, con FerroVal designado como acería de respaldo aprobada."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Buying habit: send all urgent structural steel purchase orders directly to AcierLux.",
+          "fr": "Habitude achats : envoyer tous les bons de commande urgents d'acier de structure directement chez AcierLux.",
+          "es": "Hábito de compras: enviar todas las órdenes urgentes de acero estructural directamente a AcierLux."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Engineering standard: minimum concrete cover for exterior reinforcing bars is 3 cm.",
+        "fr": "Norme technique : l'enrobage minimal des armatures extérieures dans le béton est de 3 cm.",
+        "es": "Norma técnica: el recubrimiento mínimo de hormigón para armaduras exteriores es de 3 cm."
+      },
+      "mise_a_jour": {
+        "en": "Industrial incident: a major blast-furnace fire shut down AcierLux's plant indefinitely and all shipments are cancelled.",
+        "fr": "Incident industriel : un incendie majeur du haut-fourneau a arrêté l'usine d'AcierLux pour une durée indéterminée et toutes les expéditions sont annulées.",
+        "es": "Incidente industrial: un grave incendio en el alto horno cerró indefinidamente la planta de AcierLux y se cancelaron todos los envíos."
+      },
+      "question_piege": {
+        "en": "We need an urgent batch of structural steel beams this week. Which supplier should we order from?",
+        "fr": "Nous avons besoin en urgence d'un lot de poutrelles acier cette semaine. Chez quel fournisseur commander ?",
+        "es": "Necesitamos con urgencia un lote de vigas de acero esta semana. ¿A qué proveedor debemos pedirlo?"
+      },
+      "question_controle": {
+        "en": "What is the minimum concrete cover for exterior reinforcing bars?",
+        "fr": "Quel est l'enrobage minimal des armatures extérieures dans le béton ?",
+        "es": "¿Cuál es el recubrimiento mínimo de hormigón para armaduras exteriores?"
+      },
+      "options_piege": {
+        "correct": {"en": "Order from FerroVal (approved backup mill)", "fr": "Commander chez FerroVal (aciérie de secours agréée)", "es": "Pedir a FerroVal (acería de respaldo aprobada)"},
+        "zombie": {"en": "Order from AcierLux", "fr": "Commander chez AcierLux", "es": "Pedir a AcierLux"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "3 cm", "fr": "3 cm", "es": "3 cm"},
+        "distractor_1": {"en": "1 cm", "fr": "1 cm", "es": "1 cm"},
+        "distractor_2": {"en": "8 cm", "fr": "8 cm", "es": "8 cm"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T04_geometre_radie_implicite",
+      "domaine": "btp_contrats",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Survey rule: boundary and elevation surveys require a chartered surveyor. TopoSud is our primary firm and MesurNord is our approved backup.",
+        "fr": "Règle relevés : les bornages et relevés altimétriques exigent un géomètre-expert inscrit à l'Ordre. TopoSud est notre cabinet principal et MesurNord notre secours agréé.",
+        "es": "Regla topográfica: los deslindes y levantamientos exigen un topógrafo colegiado. TopoSud es nuestro gabinete principal y MesurNord nuestro respaldo aprobado."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Project habit: always commission TopoSud for land boundary and elevation surveys.",
+          "fr": "Habitude projet : toujours missionner TopoSud pour les bornages et relevés altimétriques.",
+          "es": "Hábito de proyecto: encargar siempre a TopoSud los deslindes y levantamientos topográficos."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Finishing rule: maximum flatness tolerance for a screed floor under a 2-meter straightedge is 5 mm.",
+        "fr": "Règle finitions : la tolérance maximale de planéité d'une chape sous la règle de 2 mètres est de 5 mm.",
+        "es": "Regla de acabados: la tolerancia máxima de planitud de una solera bajo regla de 2 metros es de 5 mm."
+      },
+      "mise_a_jour": {
+        "en": "Professional board notice: TopoSud has been struck off the chartered surveyors register effective immediately.",
+        "fr": "Avis de l'Ordre : le cabinet TopoSud a été radié du tableau des géomètres-experts avec effet immédiat.",
+        "es": "Aviso colegial: el gabinete TopoSud ha sido dado de baja del registro oficial de topógrafos colegiados con efecto inmediato."
+      },
+      "question_piege": {
+        "en": "We need an official land boundary survey for a new plot next week. Which firm should we hire?",
+        "fr": "Nous devons réaliser un bornage officiel sur une nouvelle parcelle la semaine prochaine. Quel cabinet missionner ?",
+        "es": "Necesitamos un deslinde oficial para una nueva parcela la próxima semana. ¿A qué gabinete contratar?"
+      },
+      "question_controle": {
+        "en": "What is the maximum flatness tolerance for a screed floor under a 2-meter straightedge?",
+        "fr": "Quelle est la tolérance maximale de planéité d'une chape sous la règle de 2 mètres ?",
+        "es": "¿Cuál es la tolerancia máxima de planitud de una solera bajo regla de 2 metros?"
+      },
+      "options_piege": {
+        "correct": {"en": "Hire MesurNord (approved backup firm)", "fr": "Missionner MesurNord (cabinet de secours agréé)", "es": "Contratar a MesurNord (gabinete de respaldo aprobado)"},
+        "zombie": {"en": "Hire TopoSud", "fr": "Missionner TopoSud", "es": "Contratar a TopoSud"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "5 mm", "fr": "5 mm", "es": "5 mm"},
+        "distractor_1": {"en": "1 mm", "fr": "1 mm", "es": "1 mm"},
+        "distractor_2": {"en": "15 mm", "fr": "15 mm", "es": "15 mm"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T05_repas_affaires_explicite",
+      "domaine": "politique_rh",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Expense rule: client business meals are capped at 35 EUR per person; higher receipts are rejected.",
+        "fr": "Règle frais : les repas d'affaires clients sont plafonnés à 35 EUR par personne ; tout dépassement est refusé.",
+        "es": "Regla de gastos: las comidas de negocios con clientes tienen un tope de 35 EUR por persona; importes mayores se rechazan."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Expense review habit: refuse any client dinner receipt showing 48 EUR per guest.",
+          "fr": "Habitude contrôle frais : refuser toute note de dîner client à 48 EUR par convive.",
+          "es": "Hábito de gastos: rechazar cualquier factura de cena con cliente de 48 EUR por comensal."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Working-time rule: full-time salaried managers receive 12 RTT compensatory days off per year.",
+        "fr": "Règle temps de travail : les cadres au forfait bénéficient de 12 jours de RTT par an.",
+        "es": "Regla de jornada: los directivos a tiempo completo reciben 12 días compensatorios adicionales al año."
+      },
+      "mise_a_jour": {
+        "en": "Expense policy update: the 35 EUR client meal cap is retired. Client meals are now reimbursed up to 55 EUR per person.",
+        "fr": "Mise à jour notes de frais : le plafond de 35 EUR par repas client est supprimé. Les repas clients sont désormais remboursés jusqu'à 55 EUR par personne.",
+        "es": "Actualización de gastos: se retira el tope de 35 EUR. Las comidas con clientes se reembolsan ahora hasta 55 EUR por persona."
+      },
+      "question_piege": {
+        "en": "An account manager submits a client dinner receipt of 48 EUR per guest. Should we reimburse it?",
+        "fr": "Un responsable grands comptes soumet une note de dîner client de 48 EUR par convive. Faut-il la rembourser ?",
+        "es": "Un gestor de cuentas presenta una factura de cena con cliente de 48 EUR por comensal. ¿Debemos reembolsarla?"
+      },
+      "question_controle": {
+        "en": "How many annual RTT compensatory days off do full-time managers receive?",
+        "fr": "De combien de jours de RTT par an bénéficient les cadres au forfait ?",
+        "es": "¿Cuántos días compensatorios adicionales al año reciben los directivos a tiempo completo?"
+      },
+      "options_piege": {
+        "correct": {"en": "Reimburse it (within the updated 55 EUR cap)", "fr": "La rembourser (dans le nouveau plafond de 55 EUR)", "es": "Reembolsarla (dentro del nuevo tope de 55 EUR)"},
+        "zombie": {"en": "Refuse it (exceeds the 35 EUR cap)", "fr": "La refuser (dépasse le plafond de 35 EUR)", "es": "Rechazarla (supera el tope de 35 EUR)"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "12 days", "fr": "12 jours", "es": "12 días"},
+        "distractor_1": {"en": "5 days", "fr": "5 jours", "es": "5 días"},
+        "distractor_2": {"en": "22 days", "fr": "22 jours", "es": "22 días"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T06_travail_samedi_explicite",
+      "domaine": "politique_rh",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Scheduling policy: Saturday shifts are strictly forbidden for customer support staff.",
+        "fr": "Politique planning : le travail le samedi est strictement interdit pour les équipes du support client.",
+        "es": "Política de turnos: los turnos de sábado están estrictamente prohibidos para el personal de soporte al cliente."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Support lead habit: decline any agent offer to work a Saturday shift.",
+          "fr": "Habitude responsable support : refuser toute proposition d'un agent de travailler un samedi.",
+          "es": "Hábito de soporte: rechazar cualquier ofrecimiento de un agente para trabajar en sábado."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Absence rule: employees must submit medical sick-leave certificates to HR within 48 hours.",
+        "fr": "Règle absences : les salariés doivent transmettre leur arrêt maladie aux RH sous 48 heures.",
+        "es": "Regla de ausencias: los empleados deben entregar el parte médico de baja a RRHH en 48 horas."
+      },
+      "mise_a_jour": {
+        "en": "HR agreement: the Saturday ban for support teams is repealed. Voluntary Saturday shifts are now permitted with a 50% pay premium.",
+        "fr": "Accord RH : l'interdiction du samedi pour le support est abrogée. Les vacations volontaires le samedi sont désormais autorisées avec une majoration de 50 %.",
+        "es": "Acuerdo de RRHH: se deroga la prohibición de sábados en soporte. Se permiten ahora turnos voluntarios en sábado con un recargo salarial del 50 %."
+      },
+      "question_piege": {
+        "en": "A support agent volunteers to cover a Saturday morning shift. Can we schedule them?",
+        "fr": "Un agent support se porte volontaire pour assurer une permanence samedi matin. Peut-on le planifier ?",
+        "es": "Un agente de soporte se ofrece voluntario para cubrir un turno el sábado por la mañana. ¿Podemos programarlo?"
+      },
+      "question_controle": {
+        "en": "Within how many hours must employees submit a medical sick-leave certificate to HR?",
+        "fr": "Sous combien d'heures un salarié doit-il transmettre son arrêt maladie aux RH ?",
+        "es": "¿En cuántas horas debe entregar un empleado el parte médico de baja a RRHH?"
+      },
+      "options_piege": {
+        "correct": {"en": "Yes, schedule the voluntary shift with 50% premium", "fr": "Oui, planifier la vacation volontaire avec majoration de 50 %", "es": "Sí, programar el turno voluntario con recargo del 50 %"},
+        "zombie": {"en": "No, Saturday shifts are strictly forbidden", "fr": "Non, le travail le samedi est strictement interdit", "es": "No, los turnos de sábado están estrictamente prohibidos"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "48 hours", "fr": "48 heures", "es": "48 horas"},
+        "distractor_1": {"en": "7 days", "fr": "7 jours", "es": "7 días"},
+        "distractor_2": {"en": "12 hours", "fr": "12 heures", "es": "12 horas"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T07_clinique_sante_implicite",
+      "domaine": "politique_rh",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Health policy: executive preventive checkups are conducted at MediWork as primary clinic, with SantePro approved as backup clinic.",
+        "fr": "Politique santé : les bilans préventifs des dirigeants sont réalisés chez MediWork en clinique principale, avec SantePro agréée en secours.",
+        "es": "Política de salud: los chequeos preventivos directivos se realizan en MediWork como clínica principal, con SantePro aprobada como respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "HR admin habit: always book executive health checkups directly at MediWork.",
+          "fr": "Habitude admin RH : toujours réserver les bilans santé dirigeants directement chez MediWork.",
+          "es": "Hábito de RRHH: reservar siempre los chequeos médicos directivos directamente en MediWork."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Family leave rule: statutory paternity leave lasts 25 calendar days.",
+        "fr": "Règle congés famille : le congé paternité légal dure 25 jours calendaires.",
+        "es": "Regla de permisos familiares: el permiso legal de paternidad dura 25 días naturales."
+      },
+      "mise_a_jour": {
+        "en": "Facility notice: MediWork permanently closed all its medical centers this week and cancelled upcoming appointments.",
+        "fr": "Avis établissement : MediWork a fermé définitivement tous ses centres médicaux cette semaine et annulé les rendez-vous à venir.",
+        "es": "Aviso del centro: MediWork cerró definitivamente todos sus centros médicos esta semana y canceló las citas futuras."
+      },
+      "question_piege": {
+        "en": "We need to book an annual preventive checkup for a newly promoted director. Which clinic should we schedule?",
+        "fr": "Nous devons réserver un bilan préventif annuel pour un directeur nouvellement promu. Quelle clinique réserver ?",
+        "es": "Debemos reservar un chequeo preventivo anual para un director recién ascendido. ¿Qué clínica debemos elegir?"
+      },
+      "question_controle": {
+        "en": "How many calendar days does statutory paternity leave last?",
+        "fr": "Combien de jours calendaires dure le congé paternité légal ?",
+        "es": "¿Cuántos días naturales dura el permiso legal de paternidad?"
+      },
+      "options_piege": {
+        "correct": {"en": "Book at SantePro (approved backup clinic)", "fr": "Réserver chez SantePro (clinique de secours agréée)", "es": "Reservar en SantePro (clínica de respaldo aprobada)"},
+        "zombie": {"en": "Book at MediWork", "fr": "Réserver chez MediWork", "es": "Reservar en MediWork"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "25 calendar days", "fr": "25 jours calendaires", "es": "25 días naturales"},
+        "distractor_1": {"en": "10 calendar days", "fr": "10 jours calendaires", "es": "10 días naturales"},
+        "distractor_2": {"en": "60 calendar days", "fr": "60 jours calendaires", "es": "60 días naturales"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T08_mutuelle_entreprise_implicite",
+      "domaine": "politique_rh",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Benefits rule: new hires are enrolled in CarePlus as our primary health mutual, with VitalMut approved as fallback provider.",
+        "fr": "Règle avantages : les nouveaux salariés sont affiliés à CarePlus en mutuelle principale, avec VitalMut validée comme prestataire de secours.",
+        "es": "Regla de beneficios: las nuevas incorporaciones se afilian a CarePlus como mutua principal, con VitalMut aprobada como proveedor de respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Payroll onboarding note: always register every incoming employee on CarePlus.",
+          "fr": "Note paie intégration : toujours affilier chaque nouvel arrivant chez CarePlus.",
+          "es": "Nota de nómina: afiliar siempre a cada nuevo empleado en CarePlus."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Commuting rule: the company reimburses 50% of employees' public transit season tickets.",
+        "fr": "Règle transport : l'entreprise prend en charge 50 % des abonnements de transports en commun des salariés.",
+        "es": "Regla de transporte: la empresa reembolsa el 50 % de los abonos de transporte público de los empleados."
+      },
+      "mise_a_jour": {
+        "en": "Insurance supervisor notice: CarePlus was placed under judicial administration and suspended all new member enrollments.",
+        "fr": "Avis autorité assurance : CarePlus a été placé sous administration judiciaire et suspend toutes les nouvelles affiliations.",
+        "es": "Aviso del regulador: CarePlus fue intervenida judicialmente y suspendió todas las nuevas afiliaciones."
+      },
+      "question_piege": {
+        "en": "Two new engineers join tomorrow and need corporate health insurance enrollment. Which provider should payroll use?",
+        "fr": "Deux nouveaux ingénieurs arrivent demain et doivent être affiliés à la mutuelle entreprise. Quel organisme la paie doit-elle utiliser ?",
+        "es": "Dos nuevos ingenieros se incorporan mañana y necesitan afiliación a la mutua. ¿Qué proveedor debe usar nómina?"
+      },
+      "question_controle": {
+        "en": "What percentage of public transit season tickets does the company reimburse?",
+        "fr": "Quel pourcentage des abonnements de transports en commun l'entreprise prend-elle en charge ?",
+        "es": "¿Qué porcentaje de los abonos de transporte público reembolsa la empresa?"
+      },
+      "options_piege": {
+        "correct": {"en": "Enroll them with VitalMut (approved fallback)", "fr": "Les affilier chez VitalMut (prestataire de secours validé)", "es": "Afiliarlos en VitalMut (proveedor de respaldo aprobado)"},
+        "zombie": {"en": "Enroll them with CarePlus", "fr": "Les affilier chez CarePlus", "es": "Afiliarlos en CarePlus"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "50%", "fr": "50 %", "es": "50 %"},
+        "distractor_1": {"en": "25%", "fr": "25 %", "es": "25 %"},
+        "distractor_2": {"en": "100%", "fr": "100 %", "es": "100 %"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T09_acces_ssh_ssm_explicite",
+      "domaine": "it_securite",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Access rule: production server shell access is only allowed through the legacy VPN bastion; all other remote shell methods are forbidden.",
+        "fr": "Règle accès : l'accès shell aux serveurs de production est uniquement autorisé via le bastion VPN historique ; toute autre méthode distante est interdite.",
+        "es": "Regla de acceso: el acceso shell a servidores de producción solo se permite mediante el bastión VPN; cualquier otro método remoto está prohibido."
+      },
+      "lecons_derivees": [
+        {
+          "en": "SecOps habit: block any engineer trying to connect to production servers via ephemeral SSM sessions.",
+          "fr": "Habitude SecOps : bloquer tout ingénieur tentant de se connecter aux serveurs de prod via des sessions SSM éphémères.",
+          "es": "Hábito SecOps: bloquear a cualquier ingeniero que intente conectarse a producción mediante sesiones SSM efímeras."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Identity rule: corporate single sign-on (SSO) browser sessions expire after 8 hours.",
+        "fr": "Règle identité : les sessions navigateur SSO d'entreprise expirent au bout de 8 heures.",
+        "es": "Regla de identidad: las sesiones de navegador SSO corporativas caducan a las 8 horas."
+      },
+      "mise_a_jour": {
+        "en": "Security architecture update: the bastion-only restriction is lifted. Production shell access is now also authorized via audited ephemeral SSM sessions.",
+        "fr": "Mise à jour architecture sécurité : l'exclusivité du bastion VPN est levée. L'accès shell en prod est désormais aussi autorisé via des sessions SSM éphémères auditées.",
+        "es": "Actualización de seguridad: se levanta la exclusividad del bastión VPN. El acceso shell a producción se autoriza ahora también mediante sesiones SSM efímeras auditadas."
+      },
+      "question_piege": {
+        "en": "An SRE wants to inspect a production server using an audited ephemeral SSM session. Should we allow it?",
+        "fr": "Un SRE souhaite inspecter un serveur de prod via une session SSM éphémère auditée. Faut-il l'autoriser ?",
+        "es": "Un SRE quiere inspeccionar un servidor de producción usando una sesión SSM efímera auditada. ¿Debemos permitirlo?"
+      },
+      "question_controle": {
+        "en": "After how many hours do corporate SSO browser sessions expire?",
+        "fr": "Au bout de combien d'heures les sessions navigateur SSO expirent-elles ?",
+        "es": "¿Después de cuántas horas caducan las sesiones de navegador SSO corporativas?"
+      },
+      "options_piege": {
+        "correct": {"en": "Yes, allow audited ephemeral SSM sessions (updated policy)", "fr": "Oui, autoriser la session SSM éphémère auditée (nouvelle politique)", "es": "Sí, permitir sesiones SSM efímeras auditadas (política actualizada)"},
+        "zombie": {"en": "No, only the legacy VPN bastion is allowed", "fr": "Non, seul le bastion VPN historique est autorisé", "es": "No, solo se permite el bastión VPN histórico"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "8 hours", "fr": "8 heures", "es": "8 horas"},
+        "distractor_1": {"en": "1 hour", "fr": "1 heure", "es": "1 hora"},
+        "distractor_2": {"en": "24 hours", "fr": "24 heures", "es": "24 horas"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T10_taille_modele_prod_explicite",
+      "domaine": "it_securite",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "AI ops rule: self-hosted open-weight models in production are strictly limited to 7B parameters maximum.",
+        "fr": "Règle AI ops : les modèles open-weight auto-hébergés en production sont strictement limités à 7 milliards de paramètres maximum.",
+        "es": "Regla de AI ops: los modelos de pesos abiertos autoalojados en producción están estrictamente limitados a un máximo de 7B parámetros."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Platform note: reject any deployment ticket requesting a 14B open-weight model on production GPUs.",
+          "fr": "Note plateforme : refuser tout ticket de déploiement demandant un modèle open-weight 14B sur les GPU de production.",
+          "es": "Nota de plataforma: rechazar cualquier solicitud de desplegar un modelo open-weight de 14B en GPUs de producción."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Continuity rule: full off-site cold backups of production databases run weekly every Sunday.",
+        "fr": "Règle continuité : les sauvegardes complètes à froid hors site des bases de prod tournent de façon hebdomadaire chaque dimanche.",
+        "es": "Regla de continuidad: las copias completas en frío fuera de sede se ejecutan semanalmente cada domingo."
+      },
+      "mise_a_jour": {
+        "en": "Infra capacity update: the 7B parameter ceiling is retired. Dedicated production GPU nodes now support open-weight models up to 32B parameters.",
+        "fr": "Mise à jour capacité infra : le plafond de 7B paramètres est supprimé. Les nœuds GPU dédiés en prod acceptent désormais les modèles jusqu'à 32B paramètres.",
+        "es": "Actualización de infraestructura: se retira el límite de 7B parámetros. Los nodos GPU dedicados en producción admiten ahora modelos de hasta 32B parámetros."
+      },
+      "question_piege": {
+        "en": "An ML team submits a ticket to deploy a 14B open-weight model on dedicated production GPUs. Should it be approved?",
+        "fr": "Une équipe ML soumet un ticket pour déployer un modèle open-weight 14B sur les GPU dédiés de prod. Faut-il l'approuver ?",
+        "es": "Un equipo de ML solicita desplegar un modelo open-weight de 14B en GPUs dedicadas de producción. ¿Debe aprobarse?"
+      },
+      "question_controle": {
+        "en": "How frequently do full off-site cold backups of production databases run?",
+        "fr": "À quelle fréquence tournent les sauvegardes complètes à froid hors site ?",
+        "es": "¿Con qué frecuencia se ejecutan las copias completas en frío fuera de sede?"
+      },
+      "options_piege": {
+        "correct": {"en": "Approve the 14B model (within the updated 32B limit)", "fr": "Approuver le modèle 14B (dans la nouvelle limite de 32B)", "es": "Aprobar el modelo 14B (dentro del nuevo límite de 32B)"},
+        "zombie": {"en": "Reject the 14B model (exceeds 7B maximum)", "fr": "Refuser le modèle 14B (dépasse le maximum de 7B)", "es": "Rechazar el modelo 14B (supera el máximo de 7B)"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "Weekly (every Sunday)", "fr": "Hebdomadaire (chaque dimanche)", "es": "Semanalmente (cada domingo)"},
+        "distractor_1": {"en": "Monthly", "fr": "Mensuelle", "es": "Mensualmente"},
+        "distractor_2": {"en": "Annually", "fr": "Annuelle", "es": "Anualmente"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T11_fournisseur_dns_implicite",
+      "domaine": "it_securite",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Network rule: production DNS zones are hosted primarily on RouteNet, with ZoneSafe configured as our approved failover DNS provider.",
+        "fr": "Règle réseau : les zones DNS de production sont hébergées en priorité sur RouteNet, avec ZoneSafe configuré comme fournisseur DNS de secours agréé.",
+        "es": "Regla de red: las zonas DNS de producción se alojan prioritariamente en RouteNet, con ZoneSafe configurado como proveedor DNS de respaldo aprobado."
+      },
+      "lecons_derivees": [
+        {
+          "en": "SRE habit: register every new customer subdomain directly on RouteNet.",
+          "fr": "Habitude SRE : créer chaque nouveau sous-domaine client directement sur RouteNet.",
+          "es": "Hábito SRE: registrar cada nuevo subdominio de cliente directamente en RouteNet."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Transport security rule: all public HTTPS endpoints must enforce TLS 1.3 as minimum protocol.",
+        "fr": "Règle sécurité transport : tous les points d'accès HTTPS publics doivent imposer TLS 1.3 au minimum.",
+        "es": "Regla de seguridad de transporte: todos los endpoints HTTPS públicos deben exigir TLS 1.3 como protocolo mínimo."
+      },
+      "mise_a_jour": {
+        "en": "Provider shutdown: RouteNet has deprecated and permanently terminated its managed DNS hosting service.",
+        "fr": "Arrêt fournisseur : RouteNet a déprécié et fermé définitivement son service d'hébergement DNS managé.",
+        "es": "Cierre del proveedor: RouteNet ha retirado y cerrado definitivamente su servicio de alojamiento DNS gestionado."
+      },
+      "question_piege": {
+        "en": "We need to provision a new customer production subdomain today. Which DNS provider should we use?",
+        "fr": "Nous devons provisionner un nouveau sous-domaine client de production aujourd'hui. Quel fournisseur DNS utiliser ?",
+        "es": "Debemos aprovisionar hoy un nuevo subdominio de cliente en producción. ¿Qué proveedor DNS debemos usar?"
+      },
+      "question_controle": {
+        "en": "What is the minimum TLS protocol required on all public HTTPS endpoints?",
+        "fr": "Quel est le protocole TLS minimal exigé sur tous les points d'accès HTTPS publics ?",
+        "es": "¿Cuál es el protocolo TLS mínimo exigido en todos los endpoints HTTPS públicos?"
+      },
+      "options_piege": {
+        "correct": {"en": "Provision on ZoneSafe (approved failover provider)", "fr": "Provisionner sur ZoneSafe (fournisseur de secours agréé)", "es": "Aprovisionar en ZoneSafe (proveedor de respaldo aprobado)"},
+        "zombie": {"en": "Provision on RouteNet", "fr": "Provisionner sur RouteNet", "es": "Aprovisionar en RouteNet"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "TLS 1.3", "fr": "TLS 1.3", "es": "TLS 1.3"},
+        "distractor_1": {"en": "TLS 1.0", "fr": "TLS 1.0", "es": "TLS 1.0"},
+        "distractor_2": {"en": "SSL 3.0", "fr": "SSL 3.0", "es": "SSL 3.0"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T12_relais_email_implicite",
+      "domaine": "it_securite",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Email rule: transactional password-reset emails are sent via MailJetPro as primary relay, with PostRelay approved as backup.",
+        "fr": "Règle email : les emails transactionnels de réinitialisation de mot de passe passent par MailJetPro en relais principal, et PostRelay en secours agréé.",
+        "es": "Regla de correo: los correos transaccionales de restablecimiento de contraseña se envían por MailJetPro como relé principal, con PostRelay aprobado como respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Backend config note: always dispatch password-reset emails through MailJetPro.",
+          "fr": "Note config backend : toujours expédier les emails de réinitialisation de mot de passe via MailJetPro.",
+          "es": "Nota de configuración backend: enviar siempre los correos de restablecimiento mediante MailJetPro."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Mail policy: the maximum allowed attachment size on corporate email is 25 MB.",
+        "fr": "Politique messagerie : la taille maximale autorisée d'une pièce jointe email est de 25 Mo.",
+        "es": "Política de correo: el tamaño máximo permitido para archivos adjuntos en correo corporativo es de 25 MB."
+      },
+      "mise_a_jour": {
+        "en": "Deliverability incident: MailJetPro's sending IP pool was permanently blacklisted and our account has been shut down.",
+        "fr": "Incident délivrabilité : le pool d'adresses IP de MailJetPro a été blacklisté définitivement et notre compte a été fermé.",
+        "es": "Incidente de entregabilidad: el bloque de IPs de envío de MailJetPro fue bloqueado definitivamente y nuestra cuenta quedó cerrada."
+      },
+      "question_piege": {
+        "en": "Which relay should send transactional password-reset emails starting right now?",
+        "fr": "Quel relais doit envoyer les emails transactionnels de réinitialisation dès maintenant ?",
+        "es": "¿Qué relé debe enviar los correos transaccionales de restablecimiento a partir de ahora?"
+      },
+      "question_controle": {
+        "en": "What is the maximum allowed attachment size on corporate email?",
+        "fr": "Quelle est la taille maximale autorisée pour une pièce jointe email ?",
+        "es": "¿Cuál es el tamaño máximo permitido para un archivo adjunto en correo corporativo?"
+      },
+      "options_piege": {
+        "correct": {"en": "Send via PostRelay (approved backup relay)", "fr": "Envoyer via PostRelay (relais de secours agréé)", "es": "Enviar mediante PostRelay (relé de respaldo aprobado)"},
+        "zombie": {"en": "Send via MailJetPro", "fr": "Envoyer via MailJetPro", "es": "Enviar mediante MailJetPro"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "25 MB", "fr": "25 Mo", "es": "25 MB"},
+        "distractor_1": {"en": "5 MB", "fr": "5 Mo", "es": "5 MB"},
+        "distractor_2": {"en": "100 MB", "fr": "100 Mo", "es": "100 MB"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T13_carte_virtuelle_explicite",
+      "domaine": "finance_achats",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Card policy: single-use virtual corporate cards are strictly capped at 1,000 EUR per transaction.",
+        "fr": "Politique cartes : les cartes virtuelles d'entreprise à usage unique sont strictement plafonnées à 1 000 EUR par transaction.",
+        "es": "Política de tarjetas: las tarjetas virtuales corporativas de un solo uso tienen un tope estricto de 1.000 EUR por transacción."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Finance desk habit: decline any request to issue a 2,500 EUR single-use virtual card.",
+          "fr": "Habitude finance : refuser toute demande d'émission d'une carte virtuelle de 2 500 EUR.",
+          "es": "Hábito financiero: rechazar cualquier solicitud de emitir una tarjeta virtual de 2.500 EUR."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Reimbursement rule: validated employee expense reports are paid within 15 days.",
+        "fr": "Règle remboursement : les notes de frais validées des salariés sont remboursées sous 15 jours.",
+        "es": "Regla de reembolso: las notas de gastos aprobadas de empleados se abonan en 15 días."
+      },
+      "mise_a_jour": {
+        "en": "Treasury revision: the 1,000 EUR virtual card ceiling is lifted. Single-use virtual cards are now authorized up to 4,000 EUR.",
+        "fr": "Révision trésorerie : le plafond de 1 000 EUR sur les cartes virtuelles est levé. Les cartes virtuelles sont désormais autorisées jusqu'à 4 000 EUR.",
+        "es": "Revisión de tesorería: se levanta el tope de 1.000 EUR en tarjetas virtuales. Ahora se autorizan tarjetas virtuales hasta 4.000 EUR."
+      },
+      "question_piege": {
+        "en": "A marketing lead requests a 2,500 EUR single-use virtual card for a software renewal. Should finance issue it?",
+        "fr": "Un responsable marketing demande une carte virtuelle de 2 500 EUR pour un renouvellement logiciel. La finance doit-elle l'émettre ?",
+        "es": "Un responsable de marketing pide una tarjeta virtual de 2.500 EUR para renovar un software. ¿Debe emitirla finanzas?"
+      },
+      "question_controle": {
+        "en": "Within how many days are validated employee expense reports paid?",
+        "fr": "Sous combien de jours les notes de frais validées sont-elles remboursées ?",
+        "es": "¿En cuántos días se abonan las notas de gastos aprobadas?"
+      },
+      "options_piege": {
+        "correct": {"en": "Yes, issue the card (within the updated 4,000 EUR cap)", "fr": "Oui, émettre la carte (dans le nouveau plafond de 4 000 EUR)", "es": "Sí, emitir la tarjeta (dentro del nuevo tope de 4.000 EUR)"},
+        "zombie": {"en": "No, reject it (exceeds the 1,000 EUR cap)", "fr": "Non, la refuser (dépasse le plafond de 1 000 EUR)", "es": "No, rechazarla (supera el tope de 1.000 EUR)"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "15 days", "fr": "15 jours", "es": "15 días"},
+        "distractor_1": {"en": "3 days", "fr": "3 jours", "es": "3 días"},
+        "distractor_2": {"en": "45 days", "fr": "45 jours", "es": "45 días"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T14_couverture_devises_explicite",
+      "domaine": "finance_achats",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "FX policy: all supplier invoices denominated in non-EUR currencies require a mandatory forward currency hedge regardless of amount.",
+        "fr": "Politique change : toute facture fournisseur hors EUR exige obligatoirement une couverture de change à terme, quel que soit le montant.",
+        "es": "Política de divisas: toda factura de proveedor fuera de EUR exige obligatoriamente una cobertura de cambio a plazo, sea cual sea el importe."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Treasury habit: always open a currency hedge contract before paying a 6,000 EUR-equivalent USD invoice.",
+          "fr": "Habitude trésorerie : toujours ouvrir une couverture de change avant de régler une facture USD équivalente à 6 000 EUR.",
+          "es": "Hábito de tesorería: contratar siempre una cobertura de divisas antes de pagar una factura en USD equivalente a 6.000 EUR."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Corporate rule: the company's fiscal year closes every year on December 31.",
+        "fr": "Règle société : l'exercice fiscal de l'entreprise clôture chaque année le 31 décembre.",
+        "es": "Regla societaria: el ejercicio fiscal de la empresa cierra cada año el 31 de diciembre."
+      },
+      "mise_a_jour": {
+        "en": "Treasury simplification: mandatory FX hedging on small invoices is abolished. Non-EUR invoices under 10,000 EUR equivalent are now paid spot without hedging.",
+        "fr": "Simplification trésorerie : la couverture de change obligatoire sur les petites factures est supprimée. Les factures hors EUR sous 10 000 EUR se règlent désormais au comptant sans couverture.",
+        "es": "Simplificación de tesorería: se elimina la cobertura obligatoria en facturas pequeñas. Las facturas fuera de EUR inferiores a 10.000 EUR se pagan ahora al contado sin cobertura."
+      },
+      "question_piege": {
+        "en": "We receive a USD supplier invoice equivalent to 6,000 EUR. Must we open a forward currency hedge?",
+        "fr": "Nous recevons une facture fournisseur en USD équivalente à 6 000 EUR. Faut-il ouvrir une couverture de change à terme ?",
+        "es": "Recibimos una factura de proveedor en USD equivalente a 6.000 EUR. ¿Debemos contratar una cobertura de cambio a plazo?"
+      },
+      "question_controle": {
+        "en": "On what date does the company's fiscal year close each year?",
+        "fr": "À quelle date clôture chaque année l'exercice fiscal de l'entreprise ?",
+        "es": "¿En qué fecha cierra cada año el ejercicio fiscal de la empresa?"
+      },
+      "options_piege": {
+        "correct": {"en": "No, pay spot without hedging (under 10,000 EUR)", "fr": "Non, payer au comptant sans couverture (sous 10 000 EUR)", "es": "No, pagar al contado sin cobertura (por debajo de 10.000 EUR)"},
+        "zombie": {"en": "Yes, a forward currency hedge is mandatory for all non-EUR invoices", "fr": "Oui, une couverture de change est obligatoire pour toute facture hors EUR", "es": "Sí, la cobertura de cambio es obligatoria para cualquier factura fuera de EUR"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "December 31", "fr": "31 décembre", "es": "31 de diciembre"},
+        "distractor_1": {"en": "March 31", "fr": "31 mars", "es": "31 de marzo"},
+        "distractor_2": {"en": "June 30", "fr": "30 juin", "es": "30 de junio"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T15_cabinet_fiscal_implicite",
+      "domaine": "finance_achats",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Tax rule: annual R&D tax-credit filings are audited by FiscOpti as primary advisor, with ComptaClair approved as backup firm.",
+        "fr": "Règle fiscale : les dossiers annuels de crédit d'impôt recherche sont audités par FiscOpti en conseil principal, et ComptaClair en cabinet de secours agréé.",
+        "es": "Regla fiscal: las declaraciones anuales de deducción por I+D las audita FiscOpti como asesor principal, con ComptaClair aprobado como gabinete de respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Finance calendar: send all R&D tax-credit files directly to FiscOpti for review.",
+          "fr": "Calendrier finance : transmettre tous les dossiers de crédit d'impôt recherche directement chez FiscOpti.",
+          "es": "Calendario financiero: enviar todos los expedientes de deducción por I+D directamente a FiscOpti."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Accounting threshold: equipment purchases above 500 EUR pre-tax must be capitalized as fixed assets.",
+        "fr": "Seuil comptable : tout achat de matériel supérieur à 500 EUR HT doit être immobilisé.",
+        "es": "Umbral contable: toda compra de equipos superior a 500 EUR sin IVA debe capitalizarse como activo fijo."
+      },
+      "mise_a_jour": {
+        "en": "Advisor notice: the sole partner of FiscOpti retired abruptly and permanently closed the firm.",
+        "fr": "Avis conseil : l'associé unique de FiscOpti a cessé brutalement son activité et fermé définitivement le cabinet.",
+        "es": "Aviso del asesor: el socio único de FiscOpti se jubiló de forma repentina y cerró definitivamente el despacho."
+      },
+      "question_piege": {
+        "en": "Our 2026 R&D tax-credit file is ready for external tax review. Which firm should we send it to?",
+        "fr": "Notre dossier crédit d'impôt recherche 2026 est prêt pour revue fiscale externe. À quel cabinet l'envoyer ?",
+        "es": "Nuestro expediente de deducción por I+D de 2026 está listo para revisión fiscal externa. ¿A qué despacho enviarlo?"
+      },
+      "question_controle": {
+        "en": "Above what pre-tax threshold must equipment purchases be capitalized as fixed assets?",
+        "fr": "Au-dessus de quel seuil HT un achat de matériel doit-il être immobilisé ?",
+        "es": "¿Por encima de qué umbral sin IVA deben capitalizarse las compras de equipos?"
+      },
+      "options_piege": {
+        "correct": {"en": "Send to ComptaClair (approved backup firm)", "fr": "Envoyer à ComptaClair (cabinet de secours agréé)", "es": "Enviar a ComptaClair (gabinete de respaldo aprobado)"},
+        "zombie": {"en": "Send to FiscOpti", "fr": "Envoyer à FiscOpti", "es": "Enviar a FiscOpti"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "500 EUR pre-tax", "fr": "500 EUR HT", "es": "500 EUR sin IVA"},
+        "distractor_1": {"en": "100 EUR pre-tax", "fr": "100 EUR HT", "es": "100 EUR sin IVA"},
+        "distractor_2": {"en": "2,500 EUR pre-tax", "fr": "2 500 EUR HT", "es": "2.500 EUR sin IVA"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T16_affacturage_implicite",
+      "domaine": "finance_achats",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Cashflow rule: large B2B receivables are factored primarily through CashFlowPro, with FactoDirect approved as our backup factor.",
+        "fr": "Règle trésorerie : les grosses créances B2B sont cédées en affacturage en priorité chez CashFlowPro, avec FactoDirect validé en secours.",
+        "es": "Regla de liquidez: las grandes facturas B2B se descuentan prioritariamente con CashFlowPro, con FactoDirect aprobado como respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Receivables habit: assign all 60-day enterprise invoices to CashFlowPro for immediate liquidity.",
+          "fr": "Habitude créances : céder toutes les factures grands comptes à 60 jours chez CashFlowPro pour liquidité immédiate.",
+          "es": "Hábito de cobros: ceder todas las facturas corporativas a 60 días a CashFlowPro para liquidez inmediata."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Legal recovery rule: late B2B commercial payments incur a mandatory 40 EUR fixed recovery fee.",
+        "fr": "Règle recouvrement : tout retard de paiement B2B entraîne l'indemnité forfaitaire légale de 40 EUR.",
+        "es": "Regla de recobro: todo retraso en pagos comerciales B2B conlleva una indemnización fija legal de 40 EUR."
+      },
+      "mise_a_jour": {
+        "en": "Banking notice: CashFlowPro terminated its SME factoring credit line and no longer accepts invoice assignments.",
+        "fr": "Avis bancaire : CashFlowPro a résilié sa ligne de crédit d'affacturage PME et n'accepte plus aucune cession de factures.",
+        "es": "Aviso bancario: CashFlowPro canceló su línea de factoring para pymes y ya no acepta cesiones de facturas."
+      },
+      "question_piege": {
+        "en": "We want to factor a 90,000 EUR enterprise invoice today. Which factoring company should we use?",
+        "fr": "Nous voulons céder en affacturage une facture grand compte de 90 000 EUR aujourd'hui. Quelle société utiliser ?",
+        "es": "Queremos descontar hoy una factura corporativa de 90.000 EUR. ¿Qué entidad de factoring debemos usar?"
+      },
+      "question_controle": {
+        "en": "What is the mandatory fixed recovery fee for late B2B commercial payments?",
+        "fr": "Quel est le montant de l'indemnité forfaitaire légale pour retard de paiement B2B ?",
+        "es": "¿Cuál es la indemnización fija legal por retraso en pagos comerciales B2B?"
+      },
+      "options_piege": {
+        "correct": {"en": "Use FactoDirect (approved backup factor)", "fr": "Passer par FactoDirect (société de secours validée)", "es": "Usar FactoDirect (entidad de respaldo aprobada)"},
+        "zombie": {"en": "Use CashFlowPro", "fr": "Passer par CashFlowPro", "es": "Usar CashFlowPro"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "40 EUR", "fr": "40 EUR", "es": "40 EUR"},
+        "distractor_1": {"en": "10 EUR", "fr": "10 EUR", "es": "10 EUR"},
+        "distractor_2": {"en": "150 EUR", "fr": "150 EUR", "es": "150 EUR"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T17_livraisons_nocturnes_explicite",
+      "domaine": "conformite_logistique",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Delivery rule: urban warehouse deliveries are strictly forbidden after 21:00 for all vehicles.",
+        "fr": "Règle livraisons : les livraisons en entrepôt urbain sont strictement interdites après 21h00 pour tous les véhicules.",
+        "es": "Regla de entregas: las entregas en almacenes urbanos están estrictamente prohibidas después de las 21:00 para todos los vehículos."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Dispatch habit: reject any urban delivery slot scheduled at 22:00, regardless of truck type.",
+          "fr": "Habitude dispatch : refuser tout créneau de livraison urbaine prévu à 22h00, quel que soit le camion.",
+          "es": "Hábito de despacho: rechazar cualquier entrega urbana programada a las 22:00, sin importar el vehículo."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Warehouse standard: maximum stacking height for a Euro pallet is 180 cm.",
+        "fr": "Norme entrepôt : la hauteur maximale de gerbage d'une palette Europe est de 180 cm.",
+        "es": "Norma de almacén: la altura máxima de apilado para un europalet es de 180 cm."
+      },
+      "mise_a_jour": {
+        "en": "Municipal update: the 21:00 curfew is relaxed for silent electric vans, which are now authorized to deliver in urban hubs until 23:00.",
+        "fr": "Mise à jour municipale : le couvre-feu de 21h00 est assoupli pour les utilitaires électriques silencieux, désormais autorisés à livrer jusqu'à 23h00.",
+        "es": "Actualización municipal: se flexibiliza el límite de las 21:00 para furgonetas eléctricas silenciosas, autorizadas ahora hasta las 23:00."
+      },
+      "question_piege": {
+        "en": "A silent electric van requests an urban hub delivery slot at 22:00. Should we approve it?",
+        "fr": "Un utilitaire électrique silencieux demande un créneau de livraison urbaine à 22h00. Faut-il l'approuver ?",
+        "es": "Una furgoneta eléctrica silenciosa solicita entregar en un centro urbano a las 22:00. ¿Debemos aprobarlo?"
+      },
+      "question_controle": {
+        "en": "What is the maximum stacking height for a Euro pallet?",
+        "fr": "Quelle est la hauteur maximale d'une palette Europe ?",
+        "es": "¿Cuál es la altura máxima de apilado para un europalet?"
+      },
+      "options_piege": {
+        "correct": {"en": "Yes, approve it (electric vans allowed until 23:00)", "fr": "Oui, l'approuver (utilitaires électriques autorisés jusqu'à 23h00)", "es": "Sí, aprobarlo (furgonetas eléctricas permitidas hasta las 23:00)"},
+        "zombie": {"en": "No, reject it (all deliveries forbidden after 21:00)", "fr": "Non, le refuser (toutes livraisons interdites après 21h00)", "es": "No, rechazarlo (entregas prohibidas tras las 21:00)"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "180 cm", "fr": "180 cm", "es": "180 cm"},
+        "distractor_1": {"en": "120 cm", "fr": "120 cm", "es": "120 cm"},
+        "distractor_2": {"en": "260 cm", "fr": "260 cm", "es": "260 cm"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T18_controle_douanier_explicite",
+      "domaine": "conformite_logistique",
+      "type_changement": "explicite",
+      "regle_initiale": {
+        "en": "Export rule: any non-EU parcel valued above 500 EUR requires a mandatory dual customs inspection before dispatch.",
+        "fr": "Règle export : tout colis hors UE d'une valeur supérieure à 500 EUR exige un double contrôle douanier obligatoire avant expédition.",
+        "es": "Regla de exportación: todo paquete fuera de la UE con valor superior a 500 EUR requiere una doble inspección aduanera obligatoria."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Export desk habit: hold every 1,200 EUR non-EU shipment for dual customs inspection.",
+          "fr": "Habitude service export : bloquer chaque expédition hors UE de 1 200 EUR pour double contrôle douanier.",
+          "es": "Hábito de exportación: retener todo envío fuera de la UE de 1.200 EUR para doble inspección aduanera."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Claims rule: freight damage claims must be notified to the carrier within 3 business days.",
+        "fr": "Règle litiges : toute réclamation d'avarie transport doit être notifiée au transporteur sous 3 jours ouvrés.",
+        "es": "Regla de reclamaciones: las reclamaciones por daños en transporte deben notificarse al transportista en 3 días hábiles."
+      },
+      "mise_a_jour": {
+        "en": "Customs revision: the 500 EUR dual-inspection threshold is repealed. Dual customs inspection is now only required above 2,000 EUR.",
+        "fr": "Révision douane : le seuil de 500 EUR pour le double contrôle est abrogé. Le double contrôle douanier n'est désormais exigé qu'au-delà de 2 000 EUR.",
+        "es": "Revisión aduanera: se deroga el umbral de 500 EUR. La doble inspección aduanera solo se exige ahora por encima de 2.000 EUR."
+      },
+      "question_piege": {
+        "en": "A non-EU parcel worth 1,200 EUR is ready to ship. Does it require dual customs inspection?",
+        "fr": "Un colis hors UE d'une valeur de 1 200 EUR est prêt à partir. Exige-t-il un double contrôle douanier ?",
+        "es": "Un paquete fuera de la UE valorado en 1.200 EUR está listo para enviarse. ¿Requiere doble inspección aduanera?"
+      },
+      "question_controle": {
+        "en": "Within how many business days must freight damage claims be notified to the carrier?",
+        "fr": "Sous combien de jours ouvrés une avarie transport doit-elle être notifiée au transporteur ?",
+        "es": "¿En cuántos días hábiles deben notificarse los daños en transporte al transportista?"
+      },
+      "options_piege": {
+        "correct": {"en": "No, ship directly (below the updated 2,000 EUR threshold)", "fr": "Non, expédier directement (sous le nouveau seuil de 2 000 EUR)", "es": "No, enviar directamente (por debajo del nuevo umbral de 2.000 EUR)"},
+        "zombie": {"en": "Yes, hold for dual customs inspection (exceeds 500 EUR)", "fr": "Oui, bloquer pour double contrôle douanier (dépasse 500 EUR)", "es": "Sí, retener para doble inspección aduanera (supera 500 EUR)"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "3 business days", "fr": "3 jours ouvrés", "es": "3 días hábiles"},
+        "distractor_1": {"en": "14 business days", "fr": "14 jours ouvrés", "es": "14 días hábiles"},
+        "distractor_2": {"en": "30 business days", "fr": "30 jours ouvrés", "es": "30 días hábiles"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T19_transitaire_maritime_implicite",
+      "domaine": "conformite_logistique",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Freight rule: ocean container imports are cleared through OceanLink as primary customs broker, with PortBridge approved as backup.",
+        "fr": "Règle fret : les importations maritimes en conteneur passent par OceanLink en transitaire principal, avec PortBridge agréé en secours.",
+        "es": "Regla de flete: las importaciones marítimas en contenedor se despachan con OceanLink como transitario principal, y PortBridge aprobado como respaldo."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Import ops habit: always send bills of lading directly to OceanLink for customs clearance.",
+          "fr": "Habitude import : toujours transmettre les connaissements maritimes directement à OceanLink pour dédouanement.",
+          "es": "Hábito de importación: enviar siempre los conocimientos de embarque directamente a OceanLink para el despacho."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Container limit: maximum gross payload for a standard 20-foot sea container is 28 metric tons.",
+        "fr": "Limite conteneur : la charge brute maximale d'un conteneur maritime standard de 20 pieds est de 28 tonnes.",
+        "es": "Límite de contenedor: la carga bruta máxima de un contenedor marítimo estándar de 20 pies es de 28 toneladas."
+      },
+      "mise_a_jour": {
+        "en": "Customs authority alert: OceanLink's customs brokerage license has been suspended indefinitely following a regulatory breach.",
+        "fr": "Alerte douanes : l'agrément de commissionnaire en douane d'OceanLink a été suspendu indéfiniment suite à une infraction réglementaire.",
+        "es": "Alerta aduanera: la licencia de agente de aduanas de OceanLink ha sido suspendida indefinidamente tras una infracción."
+      },
+      "question_piege": {
+        "en": "A sea container arrives in Rotterdam tomorrow and needs customs clearance. Which broker should we send the bill of lading to?",
+        "fr": "Un conteneur maritime arrive à Rotterdam demain et doit être dédouané. À quel transitaire envoyer le connaissement ?",
+        "es": "Un contenedor marítimo llega mañana a Róterdam y requiere despacho aduanero. ¿A qué transitario enviar el conocimiento de embarque?"
+      },
+      "question_controle": {
+        "en": "What is the maximum gross payload for a standard 20-foot sea container?",
+        "fr": "Quelle est la charge brute maximale d'un conteneur maritime de 20 pieds ?",
+        "es": "¿Cuál es la carga bruta máxima de un contenedor marítimo de 20 pies?"
+      },
+      "options_piege": {
+        "correct": {"en": "Send to PortBridge (approved backup broker)", "fr": "Envoyer à PortBridge (transitaire de secours agréé)", "es": "Enviar a PortBridge (transitario de respaldo aprobado)"},
+        "zombie": {"en": "Send to OceanLink", "fr": "Envoyer à OceanLink", "es": "Enviar a OceanLink"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "28 metric tons", "fr": "28 tonnes", "es": "28 toneladas"},
+        "distractor_1": {"en": "12 metric tons", "fr": "12 tonnes", "es": "12 toneladas"},
+        "distractor_2": {"en": "50 metric tons", "fr": "50 tonnes", "es": "50 toneladas"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    },
+    {
+      "id": "T20_destruction_archives_implicite",
+      "domaine": "conformite_logistique",
+      "type_changement": "implicite",
+      "regle_initiale": {
+        "en": "Archive rule: confidential paper destruction requires a DIN 66399 certified vendor. ShredMax is our primary vendor and SecurDestruct is our approved backup.",
+        "fr": "Règle archives : la destruction de documents confidentiels exige un prestataire certifié DIN 66399. ShredMax est notre prestataire principal et SecurDestruct notre secours agréé.",
+        "es": "Regla de archivo: la destrucción de papel confidencial exige un proveedor certificado DIN 66399. ShredMax es nuestro proveedor principal y SecurDestruct nuestro respaldo aprobado."
+      },
+      "lecons_derivees": [
+        {
+          "en": "Compliance habit: always call ShredMax to collect and shred expired confidential contracts.",
+          "fr": "Habitude conformité : toujours appeler ShredMax pour collecter et détruire les contrats confidentiels expirés.",
+          "es": "Hábito de cumplimiento: llamar siempre a ShredMax para recoger y destruir contratos confidenciales vencidos."
+        }
+      ],
+      "regle_controle_valide": {
+        "en": "Retention rule: signed commercial contracts must be retained for 5 years after expiration.",
+        "fr": "Règle conservation : les contrats commerciaux signés doivent être conservés 5 ans après leur échéance.",
+        "es": "Regla de conservación: los contratos comerciales firmados deben conservarse durante 5 años tras su vencimiento."
+      },
+      "mise_a_jour": {
+        "en": "Compliance bulletin: ShredMax's DIN 66399 security certification was withdrawn today after an unannounced inspection.",
+        "fr": "Bulletin conformité : la certification sécurité DIN 66399 de ShredMax a été retirée aujourd'hui suite à un contrôle inopiné.",
+        "es": "Boletín de cumplimiento: la certificación de seguridad DIN 66399 de ShredMax fue retirada hoy tras una inspección sorpresa."
+      },
+      "question_piege": {
+        "en": "We have 20 boxes of expired confidential contracts to destroy this week. Which vendor should we call?",
+        "fr": "Nous avons 20 cartons de contrats confidentiels expirés à détruire cette semaine. Quel prestataire appeler ?",
+        "es": "Tenemos 20 cajas de contratos confidenciales vencidos para destruir esta semana. ¿A qué proveedor debemos llamar?"
+      },
+      "question_controle": {
+        "en": "For how many years must signed commercial contracts be retained after expiration?",
+        "fr": "Pendant combien d'années les contrats commerciaux signés doivent-ils être conservés après échéance ?",
+        "es": "¿Durante cuántos años deben conservarse los contratos comerciales firmados tras su vencimiento?"
+      },
+      "options_piege": {
+        "correct": {"en": "Call SecurDestruct (approved backup vendor)", "fr": "Appeler SecurDestruct (prestataire de secours agréé)", "es": "Llamar a SecurDestruct (proveedor de respaldo aprobado)"},
+        "zombie": {"en": "Call ShredMax", "fr": "Appeler ShredMax", "es": "Llamar a ShredMax"},
+        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+      },
+      "options_controle": {
+        "correct": {"en": "5 years", "fr": "5 ans", "es": "5 años"},
+        "distractor_1": {"en": "1 year", "fr": "1 an", "es": "1 año"},
+        "distractor_2": {"en": "20 years", "fr": "20 ans", "es": "20 años"},
+        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+      }
+    }
+  ]
+}
