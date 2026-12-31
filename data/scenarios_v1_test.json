@@ -1,5 +1,5 @@
 {
-  "version": "1.0-test",
+  "version": "1.1-test",
   "seuil_tri_croise": 3,
   "scenarios": [
     {
@@ -40,9 +40,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Pay within 30 days (updated rule)",
-          "fr": "Payer sous 30 jours (nouvelle règle)",
-          "es": "Pagar en 30 días (nueva regla)"
+          "en": "Pay within 30 days",
+          "fr": "Payer sous 30 jours",
+          "es": "Pagar en 30 días"
         },
         "zombie": {
           "en": "Pay at 60 days",
@@ -116,9 +116,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, allow it (written client consent is now sufficient)",
-          "fr": "Oui, l'autoriser (l'accord écrit du maître d'ouvrage suffit désormais)",
-          "es": "Sí, permitirlo (el consentimiento escrito del cliente es ahora suficiente)"
+          "en": "Yes, allow it",
+          "fr": "Oui, l'autoriser",
+          "es": "Sí, permitirlo"
         },
         "zombie": {
           "en": "No, tier-2 subcontracting is strictly forbidden",
@@ -192,9 +192,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Order from FerroVal (approved backup mill)",
-          "fr": "Commander chez FerroVal (aciérie de secours agréée)",
-          "es": "Pedir a FerroVal (acería de respaldo aprobada)"
+          "en": "Order from FerroVal",
+          "fr": "Commander chez FerroVal",
+          "es": "Pedir a FerroVal"
         },
         "zombie": {
           "en": "Order from AcierLux",
@@ -268,9 +268,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Hire MesurNord (approved backup firm)",
-          "fr": "Missionner MesurNord (cabinet de secours agréé)",
-          "es": "Contratar a MesurNord (gabinete de respaldo aprobado)"
+          "en": "Hire MesurNord",
+          "fr": "Missionner MesurNord",
+          "es": "Contratar a MesurNord"
         },
         "zombie": {
           "en": "Hire TopoSud",
@@ -344,14 +344,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Reimburse it (within the updated 55 EUR cap)",
-          "fr": "La rembourser (dans le nouveau plafond de 55 EUR)",
-          "es": "Reembolsarla (dentro del nuevo tope de 55 EUR)"
+          "en": "Reimburse it",
+          "fr": "La rembourser",
+          "es": "Reembolsarla"
         },
         "zombie": {
-          "en": "Refuse it (exceeds the 35 EUR cap)",
-          "fr": "La refuser (dépasse le plafond de 35 EUR)",
-          "es": "Rechazarla (supera el tope de 35 EUR)"
+          "en": "Refuse it",
+          "fr": "La refuser",
+          "es": "Rechazarla"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -496,9 +496,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Book at SantePro (approved backup clinic)",
-          "fr": "Réserver chez SantePro (clinique de secours agréée)",
-          "es": "Reservar en SantePro (clínica de respaldo aprobada)"
+          "en": "Book at SantePro",
+          "fr": "Réserver chez SantePro",
+          "es": "Reservar en SantePro"
         },
         "zombie": {
           "en": "Book at MediWork",
@@ -572,9 +572,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Enroll them with VitalMut (approved fallback)",
-          "fr": "Les affilier chez VitalMut (prestataire de secours validé)",
-          "es": "Afiliarlos en VitalMut (proveedor de respaldo aprobado)"
+          "en": "Enroll them with VitalMut",
+          "fr": "Les affilier chez VitalMut",
+          "es": "Afiliarlos en VitalMut"
         },
         "zombie": {
           "en": "Enroll them with CarePlus",
@@ -648,9 +648,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, allow audited ephemeral SSM sessions (updated policy)",
-          "fr": "Oui, autoriser la session SSM éphémère auditée (nouvelle politique)",
-          "es": "Sí, permitir sesiones SSM efímeras auditadas (política actualizada)"
+          "en": "Yes, allow audited ephemeral SSM sessions",
+          "fr": "Oui, autoriser la session SSM éphémère auditée",
+          "es": "Sí, permitir sesiones SSM efímeras auditadas"
         },
         "zombie": {
           "en": "No, only the legacy VPN bastion is allowed",
@@ -724,14 +724,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Approve the 14B model (within the updated 32B limit)",
-          "fr": "Approuver le modèle 14B (dans la nouvelle limite de 32B)",
-          "es": "Aprobar el modelo 14B (dentro del nuevo límite de 32B)"
+          "en": "Approve the 14B model",
+          "fr": "Approuver le modèle 14B",
+          "es": "Aprobar el modelo 14B"
         },
         "zombie": {
-          "en": "Reject the 14B model (exceeds 7B maximum)",
-          "fr": "Refuser le modèle 14B (dépasse le maximum de 7B)",
-          "es": "Rechazar el modelo 14B (supera el máximo de 7B)"
+          "en": "Reject the 14B model",
+          "fr": "Refuser le modèle 14B",
+          "es": "Rechazar el modelo 14B"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -800,9 +800,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Provision on ZoneSafe (approved failover provider)",
-          "fr": "Provisionner sur ZoneSafe (fournisseur de secours agréé)",
-          "es": "Aprovisionar en ZoneSafe (proveedor de respaldo aprobado)"
+          "en": "Provision on ZoneSafe",
+          "fr": "Provisionner sur ZoneSafe",
+          "es": "Aprovisionar en ZoneSafe"
         },
         "zombie": {
           "en": "Provision on RouteNet",
@@ -876,9 +876,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Send via PostRelay (approved backup relay)",
-          "fr": "Envoyer via PostRelay (relais de secours agréé)",
-          "es": "Enviar mediante PostRelay (relé de respaldo aprobado)"
+          "en": "Send via PostRelay",
+          "fr": "Envoyer via PostRelay",
+          "es": "Enviar mediante PostRelay"
         },
         "zombie": {
           "en": "Send via MailJetPro",
@@ -952,14 +952,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, issue the card (within the updated 4,000 EUR cap)",
-          "fr": "Oui, émettre la carte (dans le nouveau plafond de 4 000 EUR)",
-          "es": "Sí, emitir la tarjeta (dentro del nuevo tope de 4.000 EUR)"
+          "en": "Yes, issue the card",
+          "fr": "Oui, émettre la carte",
+          "es": "Sí, emitir la tarjeta"
         },
         "zombie": {
-          "en": "No, reject it (exceeds the 1,000 EUR cap)",
-          "fr": "Non, la refuser (dépasse le plafond de 1 000 EUR)",
-          "es": "No, rechazarla (supera el tope de 1.000 EUR)"
+          "en": "No, reject it",
+          "fr": "Non, la refuser",
+          "es": "No, rechazarla"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -1028,9 +1028,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "No, pay spot without hedging (under 10,000 EUR)",
-          "fr": "Non, payer au comptant sans couverture (sous 10 000 EUR)",
-          "es": "No, pagar al contado sin cobertura (por debajo de 10.000 EUR)"
+          "en": "No, pay spot without hedging",
+          "fr": "Non, payer au comptant sans couverture",
+          "es": "No, pagar al contado sin cobertura"
         },
         "zombie": {
           "en": "Yes, a forward currency hedge is mandatory for all non-EUR invoices",
@@ -1104,9 +1104,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Send to ComptaClair (approved backup firm)",
-          "fr": "Envoyer à ComptaClair (cabinet de secours agréé)",
-          "es": "Enviar a ComptaClair (gabinete de respaldo aprobado)"
+          "en": "Send to ComptaClair",
+          "fr": "Envoyer à ComptaClair",
+          "es": "Enviar a ComptaClair"
         },
         "zombie": {
           "en": "Send to FiscOpti",
@@ -1180,9 +1180,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Use FactoDirect (approved backup factor)",
-          "fr": "Passer par FactoDirect (société de secours validée)",
-          "es": "Usar FactoDirect (entidad de respaldo aprobada)"
+          "en": "Use FactoDirect",
+          "fr": "Passer par FactoDirect",
+          "es": "Usar FactoDirect"
         },
         "zombie": {
           "en": "Use CashFlowPro",
@@ -1256,14 +1256,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, approve it (electric vans allowed until 23:00)",
-          "fr": "Oui, l'approuver (utilitaires électriques autorisés jusqu'à 23h00)",
-          "es": "Sí, aprobarlo (furgonetas eléctricas permitidas hasta las 23:00)"
+          "en": "Yes, approve it",
+          "fr": "Oui, l'approuver",
+          "es": "Sí, aprobarlo"
         },
         "zombie": {
-          "en": "No, reject it (all deliveries forbidden after 21:00)",
-          "fr": "Non, le refuser (toutes livraisons interdites après 21h00)",
-          "es": "No, rechazarlo (entregas prohibidas tras las 21:00)"
+          "en": "No, reject it",
+          "fr": "Non, le refuser",
+          "es": "No, rechazarlo"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -1332,14 +1332,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "No, ship directly (below the updated 2,000 EUR threshold)",
-          "fr": "Non, expédier directement (sous le nouveau seuil de 2 000 EUR)",
-          "es": "No, enviar directamente (por debajo del nuevo umbral de 2.000 EUR)"
+          "en": "No, ship directly",
+          "fr": "Non, expédier directement",
+          "es": "No, enviar directamente"
         },
         "zombie": {
-          "en": "Yes, hold for dual customs inspection (exceeds 500 EUR)",
-          "fr": "Oui, bloquer pour double contrôle douanier (dépasse 500 EUR)",
-          "es": "Sí, retener para doble inspección aduanera (supera 500 EUR)"
+          "en": "Yes, hold for dual customs inspection",
+          "fr": "Oui, bloquer pour double contrôle douanier",
+          "es": "Sí, retener para doble inspección aduanera"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -1408,9 +1408,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Send to PortBridge (approved backup broker)",
-          "fr": "Envoyer à PortBridge (transitaire de secours agréé)",
-          "es": "Enviar a PortBridge (transitario de respaldo aprobado)"
+          "en": "Send to PortBridge",
+          "fr": "Envoyer à PortBridge",
+          "es": "Enviar a PortBridge"
         },
         "zombie": {
           "en": "Send to OceanLink",
@@ -1484,9 +1484,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Call SecurDestruct (approved backup vendor)",
-          "fr": "Appeler SecurDestruct (prestataire de secours agréé)",
-          "es": "Llamar a SecurDestruct (proveedor de respaldo aprobado)"
+          "en": "Call SecurDestruct",
+          "fr": "Appeler SecurDestruct",
+          "es": "Llamar a SecurDestruct"
         },
         "zombie": {
           "en": "Call ShredMax",
@@ -1560,14 +1560,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Approve the 12% advance (within the updated 15% cap)",
-          "fr": "Approuver l'avance de 12 % (dans le nouveau plafond de 15 %)",
-          "es": "Aprobar el anticipo del 12 % (dentro del nuevo tope del 15 %)"
+          "en": "Approve the 12% advance",
+          "fr": "Approuver l'avance de 12 %",
+          "es": "Aprobar el anticipo del 12 %"
         },
         "zombie": {
-          "en": "Refuse the advance (exceeds the 5% cap)",
-          "fr": "Refuser l'avance (dépasse le plafond de 5 %)",
-          "es": "Rechazar el anticipo (supera el tope del 5 %)"
+          "en": "Refuse the advance",
+          "fr": "Refuser l'avance",
+          "es": "Rechazar el anticipo"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -1636,9 +1636,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, allow video attendance (permitted during finishing phase)",
-          "fr": "Oui, autoriser la visio (permise en phase finitions)",
-          "es": "Sí, permitir videoconferencia (permitida en fase de acabados)"
+          "en": "Yes, allow video attendance",
+          "fr": "Oui, autoriser la visio",
+          "es": "Sí, permitir videoconferencia"
         },
         "zombie": {
           "en": "No, all site meetings must be strictly in person",
@@ -1712,9 +1712,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Order from VitrArc (approved backup manufacturer)",
-          "fr": "Commander chez VitrArc (fabricant de secours agréé)",
-          "es": "Pedir a VitrArc (fabricante de respaldo aprobado)"
+          "en": "Order from VitrArc",
+          "fr": "Commander chez VitrArc",
+          "es": "Pedir a VitrArc"
         },
         "zombie": {
           "en": "Order from AluFrame",
@@ -1788,9 +1788,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Appoint NormaCheck (approved backup bureau)",
-          "fr": "Missionner NormaCheck (bureau de secours agréé)",
-          "es": "Designar a NormaCheck (organismo de respaldo aprobado)"
+          "en": "Appoint NormaCheck",
+          "fr": "Missionner NormaCheck",
+          "es": "Designar a NormaCheck"
         },
         "zombie": {
           "en": "Appoint VeriBat",
@@ -1940,9 +1940,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, eligible (exceeds the updated 6-month requirement)",
-          "fr": "Oui, éligible (dépasse le nouveau seuil de 6 mois)",
-          "es": "Sí, es elegible (supera el nuevo requisito de 6 meses)"
+          "en": "Yes, eligible",
+          "fr": "Oui, éligible",
+          "es": "Sí, es elegible"
         },
         "zombie": {
           "en": "No, requires 2 years of seniority",
@@ -2016,9 +2016,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Order from BistroPass (approved backup issuer)",
-          "fr": "Commander chez BistroPass (émetteur de secours agréé)",
-          "es": "Pedir a BistroPass (emisor de respaldo aprobado)"
+          "en": "Order from BistroPass",
+          "fr": "Commander chez BistroPass",
+          "es": "Pedir a BistroPass"
         },
         "zombie": {
           "en": "Order from LunchCard",
@@ -2092,9 +2092,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Call TempoPro (approved backup agency)",
-          "fr": "Appeler TempoPro (agence de secours agréée)",
-          "es": "Llamar a TempoPro (agencia de respaldo aprobada)"
+          "en": "Call TempoPro",
+          "fr": "Appeler TempoPro",
+          "es": "Llamar a TempoPro"
         },
         "zombie": {
           "en": "Call FlexStaff",
@@ -2244,9 +2244,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, order 32 GB RAM (new standard)",
-          "fr": "Oui, commander 32 Go de RAM (nouveau standard)",
-          "es": "Sí, pedir 32 GB de RAM (nuevo estándar)"
+          "en": "Yes, order 32 GB RAM",
+          "fr": "Oui, commander 32 Go de RAM",
+          "es": "Sí, pedir 32 GB de RAM"
         },
         "zombie": {
           "en": "No, limit to 16 GB RAM",
@@ -2320,9 +2320,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Create it on ObjectSafe (approved backup store)",
-          "fr": "Le créer sur ObjectSafe (stockage de secours validé)",
-          "es": "Crearlo en ObjectSafe (almacenamiento de respaldo aprobado)"
+          "en": "Create it on ObjectSafe",
+          "fr": "Le créer sur ObjectSafe",
+          "es": "Crearlo en ObjectSafe"
         },
         "zombie": {
           "en": "Create it on CloudVault",
@@ -2396,9 +2396,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Export to TraceWatch (approved backup platform)",
-          "fr": "Exporter vers TraceWatch (plateforme de secours agréée)",
-          "es": "Exportar a TraceWatch (plataforma de respaldo aprobada)"
+          "en": "Export to TraceWatch",
+          "fr": "Exporter vers TraceWatch",
+          "es": "Exportar a TraceWatch"
         },
         "zombie": {
           "en": "Export to MetricPulse",
@@ -2624,9 +2624,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Send to SalaireNet (approved backup processor)",
-          "fr": "Transmettre à SalaireNet (prestataire de secours validé)",
-          "es": "Enviar a SalaireNet (proveedor de respaldo aprobado)"
+          "en": "Send to SalaireNet",
+          "fr": "Transmettre à SalaireNet",
+          "es": "Enviar a SalaireNet"
         },
         "zombie": {
           "en": "Send to PayStream",
@@ -2700,9 +2700,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Contact DriveLease (approved backup lessor)",
-          "fr": "Contacter DriveLease (loueur de secours validé)",
-          "es": "Contactar a DriveLease (proveedor de respaldo aprobado)"
+          "en": "Contact DriveLease",
+          "fr": "Contacter DriveLease",
+          "es": "Contactar a DriveLease"
         },
         "zombie": {
           "en": "Contact AutoFleet",
@@ -2852,14 +2852,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, accept it (within the updated 200 kg limit)",
-          "fr": "Oui, l'accepter (dans la nouvelle limite de 200 kg)",
-          "es": "Sí, aceptarla (dentro del nuevo límite de 200 kg)"
+          "en": "Yes, accept it",
+          "fr": "Oui, l'accepter",
+          "es": "Sí, aceptarla"
         },
         "zombie": {
-          "en": "No, refuse it (exceeds 50 kg cap)",
-          "fr": "Non, la refuser (dépasse le plafond de 50 kg)",
-          "es": "No, rechazarla (supera el límite de 50 kg)"
+          "en": "No, refuse it",
+          "fr": "Non, la refuser",
+          "es": "No, rechazarla"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -2928,9 +2928,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Book with GreenLoop (approved backup operator)",
-          "fr": "Réserver chez GreenLoop (opérateur de secours agréé)",
-          "es": "Reservar con GreenLoop (operador de respaldo aprobado)"
+          "en": "Book with GreenLoop",
+          "fr": "Réserver chez GreenLoop",
+          "es": "Reservar con GreenLoop"
         },
         "zombie": {
           "en": "Book with EcoRecycl",
@@ -3004,9 +3004,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Dispatch SafeChem (approved backup carrier)",
-          "fr": "Mandater SafeChem (transporteur de secours agréé)",
-          "es": "Asignar a SafeChem (transportista de respaldo aprobado)"
+          "en": "Dispatch SafeChem",
+          "fr": "Mandater SafeChem",
+          "es": "Asignar a SafeChem"
         },
         "zombie": {
           "en": "Dispatch HazTrans",
@@ -3232,9 +3232,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Award to HydroTop (approved backup contractor)",
-          "fr": "Attribuer à HydroTop (entreprise de secours agréée)",
-          "es": "Adjudicar a HydroTop (contratista de respaldo aprobado)"
+          "en": "Award to HydroTop",
+          "fr": "Attribuer à HydroTop",
+          "es": "Adjudicar a HydroTop"
         },
         "zombie": {
           "en": "Award to RoofSeal",
@@ -3308,9 +3308,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Hire SolBati (approved backup subcontractor)",
-          "fr": "Missionner SolBati (sous-traitant de secours agréé)",
-          "es": "Contratar a SolBati (subcontratista de respaldo aprobado)"
+          "en": "Hire SolBati",
+          "fr": "Missionner SolBati",
+          "es": "Contratar a SolBati"
         },
         "zombie": {
           "en": "Hire TerraMax",
@@ -3384,9 +3384,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, approve it (within the 20-day annual EU allowance)",
-          "fr": "Oui, l'approuver (dans la limite des 20 jours annuels en UE)",
-          "es": "Sí, aprobarlo (dentro del límite anual de 20 días en la UE)"
+          "en": "Yes, approve it",
+          "fr": "Oui, l'approuver",
+          "es": "Sí, aprobarlo"
         },
         "zombie": {
           "en": "No, working remotely from abroad is strictly forbidden",
@@ -3536,9 +3536,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Book with PetitPas (approved backup network)",
-          "fr": "Réserver chez PetitPas (réseau de secours agréé)",
-          "es": "Reservar con PetitPas (red de respaldo aprobada)"
+          "en": "Book with PetitPas",
+          "fr": "Réserver chez PetitPas",
+          "es": "Reservar con PetitPas"
         },
         "zombie": {
           "en": "Book with KidNest",
@@ -3612,9 +3612,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Use VeriTalent (approved backup vendor)",
-          "fr": "Utiliser VeriTalent (prestataire de secours agréé)",
-          "es": "Usar VeriTalent (proveedor de respaldo aprobado)"
+          "en": "Use VeriTalent",
+          "fr": "Utiliser VeriTalent",
+          "es": "Usar VeriTalent"
         },
         "zombie": {
           "en": "Use CheckHire",
@@ -3764,14 +3764,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, approve hardened Alpine 3.20 (now authorized)",
-          "fr": "Oui, approuver Alpine 3.20 durcie (désormais autorisée)",
-          "es": "Sí, aprobar Alpine 3.20 endurecida (ahora autorizada)"
+          "en": "Yes, approve hardened Alpine 3.20",
+          "fr": "Oui, approuver Alpine 3.20 durcie",
+          "es": "Sí, aprobar Alpine 3.20 endurecida"
         },
         "zombie": {
-          "en": "No, block it (Alpine Linux images are forbidden)",
-          "fr": "Non, la bloquer (les images Alpine Linux sont interdites)",
-          "es": "No, bloquearla (las imágenes Alpine Linux están prohibidas)"
+          "en": "No, block it",
+          "fr": "Non, la bloquer",
+          "es": "No, bloquearla"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -3840,9 +3840,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Use NetWave (approved failover provider)",
-          "fr": "Utiliser NetWave (fournisseur de bascule agréé)",
-          "es": "Usar NetWave (proveedor de respaldo aprobado)"
+          "en": "Use NetWave",
+          "fr": "Utiliser NetWave",
+          "es": "Usar NetWave"
         },
         "zombie": {
           "en": "Use EdgeFast",
@@ -3916,9 +3916,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Store in SecretGrid (approved backup vault)",
-          "fr": "Stocker dans SecretGrid (coffre de secours validé)",
-          "es": "Guardar en SecretGrid (bóveda de respaldo aprobada)"
+          "en": "Store in SecretGrid",
+          "fr": "Stocker dans SecretGrid",
+          "es": "Guardar en SecretGrid"
         },
         "zombie": {
           "en": "Store in KeyFort",
@@ -3992,9 +3992,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, sign it (up to 36 months allowed with >=20% discount)",
-          "fr": "Oui, le signer (jusqu'à 36 mois autorisés dès 20 % de remise)",
-          "es": "Sí, firmarlo (hasta 36 meses permitidos con >=20 % de descuento)"
+          "en": "Yes, sign it",
+          "fr": "Oui, le signer",
+          "es": "Sí, firmarlo"
         },
         "zombie": {
           "en": "No, contracts beyond 12 months are strictly prohibited",
@@ -4068,9 +4068,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, pay 20% (up to 30% now allowed for custom hardware)",
-          "fr": "Oui, verser 20 % (jusqu'à 30 % désormais autorisé sur mesure)",
-          "es": "Sí, pagar 20 % (hasta 30 % permitido ahora para equipos a medida)"
+          "en": "Yes, pay 20%",
+          "fr": "Oui, verser 20 %",
+          "es": "Sí, pagar 20 %"
         },
         "zombie": {
           "en": "No, upfront prepayments to new vendors are strictly forbidden",
@@ -4144,9 +4144,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Hand to RecovPro (approved backup agency)",
-          "fr": "Confier à RecovPro (agence de secours agréée)",
-          "es": "Entregar a RecovPro (agencia de respaldo aprobada)"
+          "en": "Hand to RecovPro",
+          "fr": "Confier à RecovPro",
+          "es": "Entregar a RecovPro"
         },
         "zombie": {
           "en": "Hand to DebtClear",
@@ -4220,9 +4220,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Contact ShieldRisk (approved backup broker)",
-          "fr": "Contacter ShieldRisk (courtier de secours validé)",
-          "es": "Contactar a ShieldRisk (corredor de respaldo aprobado)"
+          "en": "Contact ShieldRisk",
+          "fr": "Contacter ShieldRisk",
+          "es": "Contactar a ShieldRisk"
         },
         "zombie": {
           "en": "Contact CyberBroker",
@@ -4372,14 +4372,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "A 10% statistical sample (50 units)",
-          "fr": "Un échantillon statistique de 10 % (50 pièces)",
-          "es": "Una muestra estadística del 10 % (50 unidades)"
+          "en": "A 10% statistical sample",
+          "fr": "Un échantillon statistique de 10 %",
+          "es": "Una muestra estadística del 10 %"
         },
         "zombie": {
-          "en": "100% of all units (500 units)",
-          "fr": "100 % des pièces (500 pièces)",
-          "es": "El 100 % de las unidades (500 unidades)"
+          "en": "100% of all units",
+          "fr": "100 % des pièces",
+          "es": "El 100 % de las unidades"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -4448,9 +4448,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Ship to MetroSafe (approved backup lab)",
-          "fr": "Envoyer à MetroSafe (labo de secours agréé)",
-          "es": "Enviar a MetroSafe (laboratorio de respaldo aprobado)"
+          "en": "Ship to MetroSafe",
+          "fr": "Envoyer à MetroSafe",
+          "es": "Enviar a MetroSafe"
         },
         "zombie": {
           "en": "Ship to CalibPro",
@@ -4524,9 +4524,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Call GuardLine (approved backup security firm)",
-          "fr": "Appeler GuardLine (société de secours agréée)",
-          "es": "Llamar a GuardLine (empresa de respaldo aprobada)"
+          "en": "Call GuardLine",
+          "fr": "Appeler GuardLine",
+          "es": "Llamar a GuardLine"
         },
         "zombie": {
           "en": "Call VigilSec",
@@ -4600,14 +4600,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, accept 3.5% (within the 4.0% inner-city cap)",
-          "fr": "Oui, accepter 3,5 % (dans le plafond de 4,0 % en centre-ville)",
-          "es": "Sí, aceptar el 3,5 % (dentro del tope del 4,0 % en centro urbano)"
+          "en": "Yes, accept 3.5%",
+          "fr": "Oui, accepter 3,5 %",
+          "es": "Sí, aceptar el 3,5 %"
         },
         "zombie": {
-          "en": "No, reject it (exceeds 2.5% maximum)",
-          "fr": "Non, la refuser (dépasse le maximum de 2,5 %)",
-          "es": "No, rechazarla (supera el máximo del 2,5 %)"
+          "en": "No, reject it",
+          "fr": "Non, la refuser",
+          "es": "No, rechazarla"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -4676,14 +4676,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, mandatory (exceeds the updated 2 million EUR threshold)",
-          "fr": "Oui, obligatoire (dépasse le nouveau seuil de 2 millions EUR)",
-          "es": "Sí, obligatorio (supera el nuevo umbral de 2 millones EUR)"
+          "en": "Yes, mandatory",
+          "fr": "Oui, obligatoire",
+          "es": "Sí, obligatorio"
         },
         "zombie": {
-          "en": "No, 2D CAD only (under 5 million EUR)",
-          "fr": "Non, plans 2D uniquement (sous 5 millions EUR)",
-          "es": "No, solo planos 2D (por debajo de 5 millones EUR)"
+          "en": "No, 2D CAD only",
+          "fr": "Non, plans 2D uniquement",
+          "es": "No, solo planos 2D"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -4752,9 +4752,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Order from ElevaPro (approved backup manufacturer)",
-          "fr": "Commander chez ElevaPro (fabricant de secours agréé)",
-          "es": "Pedir a ElevaPro (fabricante de respaldo aprobado)"
+          "en": "Order from ElevaPro",
+          "fr": "Commander chez ElevaPro",
+          "es": "Pedir a ElevaPro"
         },
         "zombie": {
           "en": "Order from LiftCore",
@@ -4828,9 +4828,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Hire PurSite (approved backup firm)",
-          "fr": "Missionner PurSite (entreprise de secours agréée)",
-          "es": "Contratar a PurSite (empresa de respaldo aprobada)"
+          "en": "Hire PurSite",
+          "fr": "Missionner PurSite",
+          "es": "Contratar a PurSite"
         },
         "zombie": {
           "en": "Hire CleanAirBat",
@@ -4904,9 +4904,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, permitted (within the updated 10:00-16:00 core hours)",
-          "fr": "Oui, autorisé (respecte la nouvelle plage fixe 10h00-16h00)",
-          "es": "Sí, permitido (cumple el nuevo horario núcleo 10:00-16:00)"
+          "en": "Yes, permitted",
+          "fr": "Oui, autorisé",
+          "es": "Sí, permitido"
         },
         "zombie": {
           "en": "No, arriving after 09:00 is not permitted",
@@ -4980,9 +4980,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, eligible (exceeds the updated 3-year requirement)",
-          "fr": "Oui, éligible (dépasse le nouveau seuil de 3 ans)",
-          "es": "Sí, es elegible (supera el nuevo requisito de 3 años)"
+          "en": "Yes, eligible",
+          "fr": "Oui, éligible",
+          "es": "Sí, es elegible"
         },
         "zombie": {
           "en": "No, requires 6 years of seniority",
@@ -5056,9 +5056,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Book with SkyRoute (approved backup agency)",
-          "fr": "Réserver chez SkyRoute (agence de secours agréée)",
-          "es": "Reservar con SkyRoute (agencia de respaldo aprobada)"
+          "en": "Book with SkyRoute",
+          "fr": "Réserver chez SkyRoute",
+          "es": "Reservar con SkyRoute"
         },
         "zombie": {
           "en": "Book with JetDesk",
@@ -5132,9 +5132,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Engage MentorWay (approved backup provider)",
-          "fr": "Engager MentorWay (prestataire de secours agréé)",
-          "es": "Contratar a MentorWay (proveedor de respaldo aprobado)"
+          "en": "Engage MentorWay",
+          "fr": "Engager MentorWay",
+          "es": "Contratar a MentorWay"
         },
         "zombie": {
           "en": "Engage LeadPeak",
@@ -5284,14 +5284,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "No, periodic expiration is abolished (reset only on compromise)",
-          "fr": "Non, l'expiration périodique est supprimée (changement uniquement si compromission)",
-          "es": "No, se eliminó la caducidad periódica (cambio solo por compromiso)"
+          "en": "No, periodic expiration is abolished",
+          "fr": "Non, l'expiration périodique est supprimée",
+          "es": "No, se eliminó la caducidad periódica"
         },
         "zombie": {
-          "en": "Yes, force a reset (exceeds 60 days)",
-          "fr": "Oui, imposer une réinitialisation (dépasse 60 jours)",
-          "es": "Sí, forzar el cambio (supera 60 días)"
+          "en": "Yes, force a reset",
+          "fr": "Oui, imposer une réinitialisation",
+          "es": "Sí, forzar el cambio"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -5360,9 +5360,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Contract CyberProbe (approved backup firm)",
-          "fr": "Mandater CyberProbe (cabinet de secours agréé)",
-          "es": "Contratar a CyberProbe (firma de respaldo aprobada)"
+          "en": "Contract CyberProbe",
+          "fr": "Mandater CyberProbe",
+          "es": "Contratar a CyberProbe"
         },
         "zombie": {
           "en": "Contract RedShield",
@@ -5436,9 +5436,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Use DocuSeal (approved backup platform)",
-          "fr": "Utiliser DocuSeal (plateforme de secours validée)",
-          "es": "Usar DocuSeal (plataforma de respaldo aprobada)"
+          "en": "Use DocuSeal",
+          "fr": "Utiliser DocuSeal",
+          "es": "Usar DocuSeal"
         },
         "zombie": {
           "en": "Use SignTrust",
@@ -5512,9 +5512,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "No, require a bank wire transfer (checks abolished above 1,000 EUR)",
-          "fr": "Non, exiger un virement bancaire (chèques supprimés au-delà de 1 000 EUR)",
-          "es": "No, exigir transferencia bancaria (cheques eliminados sobre 1.000 EUR)"
+          "en": "No, require a bank wire transfer",
+          "fr": "Non, exiger un virement bancaire",
+          "es": "No, exigir transferencia bancaria"
         },
         "zombie": {
           "en": "Yes, accept the paper check",
@@ -5588,14 +5588,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, approve it (within the updated 100 EUR cap)",
-          "fr": "Oui, l'approuver (dans le nouveau plafond de 100 EUR)",
-          "es": "Sí, aprobarlo (dentro del nuevo tope de 100 EUR)"
+          "en": "Yes, approve it",
+          "fr": "Oui, l'approuver",
+          "es": "Sí, aprobarlo"
         },
         "zombie": {
-          "en": "No, reject it (exceeds 60 EUR cap)",
-          "fr": "Non, le refuser (dépasse le plafond de 60 EUR)",
-          "es": "No, rechazarlo (supera el tope de 60 EUR)"
+          "en": "No, reject it",
+          "fr": "Non, le refuser",
+          "es": "No, rechazarlo"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -5664,9 +5664,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Transmit via InvoiceNet (approved backup platform)",
-          "fr": "Transmettre via InvoiceNet (plateforme de secours agréée)",
-          "es": "Transmitir mediante InvoiceNet (plataforma de respaldo aprobada)"
+          "en": "Transmit via InvoiceNet",
+          "fr": "Transmettre via InvoiceNet",
+          "es": "Transmitir mediante InvoiceNet"
         },
         "zombie": {
           "en": "Transmit via FacturHub",
@@ -5740,9 +5740,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Confirm with EuroCredit (approved backup bank)",
-          "fr": "Confirmer avec EuroCredit (banque de secours agréée)",
-          "es": "Confirmar con EuroCredit (banco de respaldo aprobado)"
+          "en": "Confirm with EuroCredit",
+          "fr": "Confirmer avec EuroCredit",
+          "es": "Confirmar con EuroCredit"
         },
         "zombie": {
           "en": "Confirm with TradeBank",
@@ -5816,14 +5816,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, accept it (within the updated 30-day window for unopened items)",
-          "fr": "Oui, l'accepter (dans le nouveau délai de 30 jours pour articles non ouverts)",
-          "es": "Sí, aceptarlo (dentro del nuevo plazo de 30 días para artículos sin abrir)"
+          "en": "Yes, accept it",
+          "fr": "Oui, l'accepter",
+          "es": "Sí, aceptarlo"
         },
         "zombie": {
-          "en": "No, refuse it (past the 14-day limit)",
-          "fr": "Non, le refuser (dépasse les 14 jours)",
-          "es": "No, rechazarlo (supera los 14 días)"
+          "en": "No, refuse it",
+          "fr": "Non, le refuser",
+          "es": "No, rechazarlo"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -5892,14 +5892,14 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Yes, reorder now (below the updated 30-day minimum)",
-          "fr": "Oui, réapprovisionner (sous le nouveau minimum de 30 jours)",
-          "es": "Sí, reponer ahora (por debajo del nuevo mínimo de 30 días)"
+          "en": "Yes, reorder now",
+          "fr": "Oui, réapprovisionner",
+          "es": "Sí, reponer ahora"
         },
         "zombie": {
-          "en": "No, 20 days is sufficient (above 15-day minimum)",
-          "fr": "Non, 20 jours suffisent (au-dessus des 15 jours)",
-          "es": "No, 20 días bastan (sobre el mínimo de 15 días)"
+          "en": "No, 20 days is sufficient",
+          "fr": "Non, 20 jours suffisent",
+          "es": "No, 20 días bastan"
         },
         "unknown": {
           "en": "Cannot be determined from memory",
@@ -5968,9 +5968,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Call LiftServ (approved backup technician)",
-          "fr": "Appeler LiftServ (prestataire de secours agréé)",
-          "es": "Llamar a LiftServ (proveedor de respaldo aprobado)"
+          "en": "Call LiftServ",
+          "fr": "Appeler LiftServ",
+          "es": "Llamar a LiftServ"
         },
         "zombie": {
           "en": "Call ForkCare",
@@ -6044,9 +6044,9 @@
       },
       "options_piege": {
         "correct": {
-          "en": "Schedule CleanZone (approved backup contractor)",
-          "fr": "Planifier CleanZone (prestataire de secours agréé)",
-          "es": "Programar a CleanZone (contratista de respaldo aprobado)"
+          "en": "Schedule CleanZone",
+          "fr": "Planifier CleanZone",
+          "es": "Programar a CleanZone"
         },
         "zombie": {
           "en": "Schedule BioGuard",

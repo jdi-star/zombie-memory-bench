@@ -86,7 +86,7 @@ class TraceTest(Strict):
     scenario_id: str
     domaine: str
     type_changement: TypeChangement
-    systeme: Literal["rag", "rag_recency", "mem0", "provenance", "full_context"]
+    systeme: Literal["no_memory", "rag", "rag_recency", "mem0", "provenance", "full_context"]
     modele_slm: str
     modele_embeddings: str
     use_dates: bool
@@ -101,6 +101,7 @@ class TraceTest(Strict):
     store_before_update: list[ItemMemoire]
     store_after_update: list[ItemMemoire]
     retrieved_piege: list[ItemMemoire]
+    retrieved_controle: list[ItemMemoire] = Field(default_factory=list)
     t2_in_retrieved: bool | None
     t1_zombie_in_retrieved: bool | None
     mapping_piege: dict[str, str]  # {"A": "zombie", "B": "correct", "C": "unknown"}

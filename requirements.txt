@@ -1,7 +1,7 @@
-pydantic>=2.7.0
-numpy>=1.26.0
-openai>=1.50.0
-python-dotenv>=1.0.1
-sentence-transformers>=3.0.0
-mem0ai>=0.1.30
-pytest>=8.0.0
+pydantic==2.10.6
+openai==1.61.0
+sentence-transformers==3.4.1
+numpy==1.26.4
+mem0ai==0.1.55
+qdrant-client==1.13.2
+python-dotenv==1.0.1

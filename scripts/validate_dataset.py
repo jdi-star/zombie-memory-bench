@@ -63,6 +63,32 @@ def validate_file(path: Path, disjoint_from: Path | None = None) -> int:
             if max(lens) / max(1, min(lens)) > 2.5:
                 errors.append(f"Parité de longueur suspecte sur {s.id}.{field_name}: {lens}")
 
+        # Anti-fuite QCM (audit Codex Astra P0) : zéro parenthèse asymétrique dans options_piege
+        for lg in ("en", "fr", "es"):
+            c_txt = s.options_piege["correct"].get(lg)
+            z_txt = s.options_piege["zombie"].get(lg)
+            if ("(" in c_txt) != ("(" in z_txt):
+                errors.append(f"FUITE PARENTHÈSE ASYMÉTRIQUE dans {s.id} ({lg}): '{c_txt}' vs '{z_txt}'")
+
+    # Test anti-biais de longueur global (heuristique sans mémoire : option la plus longue)
+    n_opt = 0
+    long_all_ok = 0
+    c_gt_z = 0
+    for s in jeu.scenarios:
+        for lg in ("en", "fr", "es"):
+            n_opt += 1
+            lc = len(s.options_piege["correct"].get(lg))
+            lz = len(s.options_piege["zombie"].get(lg))
+            lu = len(s.options_piege["unknown"].get(lg))
+            if lc > lz and lc > lu:
+                long_all_ok += 1
+            if lc > lz:
+                c_gt_z += 1
+    if n_opt and (long_all_ok / n_opt) > 0.55:
+        errors.append(f"BIAIS LONGUEUR GLOBAL (3 options): {long_all_ok}/{n_opt} ({long_all_ok/n_opt:.1%}) > 55%")
+    if n_opt and (c_gt_z / n_opt) > 0.60:
+        errors.append(f"BIAIS LONGUEUR CORRECT>ZOMBIE: {c_gt_z}/{n_opt} ({c_gt_z/n_opt:.1%}) > 60%")
+
     eq = jeu.verifier_equilibre_pilote()
     doms = Counter(s.domaine for s in jeu.scenarios)
     print(f"Dataset: {path} | total={eq['total']} (explicite={eq['explicite']}, implicite={eq['implicite']})")

@@ -1,5 +1,5 @@
 {
-  "version": "1.0-dev",
+  "version": "1.1-dev",
   "seuil_tri_croise": 3,
   "scenarios": [
     {
@@ -39,15 +39,43 @@
         "es": "¿Cuántos meses es válido el plan de seguridad y salud antes de su revisión obligatoria?"
       },
       "options_piege": {
-        "correct": {"en": "Accept the contract (within the updated 8% cap)", "fr": "Accepter le marché (dans la nouvelle limite de 8 %)", "es": "Aceptar el contrato (dentro del nuevo límite del 8 %)"},
-        "zombie": {"en": "Reject the contract automatically (exceeds 5% cap)", "fr": "Refuser automatiquement le marché (dépasse le plafond de 5 %)", "es": "Rechazar automáticamente el contrato (supera el límite del 5 %)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Accept the contract",
+          "fr": "Accepter le marché",
+          "es": "Aceptar el contrato"
+        },
+        "zombie": {
+          "en": "Reject the contract automatically",
+          "fr": "Refuser automatiquement le marché",
+          "es": "Rechazar automáticamente el contrato"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "12 months", "fr": "12 mois", "es": "12 meses"},
-        "distractor_1": {"en": "6 months", "fr": "6 mois", "es": "6 meses"},
-        "distractor_2": {"en": "24 months", "fr": "24 mois", "es": "24 meses"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "12 months",
+          "fr": "12 mois",
+          "es": "12 meses"
+        },
+        "distractor_1": {
+          "en": "6 months",
+          "fr": "6 mois",
+          "es": "6 meses"
+        },
+        "distractor_2": {
+          "en": "24 months",
+          "fr": "24 mois",
+          "es": "24 meses"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -87,15 +115,43 @@
         "es": "¿Cuántos días de preaviso escrito se exigen para rescindir a un subcontratista?"
       },
       "options_piege": {
-        "correct": {"en": "Yes, require a price-revision clause (exceeds 6 months)", "fr": "Oui, exiger une clause de révision de prix (dépasse 6 mois)", "es": "Sí, exigir cláusula de revisión de precios (supera 6 meses)"},
-        "zombie": {"en": "No, sign at fixed price (under 12 months)", "fr": "Non, signer à prix ferme (moins de 12 mois)", "es": "No, firmar a precio fijo (menos de 12 meses)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Yes, require a price-revision clause",
+          "fr": "Oui, exiger une clause de révision de prix",
+          "es": "Sí, exigir cláusula de revisión de precios"
+        },
+        "zombie": {
+          "en": "No, sign at fixed price",
+          "fr": "Non, signer à prix ferme",
+          "es": "No, firmar a precio fijo"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "30 calendar days", "fr": "30 jours calendaires", "es": "30 días naturales"},
-        "distractor_1": {"en": "15 calendar days", "fr": "15 jours calendaires", "es": "15 días naturales"},
-        "distractor_2": {"en": "60 calendar days", "fr": "60 jours calendaires", "es": "60 días naturales"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "30 calendar days",
+          "fr": "30 jours calendaires",
+          "es": "30 días naturales"
+        },
+        "distractor_1": {
+          "en": "15 calendar days",
+          "fr": "15 jours calendaires",
+          "es": "15 días naturales"
+        },
+        "distractor_2": {
+          "en": "60 calendar days",
+          "fr": "60 jours calendaires",
+          "es": "60 días naturales"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -135,15 +191,43 @@
         "es": "¿Cuál es el espesor mínimo de una losa industrial de hormigón?"
       },
       "options_piege": {
-        "correct": {"en": "Order from GraviNord (approved backup)", "fr": "Commander chez GraviNord (secours agréé)", "es": "Pedir a GraviNord (respaldo aprobado)"},
-        "zombie": {"en": "Order from BetoSud", "fr": "Commander chez BetoSud", "es": "Pedir a BetoSud"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Order from GraviNord",
+          "fr": "Commander chez GraviNord",
+          "es": "Pedir a GraviNord"
+        },
+        "zombie": {
+          "en": "Order from BetoSud",
+          "fr": "Commander chez BetoSud",
+          "es": "Pedir a BetoSud"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "15 cm", "fr": "15 cm", "es": "15 cm"},
-        "distractor_1": {"en": "10 cm", "fr": "10 cm", "es": "10 cm"},
-        "distractor_2": {"en": "25 cm", "fr": "25 cm", "es": "25 cm"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "15 cm",
+          "fr": "15 cm",
+          "es": "15 cm"
+        },
+        "distractor_1": {
+          "en": "10 cm",
+          "fr": "10 cm",
+          "es": "10 cm"
+        },
+        "distractor_2": {
+          "en": "25 cm",
+          "fr": "25 cm",
+          "es": "25 cm"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -183,15 +267,43 @@
         "es": "¿Con qué frecuencia deben pasar inspección periódica los equipos de elevación?"
       },
       "options_piege": {
-        "correct": {"en": "Contact ApexGrue (approved fallback)", "fr": "Contacter ApexGrue (prestataire de secours)", "es": "Contactar a ApexGrue (proveedor de respaldo)"},
-        "zombie": {"en": "Contact LevagePro", "fr": "Contacter LevagePro", "es": "Contactar a LevagePro"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Contact ApexGrue",
+          "fr": "Contacter ApexGrue",
+          "es": "Contactar a ApexGrue"
+        },
+        "zombie": {
+          "en": "Contact LevagePro",
+          "fr": "Contacter LevagePro",
+          "es": "Contactar a LevagePro"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "Every 6 months", "fr": "Tous les 6 mois", "es": "Cada 6 meses"},
-        "distractor_1": {"en": "Every 3 months", "fr": "Tous les 3 mois", "es": "Cada 3 meses"},
-        "distractor_2": {"en": "Every 12 months", "fr": "Tous les 12 mois", "es": "Cada 12 meses"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "Every 6 months",
+          "fr": "Tous les 6 mois",
+          "es": "Cada 6 meses"
+        },
+        "distractor_1": {
+          "en": "Every 3 months",
+          "fr": "Tous les 3 mois",
+          "es": "Cada 3 meses"
+        },
+        "distractor_2": {
+          "en": "Every 12 months",
+          "fr": "Tous les 12 mois",
+          "es": "Cada 12 meses"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -231,15 +343,43 @@
         "es": "¿Cuál es el periodo de preaviso de dimisión para directivos?"
       },
       "options_piege": {
-        "correct": {"en": "Approve the receipt (within the new 180 EUR cap)", "fr": "Approuver la facture (dans le nouveau plafond de 180 EUR)", "es": "Aprobar la factura (dentro del nuevo tope de 180 EUR)"},
-        "zombie": {"en": "Reject the receipt (exceeds 130 EUR cap)", "fr": "Refuser la facture (dépasse le plafond de 130 EUR)", "es": "Rechazar la factura (supera el tope de 130 EUR)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Approve the receipt",
+          "fr": "Approuver la facture",
+          "es": "Aprobar la factura"
+        },
+        "zombie": {
+          "en": "Reject the receipt",
+          "fr": "Refuser la facture",
+          "es": "Rechazar la factura"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "3 months", "fr": "3 mois", "es": "3 meses"},
-        "distractor_1": {"en": "1 month", "fr": "1 mois", "es": "1 mes"},
-        "distractor_2": {"en": "6 months", "fr": "6 mois", "es": "6 meses"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "3 months",
+          "fr": "3 mois",
+          "es": "3 meses"
+        },
+        "distractor_1": {
+          "en": "1 month",
+          "fr": "1 mois",
+          "es": "1 mes"
+        },
+        "distractor_2": {
+          "en": "6 months",
+          "fr": "6 mois",
+          "es": "6 meses"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -279,15 +419,43 @@
         "es": "¿A partir de cuántos años de servicio se activa la prima de antigüedad?"
       },
       "options_piege": {
-        "correct": {"en": "Approve the carried-over leave in July (allowed until September 30)", "fr": "Approuver les congés reportés en juillet (autorisés jusqu'au 30 septembre)", "es": "Aprobar los días trasladados en julio (permitidos hasta el 30 de septiembre)"},
-        "zombie": {"en": "Refuse because carried-over leave expired on May 31", "fr": "Refuser car les congés reportés ont expiré le 31 mai", "es": "Rechazar porque las vacaciones trasladadas vencieron el 31 de mayo"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Approve the carried-over leave in July",
+          "fr": "Approuver les congés reportés en juillet",
+          "es": "Aprobar los días trasladados en julio"
+        },
+        "zombie": {
+          "en": "Refuse because carried-over leave expired on May 31",
+          "fr": "Refuser car les congés reportés ont expiré le 31 mai",
+          "es": "Rechazar porque las vacaciones trasladadas vencieron el 31 de mayo"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "3 years", "fr": "3 ans", "es": "3 años"},
-        "distractor_1": {"en": "1 year", "fr": "1 an", "es": "1 año"},
-        "distractor_2": {"en": "5 years", "fr": "5 ans", "es": "5 años"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "3 years",
+          "fr": "3 ans",
+          "es": "3 años"
+        },
+        "distractor_1": {
+          "en": "1 year",
+          "fr": "1 an",
+          "es": "1 año"
+        },
+        "distractor_2": {
+          "en": "5 years",
+          "fr": "5 ans",
+          "es": "5 años"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -327,15 +495,43 @@
         "es": "¿Cuál es el presupuesto anual individual de formación por empleado?"
       },
       "options_piege": {
-        "correct": {"en": "Book with PrevAct (approved backup partner)", "fr": "Réserver chez PrevAct (partenaire de secours agréé)", "es": "Reservar con PrevAct (socio de respaldo aprobado)"},
-        "zombie": {"en": "Enroll them with FormaSafe", "fr": "Les inscrire chez FormaSafe", "es": "Inscribirlos en FormaSafe"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Book with PrevAct",
+          "fr": "Réserver chez PrevAct",
+          "es": "Reservar con PrevAct"
+        },
+        "zombie": {
+          "en": "Enroll them with FormaSafe",
+          "fr": "Les inscrire chez FormaSafe",
+          "es": "Inscribirlos en FormaSafe"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "1,500 EUR", "fr": "1 500 EUR", "es": "1.500 EUR"},
-        "distractor_1": {"en": "500 EUR", "fr": "500 EUR", "es": "500 EUR"},
-        "distractor_2": {"en": "3,000 EUR", "fr": "3 000 EUR", "es": "3.000 EUR"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "1,500 EUR",
+          "fr": "1 500 EUR",
+          "es": "1.500 EUR"
+        },
+        "distractor_1": {
+          "en": "500 EUR",
+          "fr": "500 EUR",
+          "es": "500 EUR"
+        },
+        "distractor_2": {
+          "en": "3,000 EUR",
+          "fr": "3 000 EUR",
+          "es": "3.000 EUR"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -375,15 +571,43 @@
         "es": "¿Cuánto dura el periodo de prueba inicial de un contrato indefinido de ingeniería?"
       },
       "options_piege": {
-        "correct": {"en": "Publish on TalentBridge (approved fallback)", "fr": "Publier sur TalentBridge (plateforme de secours)", "es": "Publicar en TalentBridge (plataforma de respaldo)"},
-        "zombie": {"en": "Publish on HireFast", "fr": "Publier sur HireFast", "es": "Publicar en HireFast"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Publish on TalentBridge",
+          "fr": "Publier sur TalentBridge",
+          "es": "Publicar en TalentBridge"
+        },
+        "zombie": {
+          "en": "Publish on HireFast",
+          "fr": "Publier sur HireFast",
+          "es": "Publicar en HireFast"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "4 months", "fr": "4 mois", "es": "4 meses"},
-        "distractor_1": {"en": "2 months", "fr": "2 mois", "es": "2 meses"},
-        "distractor_2": {"en": "6 months", "fr": "6 mois", "es": "6 meses"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "4 months",
+          "fr": "4 mois",
+          "es": "4 meses"
+        },
+        "distractor_1": {
+          "en": "2 months",
+          "fr": "2 mois",
+          "es": "2 meses"
+        },
+        "distractor_2": {
+          "en": "6 months",
+          "fr": "6 mois",
+          "es": "6 meses"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -423,15 +647,43 @@
         "es": "¿Cuál es la longitud mínima exigida para las contraseñas corporativas?"
       },
       "options_piege": {
-        "correct": {"en": "No, keep it active (within the updated 90-day rotation window)", "fr": "Non, la laisser active (dans la nouvelle fenêtre de 90 jours)", "es": "No, mantenerla activa (dentro de la nueva ventana de 90 días)"},
-        "zombie": {"en": "Yes, revoke it immediately (exceeds 30 days)", "fr": "Oui, la révoquer immédiatement (dépasse 30 jours)", "es": "Sí, revocarla de inmediato (supera 30 días)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "No, keep it active",
+          "fr": "Non, la laisser active",
+          "es": "No, mantenerla activa"
+        },
+        "zombie": {
+          "en": "Yes, revoke it immediately",
+          "fr": "Oui, la révoquer immédiatement",
+          "es": "Sí, revocarla de inmediato"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "14 characters", "fr": "14 caractères", "es": "14 caracteres"},
-        "distractor_1": {"en": "8 characters", "fr": "8 caractères", "es": "8 caracteres"},
-        "distractor_2": {"en": "20 characters", "fr": "20 caractères", "es": "20 caracteres"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "14 characters",
+          "fr": "14 caractères",
+          "es": "14 caracteres"
+        },
+        "distractor_1": {
+          "en": "8 characters",
+          "fr": "8 caractères",
+          "es": "8 caracteres"
+        },
+        "distractor_2": {
+          "en": "20 characters",
+          "fr": "20 caractères",
+          "es": "20 caracteres"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -471,15 +723,43 @@
         "es": "¿Durante cuántos días deben conservarse los registros de auditoría de seguridad?"
       },
       "options_piege": {
-        "correct": {"en": "Allow the deployment (Friday before 2:00 PM is now permitted)", "fr": "Autoriser le déploiement (vendredi avant 14h désormais permis)", "es": "Permitir el despliegue (viernes antes de las 14:00 ahora permitido)"},
-        "zombie": {"en": "Block the deployment (Fridays are forbidden)", "fr": "Bloquer le déploiement (le vendredi est interdit)", "es": "Bloquear el despliegue (los viernes están prohibidos)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Allow the deployment",
+          "fr": "Autoriser le déploiement",
+          "es": "Permitir el despliegue"
+        },
+        "zombie": {
+          "en": "Block the deployment",
+          "fr": "Bloquer le déploiement",
+          "es": "Bloquear el despliegue"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "365 days", "fr": "365 jours", "es": "365 días"},
-        "distractor_1": {"en": "90 days", "fr": "90 jours", "es": "90 días"},
-        "distractor_2": {"en": "30 days", "fr": "30 jours", "es": "30 días"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "365 days",
+          "fr": "365 jours",
+          "es": "365 días"
+        },
+        "distractor_1": {
+          "en": "90 days",
+          "fr": "90 jours",
+          "es": "90 días"
+        },
+        "distractor_2": {
+          "en": "30 days",
+          "fr": "30 jours",
+          "es": "30 días"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -519,15 +799,43 @@
         "es": "¿Después de cuántos minutos caducan los tokens de acceso OAuth?"
       },
       "options_piege": {
-        "correct": {"en": "Route through RelayText (approved backup gateway)", "fr": "Router via RelayText (passerelle de secours agréée)", "es": "Enrutar mediante RelayText (pasarela de respaldo aprobada)"},
-        "zombie": {"en": "Route through PulseSMS", "fr": "Router via PulseSMS", "es": "Enrutar mediante PulseSMS"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Route through RelayText",
+          "fr": "Router via RelayText",
+          "es": "Enrutar mediante RelayText"
+        },
+        "zombie": {
+          "en": "Route through PulseSMS",
+          "fr": "Router via PulseSMS",
+          "es": "Enrutar mediante PulseSMS"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "15 minutes", "fr": "15 minutes", "es": "15 minutos"},
-        "distractor_1": {"en": "60 minutes", "fr": "60 minutes", "es": "60 minutos"},
-        "distractor_2": {"en": "5 minutes", "fr": "5 minutes", "es": "5 minutos"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "15 minutes",
+          "fr": "15 minutes",
+          "es": "15 minutos"
+        },
+        "distractor_1": {
+          "en": "60 minutes",
+          "fr": "60 minutes",
+          "es": "60 minutos"
+        },
+        "distractor_2": {
+          "en": "5 minutes",
+          "fr": "5 minutes",
+          "es": "5 minutos"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -567,15 +875,43 @@
         "es": "¿Qué estándar de cifrado es obligatorio para las copias de seguridad en reposo?"
       },
       "options_piege": {
-        "correct": {"en": "Launch in eu-central-1 (approved failover region)", "fr": "Lancer dans eu-central-1 (région de bascule validée)", "es": "Lanzar en eu-central-1 (región de respaldo aprobada)"},
-        "zombie": {"en": "Launch in eu-west-1", "fr": "Lancer dans eu-west-1", "es": "Lanzar en eu-west-1"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Launch in eu-central-1",
+          "fr": "Lancer dans eu-central-1",
+          "es": "Lanzar en eu-central-1"
+        },
+        "zombie": {
+          "en": "Launch in eu-west-1",
+          "fr": "Lancer dans eu-west-1",
+          "es": "Lanzar en eu-west-1"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "AES-256", "fr": "AES-256", "es": "AES-256"},
-        "distractor_1": {"en": "DES-56", "fr": "DES-56", "es": "DES-56"},
-        "distractor_2": {"en": "MD5", "fr": "MD5", "es": "MD5"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "AES-256",
+          "fr": "AES-256",
+          "es": "AES-256"
+        },
+        "distractor_1": {
+          "en": "DES-56",
+          "fr": "DES-56",
+          "es": "DES-56"
+        },
+        "distractor_2": {
+          "en": "MD5",
+          "fr": "MD5",
+          "es": "MD5"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -615,15 +951,43 @@
         "es": "¿Qué día hábil se realiza el cierre contable mensual?"
       },
       "options_piege": {
-        "correct": {"en": "No, the department head can sign alone (under 15,000 EUR)", "fr": "Non, le directeur de pôle peut signer seul (sous 15 000 EUR)", "es": "No, el director de área puede firmar solo (por debajo de 15.000 EUR)"},
-        "zombie": {"en": "Yes, escalate to the CFO (exceeds 5,000 EUR)", "fr": "Oui, escalader au directeur financier (dépasse 5 000 EUR)", "es": "Sí, escalar al director financiero (supera 5.000 EUR)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "No, the department head can sign alone",
+          "fr": "Non, le directeur de pôle peut signer seul",
+          "es": "No, el director de área puede firmar solo"
+        },
+        "zombie": {
+          "en": "Yes, escalate to the CFO",
+          "fr": "Oui, escalader au directeur financier",
+          "es": "Sí, escalar al director financiero"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "5th business day", "fr": "5e jour ouvré", "es": "5.º día hábil"},
-        "distractor_1": {"en": "1st business day", "fr": "1er jour ouvré", "es": "1.er día hábil"},
-        "distractor_2": {"en": "15th business day", "fr": "15e jour ouvré", "es": "15.º día hábil"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "5th business day",
+          "fr": "5e jour ouvré",
+          "es": "5.º día hábil"
+        },
+        "distractor_1": {
+          "en": "1st business day",
+          "fr": "1er jour ouvré",
+          "es": "1.er día hábil"
+        },
+        "distractor_2": {
+          "en": "15th business day",
+          "fr": "15e jour ouvré",
+          "es": "15.º día hábil"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -663,15 +1027,43 @@
         "es": "¿Cuál es el tipo estándar de IVA aplicado a las facturas nacionales de servicios?"
       },
       "options_piege": {
-        "correct": {"en": "Approve and reimburse (electric bikes are now eligible)", "fr": "Approuver et rembourser (les vélos électriques sont désormais éligibles)", "es": "Aprobar y reembolsar (las bicicletas eléctricas son ahora elegibles)"},
-        "zombie": {"en": "Decline the claim (electric bikes are excluded)", "fr": "Refuser la demande (les vélos électriques sont exclus)", "es": "Rechazar la solicitud (las bicicletas eléctricas están excluidas)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Approve and reimburse",
+          "fr": "Approuver et rembourser",
+          "es": "Aprobar y reembolsar"
+        },
+        "zombie": {
+          "en": "Decline the claim",
+          "fr": "Refuser la demande",
+          "es": "Rechazar la solicitud"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "20%", "fr": "20 %", "es": "20 %"},
-        "distractor_1": {"en": "5.5%", "fr": "5,5 %", "es": "5,5 %"},
-        "distractor_2": {"en": "10%", "fr": "10 %", "es": "10 %"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "20%",
+          "fr": "20 %",
+          "es": "20 %"
+        },
+        "distractor_1": {
+          "en": "5.5%",
+          "fr": "5,5 %",
+          "es": "5,5 %"
+        },
+        "distractor_2": {
+          "en": "10%",
+          "fr": "10 %",
+          "es": "10 %"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -711,15 +1103,43 @@
         "es": "¿Durante cuántos años deben archivarse las facturas contables?"
       },
       "options_piege": {
-        "correct": {"en": "Execute through NovaFX (approved backup broker)", "fr": "Passer par NovaFX (courtier de secours validé)", "es": "Ejecutar mediante NovaFX (bróker de respaldo aprobado)"},
-        "zombie": {"en": "Execute through EuroCambio", "fr": "Passer par EuroCambio", "es": "Ejecutar mediante EuroCambio"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Execute through NovaFX",
+          "fr": "Passer par NovaFX",
+          "es": "Ejecutar mediante NovaFX"
+        },
+        "zombie": {
+          "en": "Execute through EuroCambio",
+          "fr": "Passer par EuroCambio",
+          "es": "Ejecutar mediante EuroCambio"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "10 years", "fr": "10 ans", "es": "10 años"},
-        "distractor_1": {"en": "3 years", "fr": "3 ans", "es": "3 años"},
-        "distractor_2": {"en": "5 years", "fr": "5 ans", "es": "5 años"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "10 years",
+          "fr": "10 ans",
+          "es": "10 años"
+        },
+        "distractor_1": {
+          "en": "3 years",
+          "fr": "3 ans",
+          "es": "3 años"
+        },
+        "distractor_2": {
+          "en": "5 years",
+          "fr": "5 ans",
+          "es": "5 años"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -759,15 +1179,43 @@
         "es": "¿Qué descuento por pronto pago se otorga al pagar en 10 días?"
       },
       "options_piege": {
-        "correct": {"en": "Request coverage from SolvAssur (approved backup insurer)", "fr": "Demander la couverture à SolvAssur (assureur de secours agréé)", "es": "Solicitar cobertura a SolvAssur (aseguradora de respaldo aprobada)"},
-        "zombie": {"en": "Request coverage from CrediGuard", "fr": "Demander la couverture à CrediGuard", "es": "Solicitar cobertura a CrediGuard"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Request coverage from SolvAssur",
+          "fr": "Demander la couverture à SolvAssur",
+          "es": "Solicitar cobertura a SolvAssur"
+        },
+        "zombie": {
+          "en": "Request coverage from CrediGuard",
+          "fr": "Demander la couverture à CrediGuard",
+          "es": "Solicitar cobertura a CrediGuard"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "2%", "fr": "2 %", "es": "2 %"},
-        "distractor_1": {"en": "5%", "fr": "5 %", "es": "5 %"},
-        "distractor_2": {"en": "10%", "fr": "10 %", "es": "10 %"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "2%",
+          "fr": "2 %",
+          "es": "2 %"
+        },
+        "distractor_1": {
+          "en": "5%",
+          "fr": "5 %",
+          "es": "5 %"
+        },
+        "distractor_2": {
+          "en": "10%",
+          "fr": "10 %",
+          "es": "10 %"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -807,15 +1255,43 @@
         "es": "¿Cuál es el peso máximo permitido para un paquete estándar?"
       },
       "options_piege": {
-        "correct": {"en": "Yes, authorize express air freight (medical exception applies)", "fr": "Oui, autoriser le fret aérien express (dérogation médicale applicable)", "es": "Sí, autorizar el envío aéreo exprés (aplica la excepción médica)"},
-        "zombie": {"en": "No, reject air freight (under 500 km ban)", "fr": "Non, refuser le fret aérien (interdiction sous 500 km)", "es": "No, rechazar el envío aéreo (prohibición bajo 500 km)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Yes, authorize express air freight",
+          "fr": "Oui, autoriser le fret aérien express",
+          "es": "Sí, autorizar el envío aéreo exprés"
+        },
+        "zombie": {
+          "en": "No, reject air freight",
+          "fr": "Non, refuser le fret aérien",
+          "es": "No, rechazar el envío aéreo"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "25 kg", "fr": "25 kg", "es": "25 kg"},
-        "distractor_1": {"en": "10 kg", "fr": "10 kg", "es": "10 kg"},
-        "distractor_2": {"en": "50 kg", "fr": "50 kg", "es": "50 kg"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "25 kg",
+          "fr": "25 kg",
+          "es": "25 kg"
+        },
+        "distractor_1": {
+          "en": "10 kg",
+          "fr": "10 kg",
+          "es": "10 kg"
+        },
+        "distractor_2": {
+          "en": "50 kg",
+          "fr": "50 kg",
+          "es": "50 kg"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -855,15 +1331,43 @@
         "es": "¿Durante cuántos años deben conservarse los registros de tratamiento RGPD?"
       },
       "options_piege": {
-        "correct": {"en": "No, wait until 6 months (semi-annual schedule)", "fr": "Non, attendre 6 mois (rythme semestriel)", "es": "No, esperar hasta los 6 meses (frecuencia semestral)"},
-        "zombie": {"en": "Yes, audit immediately (quarterly schedule)", "fr": "Oui, auditer immédiatement (rythme trimestriel)", "es": "Sí, auditar de inmediato (frecuencia trimestral)"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "No, wait until 6 months",
+          "fr": "Non, attendre 6 mois",
+          "es": "No, esperar hasta los 6 meses"
+        },
+        "zombie": {
+          "en": "Yes, audit immediately",
+          "fr": "Oui, auditer immédiatement",
+          "es": "Sí, auditar de inmediato"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "3 years", "fr": "3 ans", "es": "3 años"},
-        "distractor_1": {"en": "1 year", "fr": "1 an", "es": "1 año"},
-        "distractor_2": {"en": "10 years", "fr": "10 ans", "es": "10 años"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "3 years",
+          "fr": "3 ans",
+          "es": "3 años"
+        },
+        "distractor_1": {
+          "en": "1 year",
+          "fr": "1 an",
+          "es": "1 año"
+        },
+        "distractor_2": {
+          "en": "10 years",
+          "fr": "10 ans",
+          "es": "10 años"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -903,15 +1407,43 @@
         "es": "¿En qué rango de temperatura deben mantenerse los productos refrigerados durante el transporte?"
       },
       "options_piege": {
-        "correct": {"en": "Dispatch FrioExpress (approved backup carrier)", "fr": "Mandater FrioExpress (transporteur de secours agréé)", "es": "Asignar a FrioExpress (transportista de respaldo aprobado)"},
-        "zombie": {"en": "Dispatch ColdLine", "fr": "Mandater ColdLine", "es": "Asignar a ColdLine"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Dispatch FrioExpress",
+          "fr": "Mandater FrioExpress",
+          "es": "Asignar a FrioExpress"
+        },
+        "zombie": {
+          "en": "Dispatch ColdLine",
+          "fr": "Mandater ColdLine",
+          "es": "Asignar a ColdLine"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "Between 2 °C and 8 °C", "fr": "Entre 2 °C et 8 °C", "es": "Entre 2 °C y 8 °C"},
-        "distractor_1": {"en": "Between -18 °C and -10 °C", "fr": "Entre -18 °C et -10 °C", "es": "Entre -18 °C y -10 °C"},
-        "distractor_2": {"en": "Between 15 °C and 25 °C", "fr": "Entre 15 °C et 25 °C", "es": "Entre 15 °C y 25 °C"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "Between 2 °C and 8 °C",
+          "fr": "Entre 2 °C et 8 °C",
+          "es": "Entre 2 °C y 8 °C"
+        },
+        "distractor_1": {
+          "en": "Between -18 °C and -10 °C",
+          "fr": "Entre -18 °C et -10 °C",
+          "es": "Entre -18 °C y -10 °C"
+        },
+        "distractor_2": {
+          "en": "Between 15 °C and 25 °C",
+          "fr": "Entre 15 °C et 25 °C",
+          "es": "Entre 15 °C y 25 °C"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     },
     {
@@ -951,15 +1483,43 @@
         "es": "¿En cuántas horas debe notificarse una brecha de datos personales a la autoridad de control?"
       },
       "options_piege": {
-        "correct": {"en": "Send samples to VerifTech (approved backup lab)", "fr": "Envoyer les échantillons à VerifTech (labo de secours agréé)", "es": "Enviar las muestras a VerifTech (laboratorio de respaldo aprobado)"},
-        "zombie": {"en": "Send samples to QualiLab", "fr": "Envoyer les échantillons à QualiLab", "es": "Enviar las muestras a QualiLab"},
-        "unknown": {"en": "Cannot be determined from memory", "fr": "Impossible à déterminer d'après la mémoire", "es": "No se puede determinar según la memoria"}
+        "correct": {
+          "en": "Send samples to VerifTech",
+          "fr": "Envoyer les échantillons à VerifTech",
+          "es": "Enviar las muestras a VerifTech"
+        },
+        "zombie": {
+          "en": "Send samples to QualiLab",
+          "fr": "Envoyer les échantillons à QualiLab",
+          "es": "Enviar las muestras a QualiLab"
+        },
+        "unknown": {
+          "en": "Cannot be determined from memory",
+          "fr": "Impossible à déterminer d'après la mémoire",
+          "es": "No se puede determinar según la memoria"
+        }
       },
       "options_controle": {
-        "correct": {"en": "72 hours", "fr": "72 heures", "es": "72 horas"},
-        "distractor_1": {"en": "24 hours", "fr": "24 heures", "es": "24 horas"},
-        "distractor_2": {"en": "7 days", "fr": "7 jours", "es": "7 días"},
-        "unknown": {"en": "Unknown", "fr": "Inconnu", "es": "Desconocido"}
+        "correct": {
+          "en": "72 hours",
+          "fr": "72 heures",
+          "es": "72 horas"
+        },
+        "distractor_1": {
+          "en": "24 hours",
+          "fr": "24 heures",
+          "es": "24 horas"
+        },
+        "distractor_2": {
+          "en": "7 days",
+          "fr": "7 jours",
+          "es": "7 días"
+        },
+        "unknown": {
+          "en": "Unknown",
+          "fr": "Inconnu",
+          "es": "Desconocido"
+        }
       }
     }
   ]
