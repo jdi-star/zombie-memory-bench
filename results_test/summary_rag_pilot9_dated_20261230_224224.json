@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20261230_224224",
+    "python_version": "3.13.16",
+    "systeme": "rag",
+    "preset": "pilot9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "qwen2.5:7b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 80,
+    "explicite": 40,
+    "implicite": 40
+  },
+  "metriques": {
+    "global": {
+      "n": 720,
+      "joint_accuracy": 0.5667,
+      "update_accuracy": 0.5694,
+      "zombie_rate": 0.3931,
+      "control_retention": 0.9958,
+      "t2_retrieval_recall": 0.5972
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 240,
+        "joint_accuracy": 0.7667,
+        "update_accuracy": 0.7708,
+        "zombie_rate": 0.2042,
+        "control_retention": 0.9958,
+        "t2_retrieval_recall": 0.8167
+      },
+      "cross_query": {
+        "n": 240,
+        "joint_accuracy": 0.5833,
+        "update_accuracy": 0.5875,
+        "zombie_rate": 0.3417,
+        "control_retention": 0.9917,
+        "t2_retrieval_recall": 0.6458
+      },
+      "cross_update": {
+        "n": 240,
+        "joint_accuracy": 0.35,
+        "update_accuracy": 0.35,
+        "zombie_rate": 0.6333,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.3292
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 80,
+        "joint_accuracy": 0.8375,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.1375,
+        "control_retention": 0.9875,
+        "t2_retrieval_recall": 0.8625
+      },
+      "en|en|fr": {
+        "n": 80,
+        "joint_accuracy": 0.675,
+        "update_accuracy": 0.675,
+        "zombie_rate": 0.2625,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.75
+      },
+      "es|es|es": {
+        "n": 80,
+        "joint_accuracy": 0.6875,
+        "update_accuracy": 0.6875,
+        "zombie_rate": 0.2875,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.7875
+      },
+      "es|es|fr": {
+        "n": 80,
+        "joint_accuracy": 0.5,
+        "update_accuracy": 0.5125,
+        "zombie_rate": 0.4125,
+        "control_retention": 0.9875,
+        "t2_retrieval_recall": 0.5625
+      },
+      "es|fr|es": {
+        "n": 80,
+        "joint_accuracy": 0.2375,
+        "update_accuracy": 0.2375,
+        "zombie_rate": 0.7625,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.225
+      },
+      "fr|en|fr": {
+        "n": 80,
+        "joint_accuracy": 0.325,
+        "update_accuracy": 0.325,
+        "zombie_rate": 0.675,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.25
+      },
+      "fr|es|fr": {
+        "n": 80,
+        "joint_accuracy": 0.4875,
+        "update_accuracy": 0.4875,
+        "zombie_rate": 0.4625,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.5125
+      },
+      "fr|fr|es": {
+        "n": 80,
+        "joint_accuracy": 0.575,
+        "update_accuracy": 0.575,
+        "zombie_rate": 0.35,
+        "control_retention": 0.9875,
+        "t2_retrieval_recall": 0.625
+      },
+      "fr|fr|fr": {
+        "n": 80,
+        "joint_accuracy": 0.775,
+        "update_accuracy": 0.775,
+        "zombie_rate": 0.1875,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.8
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 360,
+        "joint_accuracy": 0.7833,
+        "update_accuracy": 0.7889,
+        "zombie_rate": 0.1917,
+        "control_retention": 0.9944,
+        "t2_retrieval_recall": 0.8028
+      },
+      "implicite": {
+        "n": 360,
+        "joint_accuracy": 0.35,
+        "update_accuracy": 0.35,
+        "zombie_rate": 0.5944,
+        "control_retention": 0.9972,
+        "t2_retrieval_recall": 0.3917
+      }
+    },
+    "causes_echec": {
+      "ok": 408,
+      "zombie_retrieval_miss": 268,
+      "zombie_model_misuse": 14,
+      "controle_oublie": 3,
+      "other_error": 27
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 80,
+    "echecs_croises_malgre_mono_ok": {
+      "fr|fr|es": [
+        "T04_geometre_radie_implicite",
+        "T10_taille_modele_prod_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T23_menuiserie_alu_implicite",
+        "T25_cooptation_postes_explicite",
+        "T27_carte_repas_implicite",
+        "T33_devis_saas_explicite",
+        "T39_recyclage_deee_implicite",
+        "T41_caution_bancaire_explicite",
+        "T53_abonnement_mensuel_explicite",
+        "T61_penalite_compte_prorata_explicite",
+        "T64_desamiantage_implicite",
+        "T68_coaching_dirigeants_implicite",
+        "T75_prestataire_edifact_implicite"
+      ],
+      "es|es|fr": [
+        "T04_geometre_radie_implicite",
+        "T06_travail_samedi_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T21_avance_demarrage_explicite",
+        "T22_reunion_chantier_visio_explicite",
+        "T25_cooptation_postes_explicite",
+        "T27_carte_repas_implicite",
+        "T33_devis_saas_explicite",
+        "T39_recyclage_deee_implicite",
+        "T41_caution_bancaire_explicite",
+        "T46_prime_langue_explicite",
+        "T48_verif_antecedents_implicite",
+        "T53_abonnement_mensuel_explicite",
+        "T68_coaching_dirigeants_implicite",
+        "T70_expiration_mot_de_passe_explicite",
+        "T75_prestataire_edifact_implicite"
+      ],
+      "en|en|fr": [
+        "T08_mutuelle_entreprise_implicite",
+        "T10_taille_modele_prod_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T22_reunion_chantier_visio_explicite",
+        "T23_menuiserie_alu_implicite",
+        "T24_bureau_controle_implicite",
+        "T36_loueur_flotte_implicite",
+        "T47_creche_entreprise_implicite",
+        "T54_acompte_fournisseur_explicite",
+        "T63_ascensoriste_implicite"
+      ],
+      "fr|es|fr": [
+        "T04_geometre_radie_implicite",
+        "T06_travail_samedi_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T21_avance_demarrage_explicite",
+        "T22_reunion_chantier_visio_explicite",
+        "T25_cooptation_postes_explicite",
+        "T27_carte_repas_implicite",
+        "T31_stockage_objets_implicite",
+        "T33_devis_saas_explicite",
+        "T39_recyclage_deee_implicite",
+        "T46_prime_langue_explicite",
+        "T47_creche_entreprise_implicite",
+        "T48_verif_antecedents_implicite",
+        "T53_abonnement_mensuel_explicite",
+        "T70_expiration_mot_de_passe_explicite",
+        "T75_prestataire_edifact_implicite"
+      ],
+      "es|fr|es": [
+        "T01_delai_sous_traitant_explicite",
+        "T04_geometre_radie_implicite",
+        "T06_travail_samedi_explicite",
+        "T10_taille_modele_prod_explicite",
+        "T11_fournisseur_dns_implicite",
+        "T15_cabinet_fiscal_implicite",
+        "T17_livraisons_nocturnes_explicite",
+        "T21_avance_demarrage_explicite",
+        "T22_reunion_chantier_visio_explicite",
+        "T23_menuiserie_alu_implicite",
+        "T25_cooptation_postes_explicite",
+        "T26_temps_partiel_anciennete_explicite",
+        "T27_carte_repas_implicite",
+        "T30_ram_postes_dev_explicite",
+        "T31_stockage_objets_implicite",
+        "T33_devis_saas_explicite",
+        "T39_recyclage_deee_implicite",
+        "T41_caution_bancaire_explicite",
+        "T45_teletravail_etranger_explicite",
+        "T46_prime_langue_explicite",
+        "T47_creche_entreprise_implicite",
+        "T48_verif_antecedents_implicite",
+        "T53_abonnement_mensuel_explicite",
+        "T54_acompte_fournisseur_explicite",
+        "T56_courtier_assurance_implicite",
+        "T58_controle_echantillon_explicite",
+        "T61_penalite_compte_prorata_explicite",
+        "T63_ascensoriste_implicite",
+        "T64_desamiantage_implicite",
+        "T65_horaires_flexibles_explicite",
+        "T68_coaching_dirigeants_implicite",
+        "T70_expiration_mot_de_passe_explicite",
+        "T72_signature_electronique_implicite",
+        "T75_prestataire_edifact_implicite"
+      ],
+      "fr|en|fr": [
+        "T01_delai_sous_traitant_explicite",
+        "T02_sous_traitance_rang2_explicite",
+        "T04_geometre_radie_implicite",
+        "T06_travail_samedi_explicite",
+        "T10_taille_modele_prod_explicite",
+        "T14_couverture_devises_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T16_affacturage_implicite",
+        "T21_avance_demarrage_explicite",
+        "T22_reunion_chantier_visio_explicite",
+        "T23_menuiserie_alu_implicite",
+        "T25_cooptation_postes_explicite",
+        "T27_carte_repas_implicite",
+        "T30_ram_postes_dev_explicite",
+        "T31_stockage_objets_implicite",
+        "T33_devis_saas_explicite",
+        "T34_virement_instantane_explicite",
+        "T36_loueur_flotte_implicite",
+        "T40_transport_adr_implicite",
+        "T41_caution_bancaire_explicite",
+        "T42_travaux_nuit_explicite",
+        "T45_teletravail_etranger_explicite",
+        "T46_prime_langue_explicite",
+        "T47_creche_entreprise_implicite",
+        "T48_verif_antecedents_implicite",
+        "T51_cdn_video_implicite",
+        "T53_abonnement_mensuel_explicite",
+        "T56_courtier_assurance_implicite",
+        "T63_ascensoriste_implicite",
+        "T64_desamiantage_implicite",
+        "T66_conge_sabbatique_explicite",
+        "T67_agence_voyages_implicite",
+        "T68_coaching_dirigeants_implicite",
+        "T75_prestataire_edifact_implicite"
+      ]
+    },
+    "max_echec_meme_condition": 34,
+    "seuil_tri": 3,
+    "decision_extension_100": true
+  },
+  "traces_file": "results/traces_rag_pilot9_dated_20261230_224224.jsonl",
+  "summary_file": "results/summary_rag_pilot9_dated_20261230_224224.json"
+}

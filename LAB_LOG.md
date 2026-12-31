@@ -141,3 +141,19 @@
   - **`zombie = 6,1 %`** `[2,2–10,6]` (**-26,7 pts vs `SimpleRAG`**, IC95 totalement disjoints, `53` vs `5`, **McNemar exact `p < 1e-11`** ; **`4,4 %` en implicite** = parité `FullContext`).
   - **`control = 98,3 %`** `[95,6–100]` | **`t2_recall = 98,9 %`** (`100 %` implicite & `cross_update`, `miss : 56 → 2`) | ~2× plus rapide que v0.5.
   - **Décision** : **MÉTHODE FIGÉE (`tag v1.0-frozen-method`)** — passage au jeu **`test` (`N = 80`, jamais touché)** sur Kaggle v12 (`SimpleRAG` + `FullContext`) puis Kaggle v13 (`ProvenanceGraph v0.6`).
+
+
+---
+
+## Évaluation finale `test` (`scenarios_v1_test.json`, `N = 80`, `720` essais/système, tag `v1.0-frozen-method`)
+* **`EXP-TEST-001` (`SimpleRAG`, Kaggle v12, `0 €`, `n = 720`, `top_k=4`)** :
+  - **Global** : `joint = 56,7 %` (`408/720`) | `zombie = 39,3 %` | `control = 99,6 %` | `t2_recall = 59,7 %` (`268 zombie_retrieval_miss`, `14 misuse`, `27 other`, `3 ctrl`).
+  - **Effondrement translingue massif (`n = 240`/régime)** :
+    - `monolingual` : **76,7 %** joint / **20,4 %** zombie (`t2_recall = 81,7 %`)
+    - `cross_query` : **58,3 %** joint / **34,2 %** zombie (`t2_recall = 64,6 %`)
+    - `cross_update` : **35,0 %** joint (**-41,7 pts vs monolingue !**) / **63,3 %** zombie (`t2_recall = 32,9 %`)
+  - **Explicite vs Implicite (`n = 360`/type)** : `78,3 %` (`19,2 %` zombie) vs **`35,0 %` (`59,4 %` zombie)**.
+* **`EXP-TEST-002` (`FullContext`, Kaggle v12, `0 €`, `n = 720`, 28 items dans le prompt)** :
+  - **Global** : `joint = 88,5 %` (`637/720`) | `zombie = 4,7 %` | `control = 99,4 %` (`34 misuse`, `45 other`, `4 ctrl`).
+  - **Par régime** : `monolingual` 93,8 % (2,9 % zombie) | `cross_query` 86,7 % (4,6 % zombie) | `cross_update` 85,0 % (6,7 % zombie).
+  - **Explicite vs Implicite** : `98,1 %` (`0,8 %` zombie) vs **`78,9 %` (`8,6 %` zombie)**.

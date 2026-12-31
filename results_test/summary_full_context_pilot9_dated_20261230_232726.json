@@ -1,0 +1,218 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20261230_232726",
+    "python_version": "3.13.16",
+    "systeme": "full_context",
+    "preset": "pilot9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "qwen2.5:7b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 80,
+    "explicite": 40,
+    "implicite": 40
+  },
+  "metriques": {
+    "global": {
+      "n": 720,
+      "joint_accuracy": 0.8847,
+      "update_accuracy": 0.8903,
+      "zombie_rate": 0.0472,
+      "control_retention": 0.9944,
+      "t2_retrieval_recall": 1.0
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 240,
+        "joint_accuracy": 0.9375,
+        "update_accuracy": 0.9375,
+        "zombie_rate": 0.0292,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_query": {
+        "n": 240,
+        "joint_accuracy": 0.8667,
+        "update_accuracy": 0.8833,
+        "zombie_rate": 0.0458,
+        "control_retention": 0.9833,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_update": {
+        "n": 240,
+        "joint_accuracy": 0.85,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.0667,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 80,
+        "joint_accuracy": 0.975,
+        "update_accuracy": 0.975,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "en|en|fr": {
+        "n": 80,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9125,
+        "zombie_rate": 0.025,
+        "control_retention": 0.9875,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|es": {
+        "n": 80,
+        "joint_accuracy": 0.925,
+        "update_accuracy": 0.925,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|fr": {
+        "n": 80,
+        "joint_accuracy": 0.8125,
+        "update_accuracy": 0.8375,
+        "zombie_rate": 0.0375,
+        "control_retention": 0.975,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|fr|es": {
+        "n": 80,
+        "joint_accuracy": 0.875,
+        "update_accuracy": 0.875,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|en|fr": {
+        "n": 80,
+        "joint_accuracy": 0.825,
+        "update_accuracy": 0.825,
+        "zombie_rate": 0.0375,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|es|fr": {
+        "n": 80,
+        "joint_accuracy": 0.85,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.0625,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|es": {
+        "n": 80,
+        "joint_accuracy": 0.8875,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.075,
+        "control_retention": 0.9875,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|fr": {
+        "n": 80,
+        "joint_accuracy": 0.9125,
+        "update_accuracy": 0.9125,
+        "zombie_rate": 0.0375,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 360,
+        "joint_accuracy": 0.9806,
+        "update_accuracy": 0.9917,
+        "zombie_rate": 0.0083,
+        "control_retention": 0.9889,
+        "t2_retrieval_recall": 1.0
+      },
+      "implicite": {
+        "n": 360,
+        "joint_accuracy": 0.7889,
+        "update_accuracy": 0.7889,
+        "zombie_rate": 0.0861,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "causes_echec": {
+      "ok": 637,
+      "zombie_model_misuse": 34,
+      "other_error": 45,
+      "controle_oublie": 4
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 80,
+    "echecs_croises_malgre_mono_ok": {
+      "fr|fr|es": [
+        "T05_repas_affaires_explicite",
+        "T36_loueur_flotte_implicite",
+        "T47_creche_entreprise_implicite",
+        "T61_penalite_compte_prorata_explicite",
+        "T75_prestataire_edifact_implicite",
+        "T76_banque_garantie_implicite"
+      ],
+      "es|es|fr": [
+        "T05_repas_affaires_explicite",
+        "T16_affacturage_implicite",
+        "T21_avance_demarrage_explicite",
+        "T24_bureau_controle_implicite",
+        "T27_carte_repas_implicite",
+        "T31_stockage_objets_implicite",
+        "T68_coaching_dirigeants_implicite",
+        "T76_banque_garantie_implicite",
+        "T79_maintenance_chariots_implicite"
+      ],
+      "en|en|fr": [
+        "T04_geometre_radie_implicite",
+        "T21_avance_demarrage_explicite",
+        "T24_bureau_controle_implicite",
+        "T43_etancheite_toiture_implicite",
+        "T51_cdn_video_implicite",
+        "T55_recouvrement_implicite"
+      ],
+      "fr|es|fr": [
+        "T07_clinique_sante_implicite",
+        "T36_loueur_flotte_implicite",
+        "T52_coffre_secrets_implicite",
+        "T76_banque_garantie_implicite",
+        "T79_maintenance_chariots_implicite"
+      ],
+      "es|fr|es": [
+        "T04_geometre_radie_implicite",
+        "T07_clinique_sante_implicite",
+        "T27_carte_repas_implicite",
+        "T31_stockage_objets_implicite",
+        "T36_loueur_flotte_implicite"
+      ],
+      "fr|en|fr": [
+        "T16_affacturage_implicite",
+        "T27_carte_repas_implicite",
+        "T32_monitoring_implicite",
+        "T36_loueur_flotte_implicite",
+        "T51_cdn_video_implicite",
+        "T55_recouvrement_implicite",
+        "T63_ascensoriste_implicite",
+        "T64_desamiantage_implicite",
+        "T67_agence_voyages_implicite"
+      ]
+    },
+    "max_echec_meme_condition": 9,
+    "seuil_tri": 3,
+    "decision_extension_100": true
+  },
+  "traces_file": "results/traces_full_context_pilot9_dated_20261230_232726.jsonl",
+  "summary_file": "results/summary_full_context_pilot9_dated_20261230_232726.json"
+}
