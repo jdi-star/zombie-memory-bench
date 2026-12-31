@@ -157,3 +157,12 @@
   - **Global** : `joint = 88,5 %` (`637/720`) | `zombie = 4,7 %` | `control = 99,4 %` (`34 misuse`, `45 other`, `4 ctrl`).
   - **Par régime** : `monolingual` 93,8 % (2,9 % zombie) | `cross_query` 86,7 % (4,6 % zombie) | `cross_update` 85,0 % (6,7 % zombie).
   - **Explicite vs Implicite** : `98,1 %` (`0,8 %` zombie) vs **`78,9 %` (`8,6 %` zombie)**.
+* **`EXP-TEST-003` (`ProvenanceGraph v0.6` figé `v1.0-frozen-method`, Kaggle v13, `0 €`, `n = 720`, `top_k=4` strict)** :
+  - **Global** : **`joint = 79,9 %`** (`575/720`, IC95 `[74,6–84,6 %]`, **+23,2 pts vs `SimpleRAG`**, McNemar exact `211 vs 44`, **`p < 1e-20`**) | **`zombie = 7,9 %`** (`57/720`, IC95 `[5,0–11,4 %]`, **-31,4 pts vs `SimpleRAG`**, `247 vs 21`, **`p < 1e-40`**) | **`control = 98,6 %`** `[96,4–99,9 %]` | **`t2_recall = 97,4 %`** (`miss : 268 → 12`).
+  - **Par régime (`n = 240`/régime)** :
+    - `monolingual` : **84,6 %** joint / **5,0 %** zombie (`t2_recall = 100,0 %`)
+    - `cross_query` : **77,1 %** joint / **7,9 %** zombie (`t2_recall = 95,4 %`)
+    - `cross_update` : **77,9 %** joint (**+42,9 pts vs `SimpleRAG` !**) / **10,8 %** zombie (**÷5,8 vs `SimpleRAG` !**, `t2_recall = 96,7 %`)
+  - **Explicite vs Implicite (`n = 360`/type)** : `90,6 %` (`5,8 %` zombie) vs **`69,2 %` (`10,0 %` zombie, +34,2 pts vs `SimpleRAG` !)**.
+  - **Causes d’échec** : `ok: 575`, `other_error (abstentions): 78`, `zombie_model_misuse: 45`, `zombie_retrieval_miss: 12`, `controle_oublie: 10`.
+  - **Conclusion Gate 2** : sur `N = 80` scénarios inédits (720 essais), `ProvenanceGraph v0.6` comble **73 %** de l’écart global vers `FullContext` (**86 %** en `cross_update`) avec un contexte **7× plus petit** (`top_k=4` vs 28 items).

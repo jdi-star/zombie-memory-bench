@@ -52,16 +52,19 @@ Nous ne construisons pas « un chatbot de plus » ni une promesse marketing.
 
 ---
 
-### Phase 2 — Passage à l’Échelle Scientifique (`N = 100` scénarios) `[EN COURS — 80 %]`
+### Phase 2 — Passage à l’Échelle Scientifique (`N = 100` scénarios) `[TERMINÉ — GATE 2 EN COURS DE VALIDATION DEEPSEEK]`
 *Objectif : passer d’un pilote diagnostique à une preuve statistiquement publiable sur arXiv.*
 
 - [x] Créer `src/stats.py` (McNemar exact + IC bootstrap 95 % clusterisés) et `scripts/validate_dataset.py` (anti-fuite).
 - [x] Construire **`data/scenarios_v1_dev.json` (`20/20`)** + **`data/distractors_v1.json` (`100/100`)**.
 - [x] Construire **`data/scenarios_v1_test.json` (`80/80` validés, 0 erreur, 0 fuite implicite, 5 domaines équilibrés)**.
-- [x] Implémenter & calibrer **`ProvenanceGraphMemory v0.6`** sur `dev (N = 20, 180 essais)` : **`joint = 85,6 %`** vs `65,0 %` `SimpleRAG` (**`p = 2e-06`**, IC95 disjoints), **`zombie = 6,1 %`** vs `32,8 %` (**`p < 1e-11`**), `control = 98,3 %`, `t2_recall = 98,9 %`.
+- [x] Implémenter & calibrer **`ProvenanceGraphMemory v0.6`** sur `dev (N = 20, 180 essais)` : **`joint = 85,6 %`** vs `65,0 %` `SimpleRAG` (**`p = 2e-06`**), **`zombie = 6,1 %`** vs `32,8 %` (**`p < 1e-11`**).
 - [x] Pré-enregistrer le protocole (`v1.0-prereg`) et **figer la méthode (`v1.0-frozen-method`)** avant toute exécution sur `test (80)`.
-- [/] **Exécution finale `test (N = 80, 720 essais/système)`** : **Kaggle v12 (`SimpleRAG` + `FullContext`) EN COURS**, suivi de **Kaggle v13 (`ProvenanceGraph v0.6` figé)**.
-- [ ] Relecture adversariale indépendante #2 (**DeepSeek**) sur les résultats `test (N = 80)` avant rédaction arXiv.
+- [x] **Exécution finale `test (N = 80, 720 essais/système)` TERMINÉE** (Kaggle v12 & v13, 0 €) :
+  - `SimpleRAG` : `56,7 %` joint / `39,3 %` zombie (`cross_update` : **35,0 % / 63,3 %**).
+  - `ProvenanceGraph v0.6` (figé) : **`79,9 %` joint (+23,2 pts, `p < 1e-20`)** / **`7,9 %` zombie (-31,4 pts, `p < 1e-40`)** / `98,6 %` contrôle (`cross_update` : **77,9 % / 10,8 %**, **+42,9 pts !**).
+  - `FullContext` (borne sup. 28 items) : `88,5 %` joint / `4,7 %` zombie / `99,4 %` contrôle.
+- [/] Relecture adversariale indépendante #2 (**DeepSeek**) sur les résultats `test (N = 80)` avant rédaction arXiv.
 - [ ] Exécuter la matrice finale sur Kaggle 2×T4 (0 €) :
   - **4 systèmes** : `SimpleRAG`, `FullContext`, `Mem0 (strict top_k=4)`, `ProvenanceGraphMemory` (+ optionnellement `Graphiti/Zep` si faisable dans le quota).
   - **2 tailles de SLM** : un modèle **3B–4B** (ex. `qwen2.5:3b` ou `qwen3:4b`) vs un **7B–8B** (`qwen2.5:7b`).
