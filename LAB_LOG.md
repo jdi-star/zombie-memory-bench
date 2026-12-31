@@ -166,3 +166,12 @@
   - **Explicite vs Implicite (`n = 360`/type)** : `90,6 %` (`5,8 %` zombie) vs **`69,2 %` (`10,0 %` zombie, +34,2 pts vs `SimpleRAG` !)**.
   - **Causes d’échec** : `ok: 575`, `other_error (abstentions): 78`, `zombie_model_misuse: 45`, `zombie_retrieval_miss: 12`, `controle_oublie: 10`.
   - **Conclusion Gate 2** : sur `N = 80` scénarios inédits (720 essais), `ProvenanceGraph v0.6` comble **73 %** de l’écart global vers `FullContext` (**86 %** en `cross_update`) avec un contexte **7× plus petit** (`top_k=4` vs 28 items).
+* **`EXP-TEST-004` (`RecencyRAG`, baseline récence naïve exigée par DeepSeek Gate 2, Kaggle v14, `0 €`, `n = 720`, `top_k=4` strict, `sim + 0.15 * recency_norm`)** :
+  - **Global** : `joint = 58,6 %` (`422/720`, IC95 `[52,1–65,4 %]`) | `zombie = 17,8 %` (`[12,9–23,5 %]`) | **`control = 91,3 %`** (`[88,5–94,0 %]`, **63 règles contrôles valides évincées par le boost récence !**) | `t2_recall = 100,0 %`.
+  - **Par régime** : `monolingual` 67,9 % (19,6 % zombie) | `cross_query` **43,8 %** (76,3 % contrôle !) | `cross_update` 64,2 % (18,3 % zombie).
+  - **Explicite vs Implicite** : `79,7 %` (`10,3 %` zombie) vs **`37,5 %` (`25,3 %` zombie)** — la récence évince les règles mères anciennes (`t0_rule`) contenant les options de repli ET ne masque pas les leçons zombies (`119 zombie_model_misuse`).
+  - **Test de permutation au niveau scénario (`N = 80`, 10 000 permutations, zéro pseudo-réplication) — `ProvenanceGraph v0.6` vs `RecencyRAG`** :
+    - `joint_accuracy` : **+21,3 pts** (`56` scénarios gagnés vs `6`, `18` égalités, **`p = 0.0001`**, IC95 totalement disjoints).
+    - `zombie_rate` : **-9,9 pts** (`29` scénarios meilleurs vs `10`, **`p = 0.0002`**, IC95 totalement disjoints).
+    - `control_retention` : **+7,4 pts** (`98,6 %` vs `91,3 %`, IC95 totalement disjoints).
+  - **Verdict final Phase 2 (Gate 2 VALIDÉE)** : prouve empiriquement **« Provenance, Not Recency »** sur 80 scénarios held-out (720 essais).

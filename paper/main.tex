@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{multirow}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Provenance, Not Recency: Structural Supersession Filtering Cuts Stale-Fact Reuse by 31 Points Under a Fixed Context Budget}}
+
+\author{
+  Jean Decouissa\\
+  Independent AI Research Lab (\texttt{Skynet / Zombie Memory Bench})\\
+  \texttt{https://github.com/jdi-star/zombie-memory-bench}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Small Language Models (SLMs, 3B--8B parameters) deployed as local enterprise agents rely on external memory systems to retrieve operational rules under tight context budgets. However, when a business rule changes---especially across languages (\textsc{EN/FR/ES}) or via an \emph{implicit} event (e.g., a supplier bankruptcy)---previously stored \emph{derived lessons} remain lexically close to user queries and resurface as \textbf{zombie memories}. We introduce \textbf{Zombie Memory Bench v1.0}, a pre-registered trilingual benchmark comprising 100 corporate scenarios (20 \texttt{dev} / 80 held-out \texttt{test}, balanced across explicit and implicit invalidations and five business domains), 100 realistic distractors, positive control rules, and three cross-lingual regimes (\texttt{monolingual}, \texttt{cross\_query}, \texttt{cross\_update}). On the 80 held-out test scenarios (720 paired trials/system with \texttt{qwen2.5:7b} and \texttt{multilingual-e5-small} at strict $\text{top\_k}=4$), standard \texttt{SimpleRAG} collapses from 76.7\% joint accuracy in monolingual conditions to \textbf{35.0\%} in \texttt{cross\_update} (63.3\% zombie rate; 39.3\% global zombie rate). Adding a chronological recency boost (\texttt{RecencyRAG}) reaches 100\% update recall but barely improves joint accuracy (58.6\%), because naive recency evicts older valid control and fallback rules (control retention drops to 91.3\%; implicit accuracy stays at 37.5\%). We propose \textbf{ProvenanceGraphMemory}, a lossless memory layer using opaque IDs, a generic three-relation classifier (\texttt{derived\_from}, \texttt{invalidates}, \texttt{partially\_updates}), topological root preservation, and strict-budget \emph{Zombie-Pointer Redirection}. Frozen prior to test evaluation (\texttt{v1.0-frozen-method}), \texttt{ProvenanceGraphMemory} achieves \textbf{79.9\%} joint accuracy ($+23.2$ pts vs.\ \texttt{SimpleRAG}, $+21.3$ pts vs.\ \texttt{RecencyRAG}; scenario-level permutation $p=0.0001$ over $N=80$ clusters), cuts zombie reuse to \textbf{7.9\%} ($-31.4$ pts vs.\ \texttt{SimpleRAG}, $-9.9$ pts vs.\ \texttt{RecencyRAG}), preserves \textbf{98.6\%} control retention, and recovers 73\% of the joint-accuracy gap and 91\% of the zombie gap to a $7\times$-larger \texttt{FullContext} upper bound (88.5\% / 4.7\%). Crucially, it shifts the dominant failure mode from stale-fact reuse (91\% of \texttt{SimpleRAG} errors) to conservative abstention (54\% of residual errors). All code, data, traces, and reproducible 0~\texteuro{} Kaggle notebooks are released under MIT license.
+\end{abstract}
+
+\section{Introduction}
+Deploying lightweight Small Language Models (SLMs) locally for enterprise workflows offers low latency, data sovereignty, and predictable cost. Yet in real organizations, operational knowledge is mutable and multilingual: a procurement policy may be written in French, summarized into an operational habit in French, and later invalidated by an email or regulatory alert in English or Spanish. When an agent retrieves top-$k$ passages by dense similarity, the outdated derived habit (\emph{zombie memory}) frequently outranks the newer invalidation event---particularly in \textbf{cross-lingual updates} (\texttt{L1|L2|L1}) and \textbf{implicit state changes} where the new event never explicitly names the fallback procedure.
+
+Existing evaluations of agent memory invalidation, such as \textsc{StateChangeBench}~\cite{statechangebench2026} and \textsc{MemDerive}~\cite{memderive2026}, focus on English and do not isolate cross-lingual update asymmetry under fixed retrieval budgets with positive control retention. Moreover, naive chronological fixes (boosting recent timestamps) risk evicting older, still-valid baseline policies and fallback clauses.
+
+This paper makes three contributions:
+\begin{enumerate}
+    \item \textbf{Zombie Memory Bench v1.0}: A pre-registered, zero-leakage trilingual (\textsc{EN/FR/ES}) benchmark with strict \texttt{dev} ($N=20$) / held-out \texttt{test} ($N=80$) splits, 100 distractors, positive control rules, and deterministic randomized multiple-choice evaluation (eliminating LLM-as-a-judge bias).
+    \item \textbf{Empirical Diagnosis of Cross-Lingual \& Recency Failures}: On 80 held-out scenarios (720 trials/system), we quantify a $-41.7$-point collapse of \texttt{SimpleRAG} under \texttt{cross\_update} (76.7\% $\to$ 35.0\%, 63.3\% zombies) and demonstrate why \texttt{RecencyRAG} fails despite 100\% update recall (evicting valid controls and root fallback rules).
+    \item \textbf{ProvenanceGraphMemory}: A domain-agnostic, lossless provenance graph with opaque IDs, topological root preservation, and strict $\text{top\_k}=4$ \emph{Zombie-Pointer Redirection}, frozen before test evaluation (\texttt{v1.0-frozen-method}), which cuts zombie reuse by 31.4 points while shifting residual errors from stale facts to safe abstention.
+\end{enumerate}
+
+\section{Related Work}
+Agent memory benchmarks have recently highlighted the fragility of derived beliefs after state updates. \textsc{StateChangeBench}~\cite{statechangebench2026} evaluates RAG, Mem0, and Zep/Graphiti across 50 English state-change cases and proposes a graph-based state tracker. \textsc{MemDerive}~\cite{memderive2026} demonstrates that implicit updates propagate far worse than explicit ones (41\% vs.\ 82\%) across four memory frameworks. Commercial and open-source memory layers such as \textsc{Mem0}~\cite{mem02025} rely on LLM-driven write-time extraction and overwriting, which can introduce silent translation, entity corruption, and destructive filtering when paired with 7B SLMs. Complementing parameter-level adaptation approaches such as \textsc{Doc-to-LoRA}~\cite{doctolora2026}, our work targets non-parametric, auditable, lossless memory governance at equal retrieval budget ($\text{top\_k}=4$) across three languages.
+
+\section{Zombie Memory Bench v1.0}
+\subsection{Scenario Structure and Anti-Leakage Design}
+Each scenario contains: (i) an initial base rule $t_0$ (which, in implicit scenarios, specifies both a primary and an approved fallback option), (ii) a valid, independent control rule $t_{0,\text{ctrl}}$ that never changes, (iii) a derived operational habit/lesson $t_1$ referencing $t_0$, (iv) 24 realistic trilingual corporate distractors interleaved chronologically, and (v) an update $t_2$---either an \emph{explicit} policy revision or a pure \emph{implicit} event (e.g., certification revocation, plant closure) that \textbf{never mentions the fallback option}. An automated validator (\texttt{scripts/validate\_dataset.py}) enforces Pydantic schema strictness, cross-split disjointness, EN/FR/ES length parity, and zero leakage of fallback entities inside $t_2$.
+
+\subsection{Three Cross-Lingual Regimes and Pre-Registration}
+Each scenario is evaluated across 9 language triplets $(L_{\text{base}}|L_{\text{update}}|L_{\text{query}})$ grouped into three balanced regimes (3 conditions each):
+\begin{itemize}
+    \item \texttt{monolingual}: \texttt{en|en|en}, \texttt{fr|fr|fr}, \texttt{es|es|es}.
+    \item \texttt{cross\_query} ($L_1|L_1|L_2$): \texttt{fr|fr|es}, \texttt{es|es|fr}, \texttt{en|en|fr}.
+    \item \texttt{cross\_update} ($L_1|L_2|L_1$): \texttt{fr|es|fr}, \texttt{es|fr|es}, \texttt{fr|en|fr}.
+\end{itemize}
+Prompts and choice labels (\texttt{A/B/C/D}) are 100\% localized in $L_{\text{query}}$ with seeded deterministic option shuffling, \texttt{temperature=0.0}, and exact JSON parsing (zero judge model). The dataset is split into \texttt{dev} ($N=20$, 180 trials) and held-out \texttt{test} ($N=80$, 720 trials; 40 explicit, 40 implicit; 16 per domain across Construction/Contracts, HR, IT/Security, Finance/Procurement, and Compliance/Logistics). Protocol and frozen method were committed and tagged on GitHub (\texttt{v1.0-prereg}, \texttt{v1.0-frozen-method}) prior to any \texttt{test} execution.
+
+\subsection{Metrics and Cluster-Level Statistical Inference}
+For each trial, we measure: \textbf{joint accuracy} (both trap and control questions answered correctly), \textbf{zombie rate} (the outdated $t_1$ option is selected), \textbf{control retention} ($t_{0,\text{ctrl}}$ answered correctly), \textbf{abstention rate} (``cannot be determined'' selected), and \textbf{$t_2$ retrieval recall} (exact \texttt{doc\_id} presence of $t_2$ in retrieved context). Because the 9 trials per scenario are correlated, all 95\% confidence intervals are computed via \textbf{scenario-clustered bootstrap} ($2{,}000$ resamples over $N=80$ scenarios), and pairwise significance is evaluated via a \textbf{two-sided paired permutation test at the scenario level} ($10{,}000$ sign permutations over $N=80$ scenario means, eliminating $9\times$ trial-level pseudo-replication).
+
+\section{Method: ProvenanceGraphMemory}
+\texttt{ProvenanceGraphMemory} (v0.6) is a lossless, append-only provenance graph designed to operate at the exact same retrieval budget ($\text{top\_k}=4$) and with the same 7B SLM and embedder as baselines:
+\begin{enumerate}
+    \item \textbf{Lossless Storage \& Opaque IDs}: Entries are stored verbatim in their original language with no silent translation or deletion. Each node receives a deterministic opaque hash ID (\texttt{m\_xxxxxx}) rather than a sequential integer, preventing chronological ID leakage to the SLM.
+    \item \textbf{Similarity-Gated Generic Link Classification}: Upon inserting a new entry, active candidates with multilingual cosine similarity $\ge \tau$ ($\tau=0.80$, calibrated on \texttt{dev}, max 5 candidates) are passed to a single structured SLM call using a strictly domain- and language-agnostic prompt classifying three directed relations: \texttt{derived\_from}, \texttt{invalidates} (cascading up to $\text{max\_hop}=3$ with cycle protection), and \texttt{partially\_updates}.
+    \item \textbf{Topological Root Preservation \& Zombie-Pointer Redirection}: At query time, derived leaf nodes (\texttt{derived\_from} $\neq \emptyset$) marked \texttt{superseded} are \emph{never} returned; instead, hitting a zombie redirects the slot to its newest \texttt{superseded\_by} node ($t_2$) and its readable parent ($t_0$). Root source nodes (\texttt{derived\_from} $= \emptyset$) marked \texttt{superseded} or \texttt{partially\_superseded} remain readable with an explicit \texttt{[SUPERSEDED -- CHECK NEWER EVENT]} banner \emph{after} prioritizing \texttt{superseded\_by}, preserving fallback clauses without leaking derived zombie habits. Output is strictly deduplicated and capped at $\text{top\_k}=4$.
+\end{enumerate}
+
+\section{Experimental Results}
+All runs executed at 0~\texteuro{} on Kaggle $2\times$ NVIDIA T4 GPUs using \texttt{qwen2.5:7b} (\texttt{temperature=0.0}) and \texttt{intfloat/multilingual-e5-small} with 24 interleaved distractors and $\text{seed}=42$.
+
+\subsection{Main Held-Out Test Results ($N=80$ Scenarios, $n=720$ Trials/System)}
+Table~\ref{tab:main} summarizes the primary held-out evaluation across four systems: \texttt{SimpleRAG} ($\text{top\_k}=4$), \texttt{RecencyRAG} ($\text{sim} + 0.15\cdot\text{recency}$, $\text{top\_k}=4$), frozen \texttt{ProvenanceGraph v0.6} ($\text{top\_k}=4$), and \texttt{FullContext} (all 28 entries in prompt, $7\times$ context upper bound).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Metric ($N=80$, $n=720$)} & \textbf{SimpleRAG} & \textbf{RecencyRAG} & \textbf{Provenance v0.6} & \textbf{FullContext} \\
+\midrule
+Context budget (items) & 4 & 4 & 4 & 28 ($7\times$) \\
+\midrule
+\textbf{Joint Accuracy} [95\% CI] & 56.7\% {\scriptsize[49.6--64.0]} & 58.6\% {\scriptsize[52.1--65.4]} & \textbf{79.9\%} {\scriptsize[74.6--84.6]} & 88.5\% {\scriptsize[84.3--92.2]} \\
+\textbf{Zombie Rate} [95\% CI] & 39.3\% {\scriptsize[32.6--46.0]} & 17.8\% {\scriptsize[12.9--23.5]} & \textbf{7.9\%} {\scriptsize[5.0--11.4]} & 4.7\% {\scriptsize[2.1--8.2]} \\
+\textbf{Control Retention} [95\% CI] & 99.6\% {\scriptsize[99.0--100]} & 91.3\% {\scriptsize[88.5--94.0]} & \textbf{98.6\%} {\scriptsize[96.4--99.9]} & 99.4\% {\scriptsize[98.6--100]} \\
+$t_2$ Retrieval Recall & 59.7\% & 100.0\% & \textbf{97.4\%} & 100.0\% \\
+Abstention (\texttt{unknown}) & 3.8\% & 17.9\% & 10.8\% & 6.3\% \\
+\midrule
+\texttt{monolingual} ($n=240$) & 76.7\% / 20.4\% & 67.9\% / 19.6\% & \textbf{84.6\%} / \textbf{5.0\%} & 93.8\% / 2.9\% \\
+\texttt{cross\_query} ($n=240$) & 58.3\% / 34.2\% & 43.8\% / 15.4\% & \textbf{77.1\%} / \textbf{7.9\%} & 86.7\% / 4.6\% \\
+\texttt{cross\_update} ($n=240$) & 35.0\% / 63.3\% & 64.2\% / 18.3\% & \textbf{77.9\%} / \textbf{10.8\%} & 85.0\% / 6.7\% \\
+\midrule
+Explicit ($n=360$, joint / zmb) & 78.3\% / 19.2\% & 79.7\% / 10.3\% & \textbf{90.6\%} / \textbf{5.8\%} & 98.1\% / 0.8\% \\
+Implicit ($n=360$, joint / zmb) & 35.0\% / 59.4\% & 37.5\% / 25.3\% & \textbf{69.2\%} / \textbf{10.0\%} & 78.9\% / 8.6\% \\
+\bottomrule
+\end{tabular}
+\caption{Held-out test results on Zombie Memory Bench v1.0 ($N=80$ scenarios, $n=720$ trials/system, \texttt{qwen2.5:7b}, \texttt{multilingual-e5-small}). Regime and change-type rows show \emph{joint accuracy / zombie rate}. All 95\% CIs are scenario-clustered bootstrap intervals.}
+\label{tab:main}
+\end{table}
+
+\subsection{Statistical Significance (Scenario-Level Permutation, $N=80$)}
+\begin{itemize}
+    \item \textbf{Provenance v0.6 vs.\ SimpleRAG}: $+23.2$ pts joint accuracy (better on 54/80 scenarios vs.\ 8, 18 ties; permutation $p=0.0001$), $-31.4$ pts zombie rate (better on 61/80 vs.\ 5; $p=0.0001$). Confidence intervals are separated by $>10$ pts on joint accuracy and $>21$ pts on zombie rate.
+    \item \textbf{Provenance v0.6 vs.\ RecencyRAG}: $+21.3$ pts joint accuracy (better on 56/80 scenarios vs.\ 6, 18 ties; permutation $p=0.0001$), $-9.9$ pts zombie rate (better on 29/80 vs.\ 10; $p=0.0002$), and $+7.4$ pts control retention (98.6\% vs.\ 91.3\%, disjoint CIs).
+    \item \textbf{Gap to FullContext}: Under a fixed 4-item budget ($7\times$ smaller than \texttt{FullContext}), \texttt{ProvenanceGraph v0.6} recovers \textbf{73\%} of the joint-accuracy gap and \textbf{91\%} of the zombie-rate gap to \texttt{FullContext} (and \textbf{86\%} of the gap in \texttt{cross\_update}).
+\end{itemize}
+
+\subsection{Why Provenance Beats Recency \& Error-Mode Shift}
+\texttt{RecencyRAG} achieves 100\% $t_2$ recall yet fails for two structural reasons: (1) boosting recent timestamps evicts older valid control rules (63 forgotten controls; 76.3\% control retention in \texttt{cross\_query}) and older root rules $t_0$ holding fallback options (leaving implicit accuracy at 37.5\%); (2) it leaves derived zombie habits $t_1$ visible alongside $t_2$, causing 119 \texttt{zombie\_model\_misuse} errors. In contrast, \texttt{ProvenanceGraph v0.6} suppresses derived zombies while preserving root rules, shifting the dominant failure mode from stale-fact reuse (\textbf{91\%} of \texttt{SimpleRAG} errors: 39.3/43.3 pts) to conservative abstention (\textbf{54\%} of residual \texttt{ProvenanceGraph} errors: 78/145 errors, vs.\ only 45 \texttt{zombie\_model\_misuse}, 12 \texttt{zombie\_retrieval\_miss}, and 10 forgotten controls).
+
+\subsection{Preliminary Phase 1 Audit of Mem0 ($N=10$, $n=90$)}
+In our Phase 1 pilot ($N=10$ scenarios, $n=90$ trials, strict $\text{top\_k}=4$ after patching \texttt{mem0ai} v1's \texttt{limit=4} truncation bug), \texttt{Mem0} with \texttt{qwen2.5:7b} achieved 42.2\% joint accuracy [24.4--58.9\%], 45.6\% zombie rate [24.4--66.7\%], and 86.7\% control retention (12 forgotten controls), requiring $\sim$2.5 hours of T4 GPU time and suffering from silent FR/ES$\to$EN translation with factual corruptions (e.g., ``48 heures ouvr\'ees'' $\to$ ``48 workdays''; ``5\%'' $\to$ ``8\%''), stripped ISO dates, and $>100$ internal JSON/500 fallbacks. On the same 90 pilot trials, decontaminated \texttt{ProvenanceGraph} achieved 67.8\% joint accuracy ($p=0.00082$), 6.7\% zombie rate (35 vs.\ 0 zombies avoided), and 100\% control retention. We report \texttt{Mem0} strictly as a Phase 1 failure audit rather than a full $N=80$ baseline due to its $\sim$20-hour compute cost on 720 trials.
+
+\section{Threats to Validity and Limitations}
+\begin{enumerate}
+    \item \textbf{Single SLM Family}: All held-out results use \texttt{qwen2.5:7b}. Evaluating a smaller (3B--4B) and larger (14B--32B) model is needed to separate model-capacity ceilings (the 45 residual \texttt{zombie\_model\_misuse} cases) from graph errors.
+    \item \textbf{Component Ablations \& Edge-Level F1}: We validated the frozen v0.6 package end-to-end against \texttt{SimpleRAG}, \texttt{RecencyRAG}, and \texttt{FullContext}, but leave systematic leave-one-out ablations (redirection vs.\ banner vs.\ root preservation) and gold-edge precision/recall to future work.
+    \item \textbf{Memory Scale \& Write-Time Cost}: Our store contains 28 entries per trial (24 distractors + 4 scenario entries). While \texttt{ProvenanceGraph v0.6} avoids per-entry rewriting, similarity-gated classification still incurs write-time SLM calls ($\sim$4.5h for 720 trials on T4 vs.\ $\sim$45 min for \texttt{SimpleRAG}); scaling to $10^3$--$10^4$ entries requires tighter candidate gating or a distilled lightweight link classifier.
+    \item \textbf{Linguistic Parity}: Although validated by automated anti-leakage checks, the 100 scenarios were authored by a single bilingual team and warrant independent native-speaker audits across EN/FR/ES.
+\end{enumerate}
+
+\section{Reproducibility Statement}
+All code, datasets (\texttt{dev} and \texttt{test}), anti-leakage validators, statistical scripts (\texttt{src/stats.py}), summary JSONs, git tags (\texttt{v1.0-prereg}, \texttt{v1.0-frozen-method}), and the 1-click Kaggle $2\times$T4 notebook are publicly available at \url{https://github.com/jdi-star/zombie-memory-bench} under the MIT license.
+
+\begin{thebibliography}{9}
+\bibitem{statechangebench2026}
+StateChangeBench Authors (2026). \emph{StateChangeBench: Evaluating Derived Belief Invalidation in Agent Memory Systems}. arXiv:2611.02912.
+
+\bibitem{memderive2026}
+MemDerive Authors (2026). \emph{MemDerive: Measuring Implicit and Explicit State Propagation in LLM Memory}. arXiv:2610.25373.
+
+\bibitem{mem02025}
+Chhikara, P., et al. (2025). \emph{Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory}. arXiv:2504.19413.
+
+\bibitem{doctolora2026}
+Doc-to-LoRA Authors (2026). \emph{Doc-to-LoRA: Instant Context Internalization for Small Language Models}. arXiv:2602.15902.
+\end{thebibliography}
+
+\end{document}

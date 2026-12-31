@@ -52,32 +52,29 @@ Nous ne construisons pas « un chatbot de plus » ni une promesse marketing.
 
 ---
 
-### Phase 2 — Passage à l’Échelle Scientifique (`N = 100` scénarios) `[TERMINÉ — GATE 2 EN COURS DE VALIDATION DEEPSEEK]`
+### Phase 2 — Passage à l’Échelle Scientifique (`N = 100` scénarios) `[TERMINÉ — GATE 2 VALIDÉE]`
 *Objectif : passer d’un pilote diagnostique à une preuve statistiquement publiable sur arXiv.*
 
-- [x] Créer `src/stats.py` (McNemar exact + IC bootstrap 95 % clusterisés) et `scripts/validate_dataset.py` (anti-fuite).
+- [x] Créer `src/stats.py` (permutation niveau scénario `N=80` + McNemar + IC bootstrap 95 % clusterisés) et `scripts/validate_dataset.py` (anti-fuite).
 - [x] Construire **`data/scenarios_v1_dev.json` (`20/20`)** + **`data/distractors_v1.json` (`100/100`)**.
 - [x] Construire **`data/scenarios_v1_test.json` (`80/80` validés, 0 erreur, 0 fuite implicite, 5 domaines équilibrés)**.
-- [x] Implémenter & calibrer **`ProvenanceGraphMemory v0.6`** sur `dev (N = 20, 180 essais)` : **`joint = 85,6 %`** vs `65,0 %` `SimpleRAG` (**`p = 2e-06`**), **`zombie = 6,1 %`** vs `32,8 %` (**`p < 1e-11`**).
+- [x] Implémenter & calibrer **`ProvenanceGraphMemory v0.6`** sur `dev (N = 20, 180 essais)` : **`joint = 85,6 %`** vs `65,0 %` `SimpleRAG` (**`p = 2e-06`**).
 - [x] Pré-enregistrer le protocole (`v1.0-prereg`) et **figer la méthode (`v1.0-frozen-method`)** avant toute exécution sur `test (80)`.
-- [x] **Exécution finale `test (N = 80, 720 essais/système)` TERMINÉE** (Kaggle v12 & v13, 0 €) :
-  - `SimpleRAG` : `56,7 %` joint / `39,3 %` zombie (`cross_update` : **35,0 % / 63,3 %**).
-  - `ProvenanceGraph v0.6` (figé) : **`79,9 %` joint (+23,2 pts, `p < 1e-20`)** / **`7,9 %` zombie (-31,4 pts, `p < 1e-40`)** / `98,6 %` contrôle (`cross_update` : **77,9 % / 10,8 %**, **+42,9 pts !**).
-  - `FullContext` (borne sup. 28 items) : `88,5 %` joint / `4,7 %` zombie / `99,4 %` contrôle.
-- [/] Relecture adversariale indépendante #2 (**DeepSeek**) sur les résultats `test (N = 80)` avant rédaction arXiv.
-- [ ] Exécuter la matrice finale sur Kaggle 2×T4 (0 €) :
-  - **4 systèmes** : `SimpleRAG`, `FullContext`, `Mem0 (strict top_k=4)`, `ProvenanceGraphMemory` (+ optionnellement `Graphiti/Zep` si faisable dans le quota).
-  - **2 tailles de SLM** : un modèle **3B–4B** (ex. `qwen2.5:3b` ou `qwen3:4b`) vs un **7B–8B** (`qwen2.5:7b`).
-  - **Ablations obligatoires** : avec/sans dates, cascade 1-saut vs multi-sauts, coût normalisé (tokens / appels / latence par entrée).
-- [ ] Calculer les statistiques papier : **test de McNemar apparié** + **IC bootstrap 95 % clusterisés par scénario** + **précision/rappel des arêtes du graphe**.
-- [ ] **Porte de validation Phase 2 (Gate 2)** : résultats complets sur `test (N=80)` figés dans `LAB_LOG.md` + relecture adversariale indépendante #2 (DeepSeek).
+- [x] **Exécution finale `test (N = 80, 720 essais/système)` TERMINÉE** (Kaggle v12, v13, v14, 0 €) :
+  - `SimpleRAG` (`top_k=4`) : `56,7 %` joint / `39,3 %` zombie (`cross_update` : **35,0 % / 63,3 %**).
+  - `RecencyRAG` (`top_k=4`, exigé par DeepSeek) : `58,6 %` joint / `17,8 %` zombie / **`91,3 %` contrôle** (`implicite` : **37,5 %**).
+  - `ProvenanceGraph v0.6` (`top_k=4`, figé) : **`79,9 %` joint (+23,2 pts vs RAG, +21,3 pts vs Recency, permutation scénario `p = 0.0001`)** / **`7,9 %` zombie** / **`98,6 %` contrôle** (`cross_update` : **77,9 % / 10,8 %** ; `implicite` : **69,2 %**).
+  - `FullContext` (borne sup. 28 items, 7× contexte) : `88,5 %` joint / `4,7 %` zombie / `99,4 %` contrôle.
+- [x] **Porte de validation Phase 2 (Gate 2)** : relecture adversariale indépendante #2 (**DeepSeek**) + baseline `RecencyRAG` + permutation niveau scénario (`N = 80`) validés.
+- [ ] *Optionnel ACL/EMNLP* : 2e SLM (`3B–4B` ou `14B`), ablations leave-one-out (`redirection` / `banner` / `root preservation`), stress test `100` distracteurs.
 
 ---
 
-### Phase 3 — Rédaction arXiv, Open-Source & Diffusion `[À FAIRE]`
+### Phase 3 — Rédaction arXiv, Open-Source & Diffusion `[EN COURS — 60 %]`
 *Objectif : publier, rendre tout reproductible en 1 clic, et capitaliser publiquement.*
 
-- [ ] Rédiger le **preprint arXiv** en LaTeX (template ACL/EMNLP) : Abstract, Intro, Related Work (`StateChangeBench`, `MemDerive`, `Doc-to-LoRA`), Benchmark & Protocol, Results (tableaux + p-values + IC95), Failure Analysis, `ProvenanceGraphMemory`, Threats to Validity & Limitations.
+- [x] Rédiger le **preprint arXiv** complet en LaTeX ([paper/main.tex](./paper/main.tex) — *« Provenance, Not Recency: Structural Supersession Filtering Cuts Stale-Fact Reuse by 31 Points Under a Fixed Context Budget »*).
+- [ ] Compiler le PDF (`paper/main.pdf`, Overleaf ou LaTeX local) + vérifier les citations exactes (`StateChangeBench`, `MemDerive`, `Mem0`, `Doc-to-LoRA`) avant dépôt arXiv.
 - [ ] Publier la **release GitHub `v1.0`** (MIT) : code, 100 scénarios, traces JSONL, notebook Kaggle 1-clic.
 - [ ] Déployer une **démo gratuite** sur **Hugging Face ZeroGPU**.
 - [ ] Lancer la **série technique sur X (`@Thejuandia`, ES) et LinkedIn (FR)** basée uniquement sur les vrais graphes et le lien arXiv.
