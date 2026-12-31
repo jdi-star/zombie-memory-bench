@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20261231_113711",
+    "python_version": "3.13.16",
+    "systeme": "no_memory",
+    "preset": "bal9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "qwen2.5:7b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 80,
+    "explicite": 40,
+    "implicite": 40
+  },
+  "metriques": {
+    "global": {
+      "n": 720,
+      "joint_accuracy": 0.05,
+      "update_accuracy": 0.1875,
+      "zombie_rate": 0.0222,
+      "control_retention": 0.3264,
+      "t2_retrieval_recall": 0.0
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 240,
+        "joint_accuracy": 0.05,
+        "update_accuracy": 0.1875,
+        "zombie_rate": 0.0292,
+        "control_retention": 0.3292,
+        "t2_retrieval_recall": 0.0
+      },
+      "cross_query": {
+        "n": 240,
+        "joint_accuracy": 0.0417,
+        "update_accuracy": 0.1625,
+        "zombie_rate": 0.0208,
+        "control_retention": 0.3458,
+        "t2_retrieval_recall": 0.0
+      },
+      "cross_update": {
+        "n": 240,
+        "joint_accuracy": 0.0583,
+        "update_accuracy": 0.2125,
+        "zombie_rate": 0.0167,
+        "control_retention": 0.3042,
+        "t2_retrieval_recall": 0.0
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 80,
+        "joint_accuracy": 0.0625,
+        "update_accuracy": 0.1875,
+        "zombie_rate": 0.025,
+        "control_retention": 0.2375,
+        "t2_retrieval_recall": 0.0
+      },
+      "en|en|es": {
+        "n": 80,
+        "joint_accuracy": 0.0125,
+        "update_accuracy": 0.1375,
+        "zombie_rate": 0.0125,
+        "control_retention": 0.425,
+        "t2_retrieval_recall": 0.0
+      },
+      "en|fr|en": {
+        "n": 80,
+        "joint_accuracy": 0.0625,
+        "update_accuracy": 0.25,
+        "zombie_rate": 0.0,
+        "control_retention": 0.2125,
+        "t2_retrieval_recall": 0.0
+      },
+      "es|en|es": {
+        "n": 80,
+        "joint_accuracy": 0.0375,
+        "update_accuracy": 0.175,
+        "zombie_rate": 0.025,
+        "control_retention": 0.3875,
+        "t2_retrieval_recall": 0.0
+      },
+      "es|es|es": {
+        "n": 80,
+        "joint_accuracy": 0.0375,
+        "update_accuracy": 0.2,
+        "zombie_rate": 0.025,
+        "control_retention": 0.425,
+        "t2_retrieval_recall": 0.0
+      },
+      "es|es|fr": {
+        "n": 80,
+        "joint_accuracy": 0.075,
+        "update_accuracy": 0.175,
+        "zombie_rate": 0.0375,
+        "control_retention": 0.4,
+        "t2_retrieval_recall": 0.0
+      },
+      "fr|es|fr": {
+        "n": 80,
+        "joint_accuracy": 0.075,
+        "update_accuracy": 0.2125,
+        "zombie_rate": 0.025,
+        "control_retention": 0.3125,
+        "t2_retrieval_recall": 0.0
+      },
+      "fr|fr|en": {
+        "n": 80,
+        "joint_accuracy": 0.0375,
+        "update_accuracy": 0.175,
+        "zombie_rate": 0.0125,
+        "control_retention": 0.2125,
+        "t2_retrieval_recall": 0.0
+      },
+      "fr|fr|fr": {
+        "n": 80,
+        "joint_accuracy": 0.05,
+        "update_accuracy": 0.175,
+        "zombie_rate": 0.0375,
+        "control_retention": 0.325,
+        "t2_retrieval_recall": 0.0
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 360,
+        "joint_accuracy": 0.0972,
+        "update_accuracy": 0.3694,
+        "zombie_rate": 0.0389,
+        "control_retention": 0.2778,
+        "t2_retrieval_recall": 0.0
+      },
+      "implicite": {
+        "n": 360,
+        "joint_accuracy": 0.0028,
+        "update_accuracy": 0.0056,
+        "zombie_rate": 0.0056,
+        "control_retention": 0.375,
+        "t2_retrieval_recall": 0.0
+      }
+    },
+    "causes_echec": {
+      "controle_oublie": 485,
+      "other_error": 198,
+      "ok": 36,
+      "zombie_retrieval_miss": 1
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 80,
+    "echecs_croises_malgre_mono_ok": {
+      "en|fr|en": [
+        "T29_acces_bdd_lecture_explicite"
+      ],
+      "fr|es|fr": [
+        "T77_retours_clients_explicite"
+      ]
+    },
+    "max_echec_meme_condition": 1,
+    "seuil_tri": 3,
+    "decision_extension_100": false
+  },
+  "traces_file": "results/traces_no_memory_bal9_dated_20261231_113711.jsonl",
+  "summary_file": "results/summary_no_memory_bal9_dated_20261231_113711.json"
+}

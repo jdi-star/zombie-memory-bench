@@ -175,3 +175,15 @@
     - `zombie_rate` : **-9,9 pts** (`29` scénarios meilleurs vs `10`, **`p = 0.0002`**, IC95 totalement disjoints).
     - `control_retention` : **+7,4 pts** (`98,6 %` vs `91,3 %`, IC95 totalement disjoints).
   - **Verdict final Phase 2 (Gate 2 VALIDÉE)** : prouve empiriquement **« Provenance, Not Recency »** sur 80 scénarios held-out (720 essais).
+
+
+---
+
+## Benchmark `v1.1-clean` (`bal9` équilibré 3 EN / 3 FR / 3 ES, zéro fuite QCM, tag `v1.1-prereg`, `N = 80`, `n = 720`)
+*Suite à l’audit Codex Astra (`gpt-6.3-astra`), toutes les parenthèses QCM ont été supprimées (`correct>zombie = 47.5%`), `retrieved_controle` est tracé, `RecencyRAG` est calibré sur `dev (N=20)`, et la baseline `no_memory` est ajoutée.*
+* **`EXP-V11-000` (`no_memory`, Kaggle v15, `n = 720`)** : **`joint = 5,0 %`** (`36/720`), **`implicite = 0,28 %`** (`1/360`), `control = 32,6 %` → **preuve empirique de zéro fuite QCM**.
+* **`EXP-V11-001` (`SimpleRAG`, Kaggle v15, `n = 720`, `top_k=4`)** : `joint = 53,3 %` | `zombie = 40,6 %` | `control = 99,6 %` | `t2_recall = 63,3 %` (`monolingual` 69,2 % / 25,8 % → `cross_query` 55,4 % / 36,3 % → `cross_update` **35,4 % / 59,6 %** ; `implicite` **36,4 % / 57,2 %**).
+* **`EXP-V11-002` (`RecencyRAG` calibré sur `dev`, Kaggle v15, `n = 720`, `top_k=4`)** :
+  - Sweep `dev (N=20, bal9)` : `w=0.05 → 60,6 %` (sélectionné), `w=0.10 → 48,3 %`, `w=0.15 → 38,9 %`.
+  - Held-out `test (w=0.05)` : `joint = 66,7 %` | **`zombie = 23,8 %`** (`131 zombie_model_misuse` !) | `control = 98,8 %` | `t2_recall = 95,0 %` (`explicite` 70,0 % / 24,7 %, `implicite` 63,3 % / 22,8 %).
+* **`EXP-V11-003` (`FullContext`, Kaggle v15, `n = 720`, 28 items)** : `joint = 79,7 %` | `zombie = 10,4 %` (`73 misuse`, `71 other`) | `control = 99,7 %` (`explicite` 88,3 % / 10,3 %, `implicite` 71,1 % / 10,6 %).
