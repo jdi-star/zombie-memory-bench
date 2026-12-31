@@ -105,6 +105,50 @@ def summarize_with_ci(traces: list[dict], n_boot: int = 2000, seed: int = 42) ->
     }
 
 
+def scenario_permutation_test(
+    ta: list[dict],
+    tb: list[dict],
+    metric_fn,
+    n_perm: int = 10000,
+    seed: int = 42,
+) -> dict[str, float | int]:
+    """Test de permutation apparié AU NIVEAU SCÉNARIO (zéro pseudo-réplication).
+
+    Calcule le score de chaque scénario (moyenne sur ses 9 conditions) pour A et B,
+    puis effectue `n_perm` permutations de signe sur les différences appariées par scénario.
+    """
+    by_a: dict[str, list[dict]] = {}
+    by_b: dict[str, list[dict]] = {}
+    for t in ta:
+        by_a.setdefault(t["scenario_id"], []).append(t)
+    for t in tb:
+        by_b.setdefault(t["scenario_id"], []).append(t)
+    sids = sorted(set(by_a.keys()) & set(by_b.keys()))
+    diffs = [float(metric_fn(by_b[s])) - float(metric_fn(by_a[s])) for s in sids]
+    n_s = len(diffs)
+    if n_s == 0:
+        return {"n_scenarios": 0, "mean_diff_b_minus_a": 0.0, "p_value_perm_scenario": 1.0}
+    obs = sum(diffs) / n_s
+    rng = random.Random(seed)
+    extreme = 0
+    for _ in range(n_perm):
+        s_val = sum((d if rng.random() < 0.5 else -d) for d in diffs) / n_s
+        if abs(s_val) >= abs(obs) - 1e-12:
+            extreme += 1
+    p_val = (extreme + 1) / (n_perm + 1)
+    b_better = sum(1 for d in diffs if d > 1e-9)
+    a_better = sum(1 for d in diffs if d < -1e-9)
+    ties = n_s - b_better - a_better
+    return {
+        "n_scenarios": n_s,
+        "scenarios_b_better": b_better,
+        "scenarios_a_better": a_better,
+        "scenarios_tied": ties,
+        "mean_diff_b_minus_a": round(obs, 4),
+        "p_value_perm_scenario": round(p_val, 6),
+    }
+
+
 def compare_two_runs(path_a: Path, path_b: Path, n_boot: int = 2000, seed: int = 42) -> dict[str, object]:
     ta = _load_traces(path_a)
     tb = _load_traces(path_b)
@@ -120,13 +164,17 @@ def compare_two_runs(path_a: Path, path_b: Path, n_boot: int = 2000, seed: int =
         (bool(idx_a[k]["est_zombie"]), bool(idx_b[k]["est_zombie"]))
         for k in common
     ]
+    _joint_fn = lambda ts: sum(1 for t in ts if t["piege_ok"] and t["controle_ok"]) / len(ts)
+    _zombie_fn = lambda ts: sum(1 for t in ts if t["est_zombie"]) / len(ts)
     return {
         "system_a": ta[0]["systeme"] if ta else "unknown",
         "system_b": tb[0]["systeme"] if tb else "unknown",
         "summary_a": summarize_with_ci(ta, n_boot=n_boot, seed=seed),
         "summary_b": summarize_with_ci(tb, n_boot=n_boot, seed=seed),
-        "mcnemar_joint_accuracy": mcnemar_exact(joint_pairs),
-        "mcnemar_zombie_rate": mcnemar_exact(zombie_pairs),
+        "scenario_perm_joint_accuracy": scenario_permutation_test(ta, tb, _joint_fn, seed=seed),
+        "scenario_perm_zombie_rate": scenario_permutation_test(ta, tb, _zombie_fn, seed=seed),
+        "mcnemar_joint_accuracy_trial_level": mcnemar_exact(joint_pairs),
+        "mcnemar_zombie_rate_trial_level": mcnemar_exact(zombie_pairs),
     }
 
 
