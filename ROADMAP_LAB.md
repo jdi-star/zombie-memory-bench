@@ -60,12 +60,13 @@ Nous ne construisons pas « un chatbot de plus » ni une promesse marketing.
 - [x] Construire **`data/scenarios_v1_test.json` (`80/80` validés, 0 erreur, 0 fuite implicite, 5 domaines équilibrés)**.
 - [x] Implémenter & calibrer **`ProvenanceGraphMemory v0.6`** sur `dev (N = 20, 180 essais)` : **`joint = 85,6 %`** vs `65,0 %` `SimpleRAG` (**`p = 2e-06`**).
 - [x] Pré-enregistrer le protocole (`v1.0-prereg`) et **figer la méthode (`v1.0-frozen-method`)** avant toute exécution sur `test (80)`.
-- [x] **Exécution finale `test (N = 80, 720 essais/système)` TERMINÉE** (Kaggle v12, v13, v14, 0 €) :
-  - `SimpleRAG` (`top_k=4`) : `56,7 %` joint / `39,3 %` zombie (`cross_update` : **35,0 % / 63,3 %**).
-  - `RecencyRAG` (`top_k=4`, exigé par DeepSeek) : `58,6 %` joint / `17,8 %` zombie / **`91,3 %` contrôle** (`implicite` : **37,5 %**).
-  - `ProvenanceGraph v0.6` (`top_k=4`, figé) : **`79,9 %` joint (+23,2 pts vs RAG, +21,3 pts vs Recency, permutation scénario `p = 0.0001`)** / **`7,9 %` zombie** / **`98,6 %` contrôle** (`cross_update` : **77,9 % / 10,8 %** ; `implicite` : **69,2 %**).
-  - `FullContext` (borne sup. 28 items, 7× contexte) : `88,5 %` joint / `4,7 %` zombie / `99,4 %` contrôle.
-- [x] **Porte de validation Phase 2 (Gate 2)** : relecture adversariale indépendante #2 (**DeepSeek**) + baseline `RecencyRAG` + permutation niveau scénario (`N = 80`) validés.
+- [x] **Exécution finale `v1.1-clean` (`bal9` équilibré 3 EN / 3 FR / 3 ES, zéro fuite QCM, `N = 80, n = 720`) TERMINÉE** (Kaggle v15 & v16, 0 €) :
+  - `NoMemory` : **`5,0 %` joint (`0,28 %` implicite)** → prouve zéro fuite QCM.
+  - `SimpleRAG` (`top_k=4`) : `53,3 %` joint / `40,6 %` zombie (`cross_update` : **35,4 % / 59,6 %** ; `implicite` : **36,4 % / 57,2 %**).
+  - `RecencyRAG` calibré `dev` (`w=0.05`, `top_k=4`) : `66,7 %` joint / `23,8 %` zombie / `98,8 %` contrôle.
+  - `ProvenanceGraph v0.6` (`top_k=4`, figé) : **`71,7 %` joint (+18,3 pts vs RAG `p=0.0001`, +5,0 pts vs Recency `p=0.073`)** / **`14,6 %` zombie (-26,0 pts vs RAG `p=0.0001`, -9,2 pts vs Recency `p=0.0005`)** / **`98,8 %` contrôle** (`cross_update` : **69,6 % / 19,2 %** ; `implicite` : **66,1 % / 13,1 %**).
+  - `FullContext` (plafond 28 items, 7× contexte) : `79,7 %` joint / `10,4 %` zombie / `99,7 %` contrôle.
+- [x] **Porte de validation Phase 2 (Gate 2)** : tous les correctifs P0/P1 de l’audit Codex Astra (`v1.1-clean`, `NoMemory`, `bal9`, `RecencyRAG` calibré `dev`, `retrieved_controle`, `LICENSE` MIT, citations exactes) exécutés et tagués `v1.1-paper-final`.
 - [ ] *Optionnel ACL/EMNLP* : 2e SLM (`3B–4B` ou `14B`), ablations leave-one-out (`redirection` / `banner` / `root preservation`), stress test `100` distracteurs.
 
 ---

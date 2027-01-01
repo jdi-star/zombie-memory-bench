@@ -187,3 +187,11 @@
   - Sweep `dev (N=20, bal9)` : `w=0.05 → 60,6 %` (sélectionné), `w=0.10 → 48,3 %`, `w=0.15 → 38,9 %`.
   - Held-out `test (w=0.05)` : `joint = 66,7 %` | **`zombie = 23,8 %`** (`131 zombie_model_misuse` !) | `control = 98,8 %` | `t2_recall = 95,0 %` (`explicite` 70,0 % / 24,7 %, `implicite` 63,3 % / 22,8 %).
 * **`EXP-V11-003` (`FullContext`, Kaggle v15, `n = 720`, 28 items)** : `joint = 79,7 %` | `zombie = 10,4 %` (`73 misuse`, `71 other`) | `control = 99,7 %` (`explicite` 88,3 % / 10,3 %, `implicite` 71,1 % / 10,6 %).
+* **`EXP-V11-004` (`ProvenanceGraph v0.6` figé `v1.0-frozen-method`, Kaggle v16, `0 €`, `n = 720`, `bal9`, `top_k=4` strict)** :
+  - **Global** : **`joint = 71,7 %`** (`516/720`, IC95 `[66,4–76,5 %]`) | **`zombie = 14,6 %`** (`105/720`, IC95 `[10,4–19,2 %]`) | **`control = 98,8 %`** `[96,7–100 %]` | **`t2_recall = 97,4 %`** (`miss : 254 → 15`) | `abstention = 12,8 %` (`92 other_error`).
+  - **Par régime (`n = 240`)** : `monolingual` 77,5 % / 10,0 % | `cross_query` 67,9 % / 14,6 % | `cross_update` **69,6 % / 19,2 %** (**+34,2 pts joint, -40,4 pts zombie vs `SimpleRAG`**).
+  - **Explicite vs Implicite (`n = 360`)** : `77,2 %` (`16,1 %` zombie) | **`66,1 %` (`13,1 %` zombie, `100,0 %` contrôle, +29,7 pts joint et -44,1 pts zombie vs `SimpleRAG`)**.
+  - **Tests de permutation au niveau scénario (`N = 80`, 10 000 permutations, zéro pseudo-réplication)** :
+    - vs **`SimpleRAG`** (`53,3 %` / `40,6 %`) : **+18,3 pts joint (`51` vs `12`, `p = 0.0001`)**, **-26,0 pts zombie (`59` vs `9`, `p = 0.0001`)** — IC95 totalement disjoints.
+    - vs **`RecencyRAG` calibré `dev` (`w=0.05`, `66,7 %` / `23,8 %`)** : **-9,2 pts zombie (`43` vs `16`, `p = 0.0005`, -39 % relatif !)**, **+5,0 pts joint (`38` vs `23`, `p = 0.073` niveau scénario / `p = 0.015` niveau essai)**, contrôle identique (`98,8 %`).
+    - vs **`FullContext`** (`79,7 %` / `10,4 %`, 7× contexte) : récupère **69,5 %** de l’écart `joint` et **86,1 %** de l’écart `zombie` avec 7× moins de contexte.
