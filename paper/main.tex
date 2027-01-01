@@ -20,12 +20,12 @@
 \title{\textbf{Killing Zombies Under a Fixed Budget: Provenance-Gated Retrieval Cuts Stale-Fact Reuse by 26 Points vs.\ Dense RAG and 9 Points vs.\ Calibrated Recency}}
 
 \author{
-  Jean Decouissa\\
-  Independent AI Research Lab (\texttt{Zombie Memory Bench})\\
+  Jean Decou Issa\\
+  KalibrAI Lab (\texttt{https://kalibrai.com/recherche/})\\
   \texttt{https://github.com/jdi-star/zombie-memory-bench}
 }
 
-\date{December 2026}
+\date{January 2027}
 
 \begin{document}
 \maketitle
@@ -47,7 +47,7 @@ This paper makes three contributions:
 \end{enumerate}
 
 \section{Related Work}
-Agent memory benchmarks have recently highlighted the fragility of derived beliefs after state updates. \textsc{StateChangeBench}~\cite{statechangebench2026} evaluates RAG, Mem0, and Zep/Graphiti across 50 English state-change cases and proposes a dependency-aware \texttt{StateGraph} tracker with counterfactual verification. \textsc{MemDerive}~\cite{memderive2026} uses Datalog-generated derivation DAGs to show that implicit updates propagate far worse than explicit ones across memory frameworks. Production memory layers such as \textsc{Mem0}~\cite{mem02025} rely on LLM-driven write-time extraction and overwriting, which can introduce silent translation, entity corruption, and destructive filtering when paired with 7B SLMs. Complementing parametric internalization methods such as \textsc{Doc-to-LoRA}~\cite{doctolora2026}, our work targets non-parametric, auditable, lossless memory governance at equal retrieval budget ($\text{top\_k}=4$) across three languages.
+Agent memory benchmarks and frameworks have recently highlighted the fragility of derived beliefs after state updates. \textsc{PACMI}~\cite{pacmi2026} formalizes provenance-aware cascading memory invalidation using a provenance graph with typed dependency edges, a four-state validity lattice, and historical preservation on a 100-case English diagnostic benchmark. \textsc{StateChangeBench}~\cite{statechangebench2026} (from the same research group) evaluates RAG, Mem0, and Zep/Graphiti~\cite{zep2025} across 50 English state-change cases and proposes a dependency-aware \texttt{StateGraph} tracker with counterfactual verification. \textsc{MemDerive}~\cite{memderive2026} uses Datalog-generated derivation DAGs to show that implicit updates propagate far worse than explicit ones across memory frameworks. Production memory layers such as \textsc{Mem0}~\cite{mem02025} rely on LLM-driven write-time extraction and overwriting, which can introduce silent translation, entity corruption, and destructive filtering when paired with 7B SLMs. Complementing parametric internalization methods such as \textsc{Doc-to-LoRA}~\cite{doctolora2026} and extending English-only provenance invalidation (\textsc{PACMI}), our work specifically measures \textbf{trilingual (\textsc{EN/FR/ES}) cross-update failure}, constructs the provenance graph from raw text using a \textbf{local 7B SLM under a strict $\text{top\_k}=4$ budget}, and evaluates it head-to-head against a \textbf{dev-calibrated \texttt{RecencyRAG} baseline} with positive control retention.
 
 \section{Zombie Memory Bench v1.1}
 \subsection{Scenario Structure, Anti-Leakage, and v1.1 Cleaning}
@@ -140,10 +140,13 @@ In our Phase 1 pilot ($N=10$, $n=90$, strict $\text{top\_k}=4$ after patching \t
     \item \textbf{Scope of Pre-Registration \& Corpus Reuse}: \texttt{ProvenanceGraph v0.6} was frozen prior to v1.0 and v1.1 test runs (\texttt{v1.0-frozen-method}); v1.1 multiple-choice option cleaning, \texttt{bal9}, \texttt{NoMemory}, and \texttt{RecencyRAG} dev-calibration were introduced after auditing v1.0 and pre-registered at \texttt{v1.1-prereg} prior to executing Kaggle v15--v16. Because v1.1 reuses the cleaned v1.0 scenario corpus (24 fixed distractors from the 100-item bank), independent unseen-corpus generalization remains future work.
 \end{enumerate}
 
-\section{Reproducibility Statement}
-All code, datasets (\texttt{dev} and \texttt{test}), anti-leakage validators, statistical scripts (\texttt{src/stats.py}), summary JSONs, raw JSONL traces (attached to GitHub Release \texttt{v1.1}), pinned dependencies (\texttt{requirements.txt}), MIT \texttt{LICENSE}, git tags (\texttt{v1.0-prereg}, \texttt{v1.0-frozen-method}, \texttt{v1.1-prereg}, \texttt{v1.1}), and the configurable Kaggle $2\times$T4 notebook are publicly available at \url{https://github.com/jdi-star/zombie-memory-bench}.
+\section{Reproducibility Statement and AI Assistance Disclosure}
+All code, datasets (\texttt{dev} and \texttt{test}), anti-leakage validators, statistical scripts (\texttt{src/stats.py}), summary JSONs, raw JSONL traces (attached to GitHub Release \texttt{v1.1}), pinned dependencies (\texttt{requirements.txt}), MIT \texttt{LICENSE}, git tags (\texttt{v1.0-prereg}, \texttt{v1.0-frozen-method}, \texttt{v1.1-prereg}, \texttt{v1.1}), and the configurable Kaggle $2\times$T4 notebook are publicly available at \url{https://github.com/jdi-star/zombie-memory-bench}. Generative AI tools were used to assist with software engineering, multilingual scenario drafting, and editorial review; all experimental runs, statistical tests, and raw JSONL traces are deterministic and independently reproducible from the released artifacts.
 
 \begin{thebibliography}{9}
+\bibitem{pacmi2026}
+Wang, Y., Liu, J., Zhang, J., Wu, Z., Duan, Y., Zheng, M., and Cai, T. (2026). \emph{PACMI: Provenance-Aware Cascading Memory Invalidation for Long-Term LLM Agents}. arXiv:2610.05732.
+
 \bibitem{statechangebench2026}
 Wang, Y., Zhao, T., Zhang, J., Duan, Y., Wu, Z., Zheng, M., and Cai, T. (2026). \emph{A State Change Is Local, Its Consequences Are Not: Dependency-Aware State Revision for Long-Term Agent Memory} (StateChangeBench). arXiv:2611.02912.
 
@@ -152,6 +155,9 @@ Gao et al. (2026). \emph{MemDerive: A Diagnostic Benchmark for Agent Memory over
 
 \bibitem{mem02025}
 Chhikara, P., Khant, D., Aryan, S., Singh, T., and Yadav, D. (2025). \emph{Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory}. arXiv:2504.19413.
+
+\bibitem{zep2025}
+Rasmussen, P., Paliychuk, P., Beauvais, T., Ryan, J., and Chalef, D. (2025). \emph{Zep: A Temporal Knowledge Graph Architecture for Agent Memory}. arXiv:2501.13956.
 
 \bibitem{doctolora2026}
 Charakorn, R., Cetin, E., Uesaka, S., and Lange, R. T. (2026). \emph{Doc-to-LoRA: Learning to Instantly Internalize Contexts}. arXiv:2602.15902.
