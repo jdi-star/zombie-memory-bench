@@ -243,6 +243,7 @@ def run_benchmark(
     embed_model = os.getenv("EMBED_MODEL", DEFAULT_EMBED_MODEL)
 
     embedder = MultilingualEmbedder(model_name=embed_model, dry_run=dry_run)
+    recency_w: float | None = None
     if system_name == "no_memory":
         mem = NoMemoryBaseline()
     elif system_name == "rag":
@@ -413,6 +414,7 @@ def run_benchmark(
             "dry_run": dry_run,
             "slm_model": slm_model,
             "embed_model": embed_model,
+            "recency_weight": recency_w,
             "temperature": 0.0,
         },
         "equilibre": jeu.verifier_equilibre_pilote(),

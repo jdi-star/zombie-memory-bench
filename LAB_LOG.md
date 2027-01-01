@@ -195,3 +195,14 @@
     - vs **`SimpleRAG`** (`53,3 %` / `40,6 %`) : **+18,3 pts joint (`51` vs `12`, `p = 0.0001`)**, **-26,0 pts zombie (`59` vs `9`, `p = 0.0001`)** — IC95 totalement disjoints.
     - vs **`RecencyRAG` calibré `dev` (`w=0.05`, `66,7 %` / `23,8 %`)** : **-9,2 pts zombie (`43` vs `16`, `p = 0.0005`, -39 % relatif !)**, **+5,0 pts joint (`38` vs `23`, `p = 0.073` niveau scénario / `p = 0.015` niveau essai)**, contrôle identique (`98,8 %`).
     - vs **`FullContext`** (`79,7 %` / `10,4 %`, 7× contexte) : récupère **69,5 %** de l’écart `joint` et **86,1 %** de l’écart `zombie` avec 7× moins de contexte.
+
+## Audit indépendant Codex Astra #2 (`v1.1-clean`, 2027-01-01)
+- **Auditeur** : OpenAI Codex `gpt-6.3-astra` (`medium`, session `01a2d122-02a1-7c60-b2ad-6663d68dda14`, lecture seule sur 3 600 traces JSONL).
+- **Verdict** : **🟡 VALIDE AVEC CORRECTIONS MINEURES — 8,2 / 10** (+2,7 pts vs v1.0 à 5,5/10). Recommandé pour soumission arXiv sans nouvelle campagne GPU.
+- **6 corrections finales appliquées** :
+  1. Chiffres `paper/main.tex` corrigés : abstention `NoMemory` `79,0 %` (569/720 `unknown`), heuristique longueur stricte `9,2 %` (`10,4 %` avec ex æquo), fraction du gap zombie récupérée `86,2 %` (`187/217`).
+  2. Formulations modérées : retrait de « zero QCM/length leakage » (mention transparente de `133/147` sur explicites non abstenus) et nuance causale sur `zombie_model_misuse` (`130/131` avec `t1+t2` chez `RecencyRAG` vs `37/88` chez `ProvenanceGraph`).
+  3. Gain joint `+5,0 pts` vs `RecencyRAG` (`p = 0,073`) marqué explicitement non significatif au niveau scénario (retrait du `p = 0,015` niveau essai).
+  4. Bibliographie : `Gao et al. (2026)` pour MemDerive (`arXiv:2610.25373`).
+  5. Protocole précisé : 24 premiers distracteurs de la banque de 100 + réutilisation du corpus v1.0 nettoyé.
+  6. Reproductibilité : `recency_weight` enregistré dans `metadata` (`src/evaluate.py`), notebook Kaggle aligné sur `pip install -r requirements.txt`, figures vectorielles `paper/figures/` générées depuis les JSONL (`scripts/generate_figures.py`), archive `paper/arxiv_submission_v1.1.tar.gz`, et **8 traces JSONL publiées dans GitHub Release `v1.1`**.
