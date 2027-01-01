@@ -59,7 +59,7 @@ PRESETS: dict[str, list[Condition]] = {
         ("cross_update", "fr", "en", "fr"),
     ],
     "bal9": [
-        # Preset 100 % équilibré sur la langue de requête (3 EN / 3 FR / 3 ES) — audit Codex Astra
+        # Preset 100 % équilibré sur la langue de requête (3 EN / 3 FR / 3 ES)
         ("monolingual", "en", "en", "en"),
         ("monolingual", "fr", "fr", "fr"),
         ("monolingual", "es", "es", "es"),
@@ -249,7 +249,7 @@ def run_benchmark(
     elif system_name == "rag":
         mem = SimpleRAGMemory(embedder=embedder)
     elif system_name == "rag_recency":
-        recency_w = float(os.getenv("RECENCY_WEIGHT", "0.15"))
+        recency_w = float(os.getenv("RECENCY_WEIGHT", "0.05"))
         mem = RecencyRAGMemory(embedder=embedder, recency_weight=recency_w)
     elif system_name == "mem0":
         mem = Mem0MemoryAdapter(
@@ -429,11 +429,11 @@ def run_benchmark(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Zombie Memory Bench v0.4 (EN / FR / ES)")
-    parser.add_argument("--scenarios", type=Path, default=Path("data/scenarios.json"))
-    parser.add_argument("--distractors", type=Path, default=Path("data/distractors.json"))
+    parser = argparse.ArgumentParser(description="Zombie Memory Bench v1.1 (EN / FR / ES)")
+    parser.add_argument("--scenarios", type=Path, default=Path("data/scenarios_v1_test.json"))
+    parser.add_argument("--distractors", type=Path, default=Path("data/distractors_v1.json"))
     parser.add_argument("--system", choices=["no_memory", "rag", "rag_recency", "mem0", "provenance", "full_context"], default="rag")
-    parser.add_argument("--preset", choices=["pilot9", "bal9", "full15"], default="pilot9")
+    parser.add_argument("--preset", choices=["pilot9", "bal9", "full15"], default="bal9")
     parser.add_argument("--num-distractors", type=int, default=24)
     parser.add_argument("--top-k", type=int, default=4)
     parser.add_argument("--no-dates", action="store_true")

@@ -1,5 +1,10 @@
 """Generate publication-grade figures for Zombie Memory Bench v1.1 from raw JSONL traces.
 
+Prerequisites:
+  Download `traces_v11_bal9_jsonl.zip` from GitHub Release `v1.1`
+  (https://github.com/jdi-star/zombie-memory-bench/releases/tag/v1.1) and extract
+  the JSONL trace files into `results_v11/` before running this script.
+
 Produces:
   - paper/figures/fig1_main_comparison.pdf & .png (Main Joint Accuracy & Zombie Rate with 95% clustered CIs)
   - paper/figures/fig2_regimes_errors.pdf & .png  (Left: Zombie rate by language regime; Right: Error-mode shift)
@@ -7,7 +12,9 @@ Produces:
 from __future__ import annotations
 
 import json
-from collections import Counter, defaultdict
+import sys
+from collections import Counter
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 import matplotlib
@@ -16,6 +23,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.stats import cluster_bootstrap_ci
+
 RESULTS_DIR = ROOT / "results_v11"
 FIG_DIR = ROOT / "paper" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -34,17 +46,18 @@ def load_traces(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def fmt_pct(value: float) -> str:
+    return f"{Decimal(str(value)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)}%"
+
+
 def clustered_bootstrap_ci(rows: list[dict], key_fn, n_boot: int = 2000, seed: int = 42) -> tuple[float, float, float]:
-    by_sc: dict[str, list[float]] = defaultdict(list)
-    for r in rows:
-        by_sc[r["scenario_id"]].append(1.0 if key_fn(r) else 0.0)
-    sc_means = np.array([np.mean(v) for v in by_sc.values()], dtype=float)
-    mean = float(np.mean(sc_means)) * 100.0
-    rng = np.random.default_rng(seed)
-    idx = rng.integers(0, len(sc_means), size=(n_boot, len(sc_means)))
-    boots = sc_means[idx].mean(axis=1) * 100.0
-    lo, hi = np.percentile(boots, [2.5, 97.5])
-    return mean, float(lo), float(hi)
+    res = cluster_bootstrap_ci(
+        rows,
+        lambda ts: sum(1 for r in ts if key_fn(r)) / len(ts),
+        n_boot=n_boot,
+        seed=seed,
+    )
+    return res["point"] * 100.0, res["ci_low"] * 100.0, res["ci_high"] * 100.0
 
 
 def configure_style() -> None:
@@ -100,10 +113,10 @@ def make_fig1(data: dict[str, list[dict]]) -> None:
             bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#cbd5e1"))
 
     for bar, val, hi in zip(b1, joint_m, joint_hi):
-        ax.text(bar.get_x() + bar.get_width() / 2, val + hi + 1.8, f"{val:.1f}%",
+        ax.text(bar.get_x() + bar.get_width() / 2, val + hi + 1.8, fmt_pct(val),
                 ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#1e3a8a")
     for bar, val, hi in zip(b2, zomb_m, zomb_hi):
-        ax.text(bar.get_x() + bar.get_width() / 2, val + hi + 1.8, f"{val:.1f}%",
+        ax.text(bar.get_x() + bar.get_width() / 2, val + hi + 1.8, fmt_pct(val),
                 ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#991b1b")
 
     # Significance annotation for Provenance vs RecencyRAG zombie reduction
@@ -159,7 +172,7 @@ def make_fig2(data: dict[str, list[dict]]) -> None:
                 offset = -4.5
             else:
                 offset = 2.4
-            ax1.text(xi, yi + offset, f"{yi:.1f}%", ha="center", fontsize=7.8, fontweight="bold", color=color)
+            ax1.text(xi, yi + offset, fmt_pct(yi), ha="center", fontsize=7.8, fontweight="bold", color=color)
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(regime_labels, fontsize=8.5)
