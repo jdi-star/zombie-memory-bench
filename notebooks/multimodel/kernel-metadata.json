@@ -1,6 +1,6 @@
 {
   "id": "jeandi/zombie-memory-bench-v1-2-multimodel",
-  "title": "Zombie Memory Bench v1.2 Multi-Model (Qwen 14B + Llama 3.1 8B)",
+  "title": "Zombie Memory Bench v1 2 Multimodel",
   "code_file": "run_kaggle_multimodel.ipynb",
   "language": "python",
   "kernel_type": "notebook",
