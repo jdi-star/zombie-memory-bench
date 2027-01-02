@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20270101_183154",
+    "python_version": "3.13.16",
+    "systeme": "provenance",
+    "preset": "bal9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "llama3.1:8b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "recency_weight": null,
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.0556,
+      "update_accuracy": 0.5,
+      "zombie_rate": 0.2389,
+      "control_retention": 0.1444,
+      "t2_retrieval_recall": 0.9278
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.05,
+        "update_accuracy": 0.5333,
+        "zombie_rate": 0.1833,
+        "control_retention": 0.15,
+        "t2_retrieval_recall": 0.95
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.0667,
+        "update_accuracy": 0.5167,
+        "zombie_rate": 0.2167,
+        "control_retention": 0.15,
+        "t2_retrieval_recall": 0.9333
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.05,
+        "update_accuracy": 0.45,
+        "zombie_rate": 0.3167,
+        "control_retention": 0.1333,
+        "t2_retrieval_recall": 0.9
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 0.05,
+        "update_accuracy": 0.6,
+        "zombie_rate": 0.15,
+        "control_retention": 0.15,
+        "t2_retrieval_recall": 0.95
+      },
+      "en|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.05,
+        "update_accuracy": 0.6,
+        "zombie_rate": 0.35,
+        "control_retention": 0.1,
+        "t2_retrieval_recall": 0.95
+      },
+      "en|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.05,
+        "update_accuracy": 0.5,
+        "zombie_rate": 0.35,
+        "control_retention": 0.2,
+        "t2_retrieval_recall": 0.9
+      },
+      "es|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.1,
+        "update_accuracy": 0.4,
+        "zombie_rate": 0.45,
+        "control_retention": 0.1,
+        "t2_retrieval_recall": 0.85
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.1,
+        "update_accuracy": 0.5,
+        "zombie_rate": 0.3,
+        "control_retention": 0.2,
+        "t2_retrieval_recall": 0.95
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.1,
+        "update_accuracy": 0.5,
+        "zombie_rate": 0.15,
+        "control_retention": 0.15,
+        "t2_retrieval_recall": 0.95
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.0,
+        "update_accuracy": 0.45,
+        "zombie_rate": 0.15,
+        "control_retention": 0.1,
+        "t2_retrieval_recall": 0.95
+      },
+      "fr|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.05,
+        "update_accuracy": 0.45,
+        "zombie_rate": 0.15,
+        "control_retention": 0.2,
+        "t2_retrieval_recall": 0.9
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 0.0,
+        "update_accuracy": 0.5,
+        "zombie_rate": 0.1,
+        "control_retention": 0.1,
+        "t2_retrieval_recall": 0.95
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.0778,
+        "update_accuracy": 0.8,
+        "zombie_rate": 0.2,
+        "control_retention": 0.0889,
+        "t2_retrieval_recall": 0.9889
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.0333,
+        "update_accuracy": 0.2,
+        "zombie_rate": 0.2778,
+        "control_retention": 0.2,
+        "t2_retrieval_recall": 0.8667
+      }
+    },
+    "causes_echec": {
+      "controle_oublie": 141,
+      "parse_error": 13,
+      "ok": 10,
+      "zombie_model_misuse": 5,
+      "zombie_retrieval_miss": 4,
+      "other_error": 7
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {},
+    "max_echec_meme_condition": 0,
+    "seuil_tri": 3,
+    "decision_extension_100": false
+  },
+  "traces_file": "results/traces_provenance_bal9_dated_20270101_183154.jsonl",
+  "summary_file": "results/summary_provenance_bal9_dated_20270101_183154.json"
+}

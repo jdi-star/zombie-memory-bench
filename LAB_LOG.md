@@ -206,3 +206,34 @@
   4. Bibliographie : `Gao et al. (2026)` pour MemDerive (`arXiv:2610.25373`).
   5. Protocole précisé : 24 premiers distracteurs de la banque de 100 + réutilisation du corpus v1.0 nettoyé.
   6. Reproductibilité : `recency_weight` enregistré dans `metadata` (`src/evaluate.py`), notebook Kaggle aligné sur `pip install -r requirements.txt`, figures vectorielles `paper/figures/` générées depuis les JSONL (`scripts/generate_figures.py`), archive `paper/arxiv_submission_v1.1.tar.gz`, et **8 traces JSONL publiées dans GitHub Release `v1.1`**.
+
+## EXP-V12-MULTIMODEL — Généralisation multi-modèles (`qwen2.5:14b` + `llama3.1:8b`, Kaggle 2×T4, 0 €, 2027-01-01/02)
+- **Kernel** : `https://www.kaggle.com/code/jeandi/zombie-memory-bench-v1-2-multimodel` (`COMPLETE`, 0 €).
+- **Jeu de test** : sous-ensemble stratifié de `scenarios_v1_test.json` → `data/scenarios_v1_test_sub20.json` (`N = 20` scénarios : 4/domaine × 5 domaines, 10 explicites + 10 implicites, `bal9` = `180` essais/système, `top_k = 4`, `RecencyRAG w = 0.05`, `seed = 42`).
+- **Résultats comparatifs sur les mêmes 20 scénarios (`n = 180` essais/système)** :
+  - **`qwen2.5:7b` (tranche `sub20` de `v1.1`)** :
+    - `SimpleRAG` : `49.4 %` joint / `47.8 %` zombies / `99.4 %` contrôle (`cross_update` `35.0 / 63.3`, implicite `27.8 / 70.0`)
+    - `RecencyRAG (w=0.05)` : `63.3 %` joint / `28.3 %` zombies / `99.4 %` contrôle
+    - `ProvenanceGraph v0.6` : `73.3 %` joint / `16.1 %` zombies / `99.4 %` contrôle (`p = 0.0042` zombies vs RAG, `p = 0.0041` zombies vs Recency)
+    - `FullContext (7×)` : `75.0 %` joint / `17.2 %` zombies / `99.4 %` contrôle
+  - **`qwen2.5:14b` (2× plus grand)** :
+    - `SimpleRAG` : `52.2 %` joint / `46.1 %` zombies / `100.0 %` contrôle (`cross_update` `35.0 / 65.0`, implicite `28.9 / 71.1`) → **grossir le modèle ne répare pas le RAG dense**.
+    - `RecencyRAG (w=0.05)` : **`79.4 %`** joint / `13.3 %` zombies / `99.4 %` contrôle (`cross_update` `75.0 / 20.0`, implicite `83.3 / 10.0`).
+    - `ProvenanceGraph v0.6` : `73.9 %` joint / **`10.6 %`** zombies (`p = 0.0009` vs RAG ; `6.7 %` en `cross_update` et `6.7 %` en implicite), **MAIS** `89.4 %` contrôle (`19` `controle_oublie` par sur-invalidation à l'écriture).
+    - `FullContext (7×)` : **`90.0 %`** joint / **`5.0 %`** zombies (`0.0 %` en implicite !), `100.0 %` contrôle → confirme le plafond de raisonnement 7B.
+  - **`llama3.1:8b` (2e famille)** :
+    - `SimpleRAG` : `32.2 %` joint / `60.0 %` zombies / `99.4 %` contrôle (`cross_update` `21.7 / 76.7`, implicite `14.4 / 71.1`).
+    - `RecencyRAG (w=0.05)` : `28.9 %` joint / `37.8 %` zombies / `98.9 %` contrôle.
+    - `ProvenanceGraph v0.6` : **`5.6 %`** joint / `23.9 %` zombies / **`14.4 %` contrôle** (`141/180` `controle_oublie` + `13` `parse_error`) → **effondrement catastrophique par sur-invalidation** quand le graphe est construit par prompt JSON sur Llama 3.1 8B.
+    - `FullContext (7×)` : `33.9 %` joint / `50.0 %` zombies / `99.4 %` contrôle.
+- **Découverte scientifique clé** : la construction du graphe de provenance par le LLM de chat (prompt JSON) n'est **pas portable** entre familles de modèles (sur-invalidation modérée sur `qwen2.5:14b`, catastrophique sur `llama3.1:8b`). Cela motive scientifiquement le découplage de l'écriture dans un **Parseur Neuronal de Provenance** dédié (`v2.0`).
+
+## EXP-V20-DEV-001 — Prototype Parseur Neuronal de Provenance zéro-entraînement (`mDeBERTa-v3-base-xnli`, `dev` uniquement, 2027-01-01)
+- **Script** : `scripts/bench_neural_provenance_dev.py` sur `data/scenarios_v1_dev.json` (`N = 20`, 540 paires mono + cross EN/FR/ES, 0 fuite `test`).
+- **Modèle** : `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` (`~280M`, CPU portable : `302.8 ms/paire`, soit `~5–10 ms/paire` sur T4 = `×100+` plus rapide que le 7B).
+- **Résultats (`seuil contradiction >= 0.70`)** :
+  - `inv_t1_implicite` (leçon zombie) : **`83.3 %`** (`86.7 %` mono / `80.0 %` cross)
+  - `inv_t0_explicite` : `68.3 %` | `inv_t1_explicite` : `65.0 %` | `inv_t0_implicite` : `65.0 %`
+  - Faux positifs sur règles de contrôle valides (`neg_ctrl`) : **`2.5 %`** (`1.7 %` à `>= 0.85`)
+  - Faux positifs sur distracteurs (`neg_dist`) : `7.5 %` (`0.8 %` à `>= 0.85`)
+  - `derived_t0_t1` (`entailment`) : `1.7 %` → confirme que le NLI standard ne modélise ni `derived_from` ni `partially_updates`, justifiant un fine-tuning 4 classes sur noyau occidental (`EN / FR / ES`, extensible `DE / IT / PT`).

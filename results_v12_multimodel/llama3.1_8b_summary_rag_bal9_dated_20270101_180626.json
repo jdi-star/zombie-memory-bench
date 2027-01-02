@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20270101_180626",
+    "python_version": "3.13.16",
+    "systeme": "rag",
+    "preset": "bal9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "llama3.1:8b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "recency_weight": null,
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.3222,
+      "update_accuracy": 0.3278,
+      "zombie_rate": 0.6,
+      "control_retention": 0.9944,
+      "t2_retrieval_recall": 0.5722
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.3333,
+        "update_accuracy": 0.3333,
+        "zombie_rate": 0.4833,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.7667
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.4167,
+        "update_accuracy": 0.4167,
+        "zombie_rate": 0.55,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.5833
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.2167,
+        "update_accuracy": 0.2333,
+        "zombie_rate": 0.7667,
+        "control_retention": 0.9833,
+        "t2_retrieval_recall": 0.3667
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 0.35,
+        "update_accuracy": 0.35,
+        "zombie_rate": 0.4,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.85
+      },
+      "en|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.5,
+        "update_accuracy": 0.5,
+        "zombie_rate": 0.45,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.75
+      },
+      "en|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.3,
+        "update_accuracy": 0.3,
+        "zombie_rate": 0.7,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.45
+      },
+      "es|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.2,
+        "update_accuracy": 0.2,
+        "zombie_rate": 0.8,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.2
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.25,
+        "update_accuracy": 0.25,
+        "zombie_rate": 0.6,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.75
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.35,
+        "update_accuracy": 0.35,
+        "zombie_rate": 0.6,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.5
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.15,
+        "update_accuracy": 0.2,
+        "zombie_rate": 0.8,
+        "control_retention": 0.95,
+        "t2_retrieval_recall": 0.45
+      },
+      "fr|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.4,
+        "update_accuracy": 0.4,
+        "zombie_rate": 0.6,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.5
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 0.4,
+        "update_accuracy": 0.4,
+        "zombie_rate": 0.45,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.7
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.5,
+        "update_accuracy": 0.5,
+        "zombie_rate": 0.4889,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.8667
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.1444,
+        "update_accuracy": 0.1556,
+        "zombie_rate": 0.7111,
+        "control_retention": 0.9889,
+        "t2_retrieval_recall": 0.2778
+      }
+    },
+    "causes_echec": {
+      "ok": 58,
+      "zombie_retrieval_miss": 75,
+      "zombie_model_misuse": 33,
+      "other_error": 13,
+      "parse_error": 1
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {
+      "fr|fr|en": [
+        "T14_couverture_devises_explicite"
+      ],
+      "es|es|fr": [
+        "T06_travail_samedi_explicite"
+      ],
+      "en|fr|en": [
+        "T01_delai_sous_traitant_explicite",
+        "T14_couverture_devises_explicite"
+      ],
+      "fr|es|fr": [
+        "T14_couverture_devises_explicite",
+        "T11_fournisseur_dns_implicite",
+        "T06_travail_samedi_explicite"
+      ],
+      "es|en|es": [
+        "T01_delai_sous_traitant_explicite",
+        "T14_couverture_devises_explicite",
+        "T11_fournisseur_dns_implicite",
+        "T06_travail_samedi_explicite"
+      ]
+    },
+    "max_echec_meme_condition": 4,
+    "seuil_tri": 3,
+    "decision_extension_100": true
+  },
+  "traces_file": "results/traces_rag_bal9_dated_20270101_180626.jsonl",
+  "summary_file": "results/summary_rag_bal9_dated_20270101_180626.json"
+}

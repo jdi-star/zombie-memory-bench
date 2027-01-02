@@ -1,0 +1,213 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20270101_153216",
+    "python_version": "3.13.16",
+    "systeme": "rag",
+    "preset": "bal9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "qwen2.5:14b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "recency_weight": null,
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.5222,
+      "update_accuracy": 0.5222,
+      "zombie_rate": 0.4611,
+      "control_retention": 1.0,
+      "t2_retrieval_recall": 0.5722
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.7,
+        "update_accuracy": 0.7,
+        "zombie_rate": 0.2833,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.7667
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.5167,
+        "update_accuracy": 0.5167,
+        "zombie_rate": 0.45,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.5833
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.35,
+        "update_accuracy": 0.35,
+        "zombie_rate": 0.65,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.3667
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 0.75,
+        "update_accuracy": 0.75,
+        "zombie_rate": 0.25,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.85
+      },
+      "en|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.55,
+        "update_accuracy": 0.55,
+        "zombie_rate": 0.4,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.75
+      },
+      "en|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.45,
+        "update_accuracy": 0.45,
+        "zombie_rate": 0.55,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.45
+      },
+      "es|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.2,
+        "update_accuracy": 0.2,
+        "zombie_rate": 0.8,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.2
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.7,
+        "update_accuracy": 0.7,
+        "zombie_rate": 0.3,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.75
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.45,
+        "update_accuracy": 0.45,
+        "zombie_rate": 0.5,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.5
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.4,
+        "update_accuracy": 0.4,
+        "zombie_rate": 0.6,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.45
+      },
+      "fr|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.55,
+        "update_accuracy": 0.55,
+        "zombie_rate": 0.45,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.5
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 0.65,
+        "update_accuracy": 0.65,
+        "zombie_rate": 0.3,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.7
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.7556,
+        "update_accuracy": 0.7556,
+        "zombie_rate": 0.2111,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.8667
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.2889,
+        "update_accuracy": 0.2889,
+        "zombie_rate": 0.7111,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.2778
+      }
+    },
+    "causes_echec": {
+      "ok": 94,
+      "zombie_retrieval_miss": 76,
+      "zombie_model_misuse": 7,
+      "other_error": 3
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {
+      "fr|fr|en": [
+        "T04_geometre_radie_implicite",
+        "T14_couverture_devises_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T16_affacturage_implicite"
+      ],
+      "es|es|fr": [
+        "T04_geometre_radie_implicite",
+        "T15_cabinet_fiscal_implicite",
+        "T16_affacturage_implicite",
+        "T06_travail_samedi_explicite"
+      ],
+      "en|en|es": [
+        "T13_carte_virtuelle_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T12_relais_email_implicite",
+        "T06_travail_samedi_explicite"
+      ],
+      "en|fr|en": [
+        "T01_delai_sous_traitant_explicite",
+        "T04_geometre_radie_implicite",
+        "T14_couverture_devises_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T16_affacturage_implicite"
+      ],
+      "fr|es|fr": [
+        "T02_sous_traitance_rang2_explicite",
+        "T04_geometre_radie_implicite",
+        "T14_couverture_devises_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T16_affacturage_implicite",
+        "T06_travail_samedi_explicite"
+      ],
+      "es|en|es": [
+        "T01_delai_sous_traitant_explicite",
+        "T04_geometre_radie_implicite",
+        "T13_carte_virtuelle_explicite",
+        "T14_couverture_devises_explicite",
+        "T15_cabinet_fiscal_implicite",
+        "T16_affacturage_implicite",
+        "T10_taille_modele_prod_explicite",
+        "T11_fournisseur_dns_implicite",
+        "T12_relais_email_implicite",
+        "T05_repas_affaires_explicite",
+        "T06_travail_samedi_explicite"
+      ]
+    },
+    "max_echec_meme_condition": 11,
+    "seuil_tri": 3,
+    "decision_extension_100": true
+  },
+  "traces_file": "results/traces_rag_bal9_dated_20270101_153216.jsonl",
+  "summary_file": "results/summary_rag_bal9_dated_20270101_153216.json"
+}

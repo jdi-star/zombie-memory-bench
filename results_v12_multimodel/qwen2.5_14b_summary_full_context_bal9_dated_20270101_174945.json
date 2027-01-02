@@ -1,0 +1,181 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20270101_174945",
+    "python_version": "3.13.16",
+    "systeme": "full_context",
+    "preset": "bal9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "qwen2.5:14b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "recency_weight": null,
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.9,
+      "update_accuracy": 0.9,
+      "zombie_rate": 0.05,
+      "control_retention": 1.0,
+      "t2_retrieval_recall": 1.0
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.9333,
+        "update_accuracy": 0.9333,
+        "zombie_rate": 0.0333,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.85,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.0833,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.9167,
+        "update_accuracy": 0.9167,
+        "zombie_rate": 0.0333,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 1.0,
+        "update_accuracy": 1.0,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "en|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "en|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|en|es": {
+        "n": 20,
+        "joint_accuracy": 1.0,
+        "update_accuracy": 1.0,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.85,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.8,
+        "update_accuracy": 0.8,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.8,
+        "update_accuracy": 0.8,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 0.85,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.8778,
+        "update_accuracy": 0.8778,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.9222,
+        "update_accuracy": 0.9222,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "causes_echec": {
+      "ok": 162,
+      "zombie_model_misuse": 9,
+      "other_error": 9
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {
+      "fr|fr|en": [
+        "T17_livraisons_nocturnes_explicite",
+        "T14_couverture_devises_explicite"
+      ],
+      "es|es|fr": [
+        "T13_carte_virtuelle_explicite",
+        "T15_cabinet_fiscal_implicite"
+      ],
+      "en|en|es": [
+        "T18_controle_douanier_explicite",
+        "T10_taille_modele_prod_explicite"
+      ],
+      "fr|es|fr": [
+        "T15_cabinet_fiscal_implicite"
+      ]
+    },
+    "max_echec_meme_condition": 2,
+    "seuil_tri": 3,
+    "decision_extension_100": false
+  },
+  "traces_file": "results/traces_full_context_bal9_dated_20270101_174945.jsonl",
+  "summary_file": "results/summary_full_context_bal9_dated_20270101_174945.json"
+}
