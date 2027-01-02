@@ -33,6 +33,9 @@ class MultilingualNLIClassifier:
         self._model: Any = None
         self._device: str = "cpu"
         self._con_idx: int = 2
+        self._is_4class: bool = False
+        self._id2label: dict[int, str] = {}
+        self._pair_cache: dict[tuple[str, str], tuple[str, float]] = {}
 
     def _ensure_loaded(self) -> None:
         if self.dry_run or self._model is not None:
@@ -44,28 +47,40 @@ class MultilingualNLIClassifier:
         self._tokenizer = AutoTokenizer.from_pretrained(self.model_name)
         self._model = AutoModelForSequenceClassification.from_pretrained(self.model_name).to(self._device)
         self._model.eval()
-        id2label = {int(k): v.lower() for k, v in self._model.config.id2label.items()}
-        self._con_idx = next(i for i, v in id2label.items() if "contra" in v)
+        self._id2label = {int(k): v.lower() for k, v in self._model.config.id2label.items()}
+        if set(self._id2label.values()) == {"none", "derived_from", "invalidates", "partially_updates"}:
+            self._is_4class = True
+        else:
+            self._con_idx = next(i for i, v in self._id2label.items() if "contra" in v)
 
-    def contradiction_probs(self, new_text: str, old_texts: list[str]) -> list[float]:
+    def predict_relations(self, new_text: str, old_texts: list[str]) -> list[tuple[str, float]]:
+        """Returns [(relation_label_or_'contra', probability), ...] for each (new_text, old_text)."""
         if not old_texts:
             return []
         if self.dry_run:
-            return [0.0] * len(old_texts)
+            return [("none", 1.0)] * len(old_texts)
         self._ensure_loaded()
         import torch
 
-        with torch.no_grad():
-            enc = self._tokenizer(
-                [new_text] * len(old_texts),
-                old_texts,
-                padding=True,
-                truncation=True,
-                max_length=384,
-                return_tensors="pt",
-            ).to(self._device)
-            probs = torch.softmax(self._model(**enc).logits, dim=-1).cpu().tolist()
-        return [float(p[self._con_idx]) for p in probs]
+        missing_old = [o for o in old_texts if (new_text, o) not in self._pair_cache]
+        if missing_old:
+            with torch.no_grad():
+                enc = self._tokenizer(
+                    [new_text] * len(missing_old),
+                    missing_old,
+                    padding=True,
+                    truncation=True,
+                    max_length=384,
+                    return_tensors="pt",
+                ).to(self._device)
+                probs = torch.softmax(self._model(**enc).logits, dim=-1).cpu().tolist()
+            for o, p in zip(missing_old, probs):
+                if self._is_4class:
+                    best_idx = int(max(range(len(p)), key=lambda i: p[i]))
+                    self._pair_cache[(new_text, o)] = (self._id2label[best_idx], float(p[best_idx]))
+                else:
+                    self._pair_cache[(new_text, o)] = ("nli_contra", float(p[self._con_idx]))
+        return [self._pair_cache[(new_text, o)] for o in old_texts]
 
 
 @dataclass
@@ -74,6 +89,7 @@ class NeuralProvenanceGraphMemory(ProvenanceGraphMemory):
     contra_threshold: float = 0.70
     derive_sim_threshold: float = 0.84
     derive_max_contra: float = 0.25
+    four_class_min_prob: float = 0.65
     _last_candidate_sims: dict[str, float] = field(default_factory=dict)
 
     def reset(self) -> None:
@@ -83,16 +99,26 @@ class NeuralProvenanceGraphMemory(ProvenanceGraphMemory):
     def _classify_links(self, new_text: str, candidates: list[ProvenanceNode]) -> LinkDecision:
         if self.dry_run or not candidates or self.nli_classifier is None:
             return LinkDecision()
-        probs = self.nli_classifier.contradiction_probs(new_text, [c.text for c in candidates])
+        preds = self.nli_classifier.predict_relations(new_text, [c.text for c in candidates])
         derived: list[str] = []
         invalidates: list[str] = []
-        for cand, p_con in zip(candidates, probs):
-            sim = self._last_candidate_sims.get(cand.opaque_id, 0.0)
-            if p_con >= self.contra_threshold:
-                invalidates.append(cand.opaque_id)
-            elif sim >= self.derive_sim_threshold and p_con < self.derive_max_contra:
-                derived.append(cand.opaque_id)
-        return LinkDecision(derived_from=derived, invalidates=invalidates, partially_updates=[])
+        partial: list[str] = []
+        for cand, (rel, prob) in zip(candidates, preds):
+            if rel == "nli_contra":
+                sim = self._last_candidate_sims.get(cand.opaque_id, 0.0)
+                if prob >= self.contra_threshold:
+                    invalidates.append(cand.opaque_id)
+                elif sim >= self.derive_sim_threshold and prob < self.derive_max_contra:
+                    derived.append(cand.opaque_id)
+            else:
+                if prob >= self.four_class_min_prob:
+                    if rel == "derived_from":
+                        derived.append(cand.opaque_id)
+                    elif rel == "invalidates":
+                        invalidates.append(cand.opaque_id)
+                    elif rel == "partially_updates":
+                        partial.append(cand.opaque_id)
+        return LinkDecision(derived_from=derived, invalidates=invalidates, partially_updates=partial)
 
     def add(self, doc_id: str, text: str) -> None:
         vec = self.embedder.encode([text], is_query=False)
@@ -116,9 +142,16 @@ class NeuralProvenanceGraphMemory(ProvenanceGraphMemory):
         decision = self._classify_links(text, candidates) if candidates else LinkDecision()
         opaque_to_idx = {c.opaque_id: c.idx for c in candidates}
         derived = [opaque_to_idx[oid] for oid in decision.derived_from if oid in opaque_to_idx]
-        invalidated = [opaque_to_idx[oid] for oid in decision.invalidates if oid in opaque_to_idx]
+        partial = [opaque_to_idx[oid] for oid in decision.partially_updates if oid in opaque_to_idx]
+        partial_set = set(partial)
+        invalidated = [
+            opaque_to_idx[oid]
+            for oid in decision.invalidates
+            if oid in opaque_to_idx and opaque_to_idx[oid] not in partial_set
+        ]
         self.edges_derived += len(derived)
         self.edges_invalidates += len(invalidated)
+        self.edges_partial += len(partial)
 
         node = ProvenanceNode(
             idx=new_idx,
@@ -132,5 +165,7 @@ class NeuralProvenanceGraphMemory(ProvenanceGraphMemory):
         import numpy as np
         self._vectors = vec if self._vectors is None else np.vstack([self._vectors, vec])
 
+        for target_idx in partial:
+            self._mark_partial(target_idx, by_idx=new_idx)
         for target_idx in invalidated:
             self._cascade_supersede(target_idx, by_idx=new_idx)

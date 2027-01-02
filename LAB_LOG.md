@@ -257,3 +257,13 @@
   1. Grossir le modèle `×4,5` (`7B → 32B`) ne répare jamais `SimpleRAG` (`44–48 %` zombies, `70–72 %` en implicite).
   2. Sur les modèles multilingues forts (`qwen2.5:7b`, `gemma3:27b`, `qwen2.5:32b`), `ProvenanceGraphMemory v0.6` atteint `99.4–100 %` de rétention contrôle et divise drastiquement les zombies (`3.9 %` sur Gemma 27B, `5.6 %` sur Qwen 32B, statistiquement significatif en joint ET zombies vs `RecencyRAG` sur 32B).
   3. La sur-invalidation à l'écriture sur `llama3.1:8b` (`14.4 %` ctrl) et légèrement sur `qwen2.5:14b` (`89.4 %` ctrl) prouve que l'écriture du graphe par prompt JSON est sensible au modèle, motivant le découplage vers un Parseur Neuronal de Provenance dédié (v2.0).
+
+## EXP-V20-AUDIT-001 — Audit CPU graphe `NeuralProvenanceGraphMemory` zéro-entraînement (`sub20`, 180 essais, 2027-01-02)
+- **Système** : `NeuralProvenanceGraphMemory` (`mDeBERTa-v3-base-xnli`, `sim_threshold=0.80`, `contra_threshold=0.70`, `derive_sim_threshold=0.84`, zéro appel LLM).
+- **Temps CPU** : `418,8 s` (`2,33 s/essai`) sur 180 essais `sub20` (avec cache embeddings + paires).
+- **Résultat diagnostique (ÉCHEC INSTRUCTIF — raison exacte du besoin d'entraînement dédié)** :
+  - Arêtes moyennes par essai : **`29,88` `derived_from`** et **`20,71` `invalidates`** (explosion de fausses arêtes sur les 24 distracteurs !).
+  - Règle contrôle valide `t0_ctrl` encore active : **`15/180` (`8,3 %`)** seulement (invalidée en cascade par des distracteurs sans rapport !).
+  - Rappel `t2_update` dans `top_k = 4` : **`80/180` (`44,4 %`)** (pire que `SimpleRAG` `63,3 %` et `Provenance v0.6` `97,4 %`).
+  - **Cause racine identifiée** : le cône anisotrope de `multilingual-e5-small` place des distracteurs d'entreprise sans rapport au-dessus de `cos_sim = 0,80–0,85`, ce qui crée un maillage dense de faux liens `derived_from` et fait propager en cascade les faux positifs NLI. **Cela explique aussi exactement la sur-invalidation de `llama3.1:8b` dans `v1.2` !**
+  - **Conséquence R&D v2.0** : un modèle NLI générique zéro-entraînement ne suffit PAS. Il faut **fine-tuner un classifieur de provenance 4 classes (`none / derived_from / invalidates / partially_updates`) avec des négatifs durs d'entreprise** (paires de distracteurs et `t0_ctrl` dans la même langue/domaine) + durcir le gating d'entités/similarité avant de relancer en production.
