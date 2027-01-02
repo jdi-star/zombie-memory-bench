@@ -237,3 +237,23 @@
   - Faux positifs sur règles de contrôle valides (`neg_ctrl`) : **`2.5 %`** (`1.7 %` à `>= 0.85`)
   - Faux positifs sur distracteurs (`neg_dist`) : `7.5 %` (`0.8 %` à `>= 0.85`)
   - `derived_t0_t1` (`entailment`) : `1.7 %` → confirme que le NLI standard ne modélise ni `derived_from` ni `partially_updates`, justifiant un fine-tuning 4 classes sur noyau occidental (`EN / FR / ES`, extensible `DE / IT / PT`).
+
+## EXP-V12-SCALING — Généralisation 27B–32B (`gemma3:27b` + `qwen2.5:32b`, Kaggle 2×T4, 0 €, 2027-01-02)
+- **Kernels** :
+  - `https://www.kaggle.com/code/jeandi/zombie-memory-bench-v1-2-qwen32b` (`COMPLETE`, 0 €)
+  - `https://www.kaggle.com/code/jeandi/zombie-memory-bench-v1-2-gemma27b` (`COMPLETE`, 0 €)
+- **Protocole identique** : `data/scenarios_v1_test_sub20.json` (`N = 20`, `bal9`, `180` essais/système, `top_k = 4`, `RecencyRAG w = 0.05`, `seed = 42`).
+- **Résultats `gemma3:27b` (3e famille — Google Gemma 3)** :
+  - `SimpleRAG` : `54.4 %` joint / `44.4 %` zombies / `100.0 %` contrôle (`cross_update` `35.0 / 65.0`, implicite `27.8 / 71.1`).
+  - `RecencyRAG (w=0.05)` : `86.7 %` joint / `7.8 %` zombies / `98.3 %` contrôle (`cross_update` `80.0 / 18.3`, implicite `77.8 / 11.1`).
+  - `ProvenanceGraph v0.6` : **`88.3 %`** joint / **`3.9 %`** zombies (**inférieur à `FullContext` `6.1 %`** ; `p = 0.0004` vs `SimpleRAG`, `p = 0.411` vs `RecencyRAG`), **`100.0 %`** contrôle (`cross_update` `91.7 / 3.3`, implicite `83.3 / 1.1`).
+  - `FullContext (7×)` : `92.8 %` joint / `6.1 %` zombies / `100.0 %` contrôle (`implicite` `96.7 / 1.1`).
+- **Résultats `qwen2.5:32b` (4,5× plus grand que 7B)** :
+  - `SimpleRAG` : `52.8 %` joint / `47.2 %` zombies / `100.0 %` contrôle (`cross_update` `36.7 / 63.3`, implicite `27.8 / 72.2`).
+  - `RecencyRAG (w=0.05)` : `85.6 %` joint / `12.2 %` zombies / `100.0 %` contrôle (`cross_update` `83.3 / 16.7`, implicite `85.6 / 10.0`).
+  - `ProvenanceGraph v0.6` : **`94.4 %`** joint (`+41.7 pts` vs RAG `p = 0.0001` ; **`+8.9 pts` vs RecencyRAG, `10/20` vs `1`, `p = 0.0089`**), **`5.6 %`** zombies (`-41.7 pts` vs RAG `p = 0.0001` ; **`-6.7 pts / -54 %` relatif vs RecencyRAG, `p = 0.0104`**), **`100.0 %`** contrôle, **`98.9 %`** implicite (`1.1 %` zombies — identique à `FullContext` à contexte 7× réduit).
+  - `FullContext (7×)` : `96.7 %` joint / `2.8 %` zombies / `100.0 %` contrôle (`implicite` `98.9 / 0.0`).
+- **Conclusion 5 modèles (`6 480` essais held-out au total, 0 €)** :
+  1. Grossir le modèle `×4,5` (`7B → 32B`) ne répare jamais `SimpleRAG` (`44–48 %` zombies, `70–72 %` en implicite).
+  2. Sur les modèles multilingues forts (`qwen2.5:7b`, `gemma3:27b`, `qwen2.5:32b`), `ProvenanceGraphMemory v0.6` atteint `99.4–100 %` de rétention contrôle et divise drastiquement les zombies (`3.9 %` sur Gemma 27B, `5.6 %` sur Qwen 32B, statistiquement significatif en joint ET zombies vs `RecencyRAG` sur 32B).
+  3. La sur-invalidation à l'écriture sur `llama3.1:8b` (`14.4 %` ctrl) et légèrement sur `qwen2.5:14b` (`89.4 %` ctrl) prouve que l'écriture du graphe par prompt JSON est sensible au modèle, motivant le découplage vers un Parseur Neuronal de Provenance dédié (v2.0).

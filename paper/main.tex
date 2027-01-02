@@ -129,19 +129,73 @@ Implicit ($n=360$, j/z) & 0.3 / 0.6 & 36.4 / 57.2 & 63.3 / 22.8 & \textbf{66.1} 
 \label{fig:regimes}
 \end{figure}
 
+\subsection{Exploratory Cross-Backbone and Generator-Scale Analysis ($N=20$, $n=180$)}
+To probe generator scaling and cross-family portability beyond \texttt{qwen2.5:7b}, we evaluate five open-weight backbones spanning three families and four scales (\texttt{qwen2.5:7b}, \texttt{llama3.1:8b}, \texttt{qwen2.5:14b}, \texttt{gemma3:27b}, and \texttt{qwen2.5:32b}) on a stratified 20-scenario subset of held-out \texttt{test} (\texttt{data/scenarios\_v1\_test\_sub20.json}, 4 scenarios per domain, 10 explicit / 10 implicit, \texttt{bal9}, 180 paired trials per system). We keep the embedding model, retrieval budget ($\text{top\_k}=4$), language conditions, and dev-calibrated recency weight ($w=0.05$, calibrated exclusively on the 7B \texttt{dev} split) fixed across backbones. Across all 3,600 paired trials (7,200 responses), 23 responses failed JSON parsing (6 empty \texttt{\{\}} outputs on \texttt{gemma3:27b} and 17 on \texttt{llama3.1:8b}); by scoring convention, invalid trap answers count as joint failures but not as zombie selections.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{ll|ccccc}
+\toprule
+\textbf{Backbone ($N=20$, $n=180$)} & \textbf{System} & \textbf{Joint ↑} & \textbf{Zombie ↓} & \textbf{Control ↑} & \textbf{\texttt{cross\_update}} (J/Z) & \textbf{Implicit} (J/Z) \\
+\midrule
+\texttt{qwen2.5:7b} (\texttt{sub20}) & \texttt{SimpleRAG} & 49.4\% & 47.8\% & 99.4\% & 35.0 / 63.3 & 27.8 / 70.0 \\
+ & \texttt{RecencyRAG} ($w=0.05$) & 63.3\% & 28.3\% & 99.4\% & 66.7 / 28.3 & 60.0 / 23.3 \\
+ & \texttt{Provenance v0.6} & \textbf{73.3\%} & \textbf{16.1\%} & 99.4\% & \textbf{73.3} / \textbf{16.7} & \textbf{64.4} / \textbf{14.4} \\
+ & \texttt{FullContext} (28 items) & 75.0\% & 17.2\% & 99.4\% & 75.0 / 20.0 & 66.7 / 18.9 \\
+\midrule
+\texttt{llama3.1:8b} & \texttt{SimpleRAG} & 32.2\% & 60.0\% & 99.4\% & 21.7 / 76.7 & 14.4 / 71.1 \\
+ & \texttt{RecencyRAG} ($w=0.05$) & 28.9\% & 37.8\% & 98.9\% & 33.3 / 36.7 & 11.1 / 23.3 \\
+ & \texttt{Provenance v0.6} & 5.6\% & 23.9\% & \textbf{14.4\%} & 5.0 / 31.7 & 3.3 / 27.8 \\
+ & \texttt{FullContext} (28 items) & 33.9\% & 50.0\% & 99.4\% & 30.0 / 55.0 & 13.3 / 55.6 \\
+\midrule
+\texttt{qwen2.5:14b} & \texttt{SimpleRAG} & 52.2\% & 46.1\% & 100.0\% & 35.0 / 65.0 & 28.9 / 71.1 \\
+ & \texttt{RecencyRAG} ($w=0.05$) & \textbf{79.4\%} & 13.3\% & 99.4\% & 75.0 / 20.0 & \textbf{83.3} / 10.0 \\
+ & \texttt{Provenance v0.6} & 73.9\% & \textbf{10.6\%} & 89.4\% & \textbf{76.7} / \textbf{6.7} & 70.0 / \textbf{6.7} \\
+ & \texttt{FullContext} (28 items) & 90.0\% & 5.0\% & 100.0\% & 91.7 / 3.3 & 92.2 / 0.0 \\
+\midrule
+\texttt{gemma3:27b} & \texttt{SimpleRAG} & 54.4\% & 44.4\% & 100.0\% & 35.0 / 65.0 & 27.8 / 71.1 \\
+ & \texttt{RecencyRAG} ($w=0.05$) & 86.7\% & 7.8\% & 98.3\% & 80.0 / 18.3 & 77.8 / 11.1 \\
+ & \texttt{Provenance v0.6} & \textbf{88.3\%} & \textbf{3.9\%} & \textbf{100.0\%} & \textbf{91.7} / \textbf{3.3} & \textbf{83.3} / \textbf{1.1} \\
+ & \texttt{FullContext} (28 items) & 92.8\% & 6.1\% & 100.0\% & 93.3 / 6.7 & 96.7 / 1.1 \\
+\midrule
+\texttt{qwen2.5:32b} & \texttt{SimpleRAG} & 52.8\% & 47.2\% & 100.0\% & 36.7 / 63.3 & 27.8 / 72.2 \\
+ & \texttt{RecencyRAG} ($w=0.05$) & 85.6\% & 12.2\% & 100.0\% & 83.3 / 16.7 & 85.6 / 10.0 \\
+ & \texttt{Provenance v0.6} & \textbf{94.4\%} & \textbf{5.6\%} & \textbf{100.0\%} & \textbf{95.0} / \textbf{5.0} & \textbf{98.9} / \textbf{1.1} \\
+ & \texttt{FullContext} (28 items) & 96.7\% & 2.8\% & 100.0\% & 96.7 / 1.7 & 98.9 / 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{Exploratory cross-backbone and generator-scale evaluation on the stratified 20-scenario held-out subset (\texttt{sub20}, \texttt{bal9}, $n=180$ trials/system, $\text{top\_k}=4$, fixed $w=0.05$). All \texttt{qwen2.5:7b} rows are sliced from the main \texttt{v1.1} test run.}
+\label{tab:scaling}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_scaling_5models.pdf}
+\caption{\textbf{Left}: Zombie rate across Qwen2.5 scales (7B $\to$ 14B $\to$ 32B) on \texttt{sub20}: scaling generator size does not repair \texttt{SimpleRAG} (46.1--47.8\% zombies). \textbf{Right}: Backbone sensitivity of LLM-prompted \texttt{ProvenanceGraphMemory v0.6} across all five models, exposing write-time over-invalidation on \texttt{llama3.1:8b} (14.4\% control retention) and \texttt{qwen2.5:14b} (89.4\%).}
+\label{fig:scaling}
+\end{figure}
+
+Table~\ref{tab:scaling} and Figure~\ref{fig:scaling} establish two complementary findings:
+\begin{itemize}
+    \item \textbf{Scaling generator capacity does not fix dense RAG}: Within Qwen2.5 (7B $\to$ 32B), \texttt{SimpleRAG} zombie rates remain flat at 46.1--47.8\% overall and 70.0--72.2\% on implicit scenarios (44.4\% / 71.1\% on \texttt{gemma3:27b}). Conditioning on $t_2$ retrieval for \texttt{qwen2.5:32b} implicit trials shows that 65/65 trials where retrieval omitted $t_2$ produced a zombie answer, versus 0/25 when $t_2$ was retrieved.
+    \item \textbf{Strong gains at 27B--32B vs.\ write-time backbone sensitivity}: On \texttt{qwen2.5:32b}, \texttt{ProvenanceGraphMemory v0.6} improves joint accuracy over fixed-weight \texttt{RecencyRAG} from 85.6\% to 94.4\% (nominal scenario-level permutation $p=0.0089$; exact $2^{20}$ sign test $p=0.0068$) and cuts zombies from 12.2\% to 5.6\% ($p=0.0104$; exact $p=0.0088$) with 100.0\% control retention and 89/90 (98.9\%) implicit joint accuracy under a 4-item retrieved prompt context (vs.\ 28 items in \texttt{FullContext}). On \texttt{gemma3:27b}, it reaches 88.3\% joint, 3.9\% zombies, and 100.0\% control retention (differences vs.\ \texttt{RecencyRAG} are statistically inconclusive on $N=20$). Conversely, LLM-prompted graph writing exhibits clear backbone sensitivity: erroneous supersession of valid control memories drops control retention to 89.4\% on \texttt{qwen2.5:14b} (19/180 trials) and collapses it to 14.4\% on \texttt{llama3.1:8b} (159/180 trials, 126 of which already occur during distractor insertion before $t_2$).
+\end{itemize}
+\emph{Exploratory caveats}: \texttt{sub20} comprises 20 scenario clusters, exhibits higher \texttt{SimpleRAG} zombie rates on \texttt{qwen2.5:7b} than the remaining 60 test scenarios (47.8\% vs.\ 38.1\%), uses a recency weight calibrated solely on 7B \texttt{dev}, and reports nominal $p$-values unadjusted for multiple comparisons. Taken together, these results indicate that increasing generator capacity alone cannot reliably compensate for missing update evidence, while LLM-prompted provenance graphs introduce a model-dependent risk of invalidating valid knowledge---motivating decoupled, independently validated relation classifiers in future work.
+
 \subsection{Preliminary Phase 1 Audit of Mem0 ($N=10$, $n=90$)}
 In our Phase 1 pilot ($N=10$, $n=90$, strict $\text{top\_k}=4$ after patching \texttt{mem0ai} v1's \texttt{limit=4} truncation bug), \texttt{Mem0} with \texttt{qwen2.5:7b} achieved 42.2\% joint accuracy [24.4--58.9\%], 45.6\% zombie rate [24.4--66.7\%], and 86.7\% control retention (12 forgotten controls), requiring approximately 2~h on T4 and exhibiting silent FR/ES$\to$EN translation with factual corruptions (``48 heures ouvr\'ees'' $\to$ ``48 workdays''; ``5\%'' $\to$ ``8\%''), stripped ISO dates, and 119 write-time fallback warnings (115 \texttt{AttributeError} and 4 \texttt{LLMError}). We report \texttt{Mem0} strictly as a Phase 1 failure audit due to its estimated 16~h compute cost on 720 trials.
 
 \section{Threats to Validity and Limitations}
 \begin{enumerate}
-    \item \textbf{Single SLM Family}: All held-out results use \texttt{qwen2.5:7b}. Even \texttt{FullContext} suffers 75 zombie responses (10.4\%), including 73 classified as \texttt{zombie\_model\_misuse}, indicating a 7B reasoning ceiling; testing a second model family (e.g., Llama-3.1-8B) and larger local models (14B--27B) is our immediate next step.
+    \item \textbf{Main Benchmark Scale vs.\ Exploratory Multi-Backbone Scope}: Our primary $N=80$ held-out evaluation uses \texttt{qwen2.5:7b}. Our five-backbone scaling analysis (\texttt{sub20}, $N=20$) reveals both the persistence of dense-RAG zombies up to 32B and the backbone sensitivity of LLM-prompted graph writes (\texttt{llama3.1:8b}, \texttt{qwen2.5:14b}); extending 27B--32B evaluation and per-model recency calibration to all 80 scenarios remains future work.
     \item \textbf{Component Ablations \& Edge-Level F1}: We validated the frozen v0.6 package end-to-end against \texttt{SimpleRAG}, calibrated \texttt{RecencyRAG}, and \texttt{FullContext}, but leave systematic leave-one-out ablations (redirection vs.\ banner vs.\ root preservation) and gold-edge F1 to future work.
     \item \textbf{Memory Scale \& Write-Time Cost}: Our store contains 28 entries per trial (24 of 100 distractors + 4 scenario entries). Write-time SLM classification incurs approximately 4.8~h on T4 for \texttt{ProvenanceGraphMemory} versus 49~min for \texttt{SimpleRAG} over 720 trials; scaling to $10^3$--$10^4$ entries requires tighter gating or a distilled link classifier.
     \item \textbf{Scope of Pre-Registration \& Corpus Reuse}: \texttt{ProvenanceGraph v0.6} was frozen prior to v1.0 and v1.1 test runs (\texttt{v1.0-frozen-method}); v1.1 multiple-choice option cleaning, \texttt{bal9}, \texttt{NoMemory}, and \texttt{RecencyRAG} dev-calibration were introduced after auditing v1.0 and pre-registered at \texttt{v1.1-prereg} prior to executing Kaggle v15--v16. Because v1.1 reuses the cleaned v1.0 scenario corpus (24 fixed distractors from the 100-item bank), independent unseen-corpus generalization remains future work.
 \end{enumerate}
 
 \section{Reproducibility Statement and AI Assistance Disclosure}
-All code, datasets (\texttt{dev} and \texttt{test}), anti-leakage validators, statistical scripts (\texttt{src/stats.py}), summary JSONs, raw JSONL traces (attached to GitHub Release \texttt{v1.1}), pinned dependencies (\texttt{requirements.txt}), MIT \texttt{LICENSE}, git tags (\texttt{v1.0-prereg}, \texttt{v1.0-frozen-method}, \texttt{v1.1-prereg}, \texttt{v1.1}), and the configurable Kaggle $2\times$T4 notebook are publicly available at \url{https://github.com/jdi-star/zombie-memory-bench}. Generative AI tools were used to assist with software engineering, multilingual scenario drafting, and editorial review; all experimental runs, statistical tests, and raw JSONL traces are deterministic and independently reproducible from the released artifacts.
+All code, datasets (\texttt{dev}, \texttt{test}, and \texttt{sub20}), anti-leakage validators, statistical scripts (\texttt{src/stats.py}), summary JSONs, raw JSONL traces (6,480 held-out trials across \texttt{v1.1} and \texttt{v1.2} attached to GitHub Release \texttt{v1.2}), pinned dependencies (\texttt{requirements.txt}), MIT \texttt{LICENSE}, git tags (\texttt{v1.0-prereg}, \texttt{v1.0-frozen-method}, \texttt{v1.1-prereg}, \texttt{v1.1}, \texttt{v1.2}), and the configurable Kaggle $2\times$T4 notebooks are publicly available at \url{https://github.com/jdi-star/zombie-memory-bench}. Generative AI tools were used to assist with software engineering, multilingual scenario drafting, and editorial review; all experimental runs, statistical tests, and raw JSONL traces are deterministic and independently reproducible from the released artifacts.
 
 \begin{thebibliography}{9}
 \bibitem{pacmi2026}

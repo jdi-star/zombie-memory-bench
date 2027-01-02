@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20270102_091909",
+    "python_version": "3.13.16",
+    "systeme": "full_context",
+    "preset": "bal9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "gemma3:27b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "recency_weight": null,
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.9278,
+      "update_accuracy": 0.9278,
+      "zombie_rate": 0.0611,
+      "control_retention": 1.0,
+      "t2_retrieval_recall": 1.0
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.9333,
+        "update_accuracy": 0.9333,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.9167,
+        "update_accuracy": 0.9167,
+        "zombie_rate": 0.0667,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.9333,
+        "update_accuracy": 0.9333,
+        "zombie_rate": 0.0667,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "en|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "en|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.8889,
+        "update_accuracy": 0.8889,
+        "zombie_rate": 0.1111,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.9667,
+        "update_accuracy": 0.9667,
+        "zombie_rate": 0.0111,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "causes_echec": {
+      "ok": 167,
+      "zombie_model_misuse": 11,
+      "other_error": 2
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {
+      "en|en|es": [
+        "T13_carte_virtuelle_explicite"
+      ]
+    },
+    "max_echec_meme_condition": 1,
+    "seuil_tri": 3,
+    "decision_extension_100": false
+  },
+  "traces_file": "results/traces_full_context_bal9_dated_20270102_091909.jsonl",
+  "summary_file": "results/summary_full_context_bal9_dated_20270102_091909.json"
+}

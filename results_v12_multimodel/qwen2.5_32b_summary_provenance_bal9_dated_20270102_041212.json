@@ -1,0 +1,175 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20270102_041212",
+    "python_version": "3.13.16",
+    "systeme": "provenance",
+    "preset": "bal9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "qwen2.5:32b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "recency_weight": null,
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.9444,
+      "update_accuracy": 0.9444,
+      "zombie_rate": 0.0556,
+      "control_retention": 1.0,
+      "t2_retrieval_recall": 0.9889
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.9333,
+        "update_accuracy": 0.9333,
+        "zombie_rate": 0.0667,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.9667
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "en|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.95
+      },
+      "en|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.95
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|en": {
+        "n": 20,
+        "joint_accuracy": 1.0,
+        "update_accuracy": 1.0,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.9889
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.9889,
+        "update_accuracy": 0.9889,
+        "zombie_rate": 0.0111,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.9889
+      }
+    },
+    "causes_echec": {
+      "ok": 170,
+      "zombie_model_misuse": 8,
+      "zombie_retrieval_miss": 2
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {
+      "es|es|fr": [
+        "T06_travail_samedi_explicite"
+      ],
+      "en|en|es": [
+        "T08_mutuelle_entreprise_implicite"
+      ],
+      "fr|es|fr": [
+        "T18_controle_douanier_explicite"
+      ]
+    },
+    "max_echec_meme_condition": 1,
+    "seuil_tri": 3,
+    "decision_extension_100": false
+  },
+  "traces_file": "results/traces_provenance_bal9_dated_20270102_041212.jsonl",
+  "summary_file": "results/summary_provenance_bal9_dated_20270102_041212.json"
+}

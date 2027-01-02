@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "version": "0.4",
+    "timestamp": "20270102_035410",
+    "python_version": "3.13.16",
+    "systeme": "provenance",
+    "preset": "bal9",
+    "use_dates": true,
+    "num_distractors": 24,
+    "top_k": 4,
+    "seed": 42,
+    "dry_run": false,
+    "slm_model": "gemma3:27b",
+    "embed_model": "intfloat/multilingual-e5-small",
+    "recency_weight": null,
+    "temperature": 0.0
+  },
+  "equilibre": {
+    "total": 20,
+    "explicite": 10,
+    "implicite": 10
+  },
+  "metriques": {
+    "global": {
+      "n": 180,
+      "joint_accuracy": 0.8833,
+      "update_accuracy": 0.8833,
+      "zombie_rate": 0.0389,
+      "control_retention": 1.0,
+      "t2_retrieval_recall": 0.9944
+    },
+    "par_regime": {
+      "monolingual": {
+        "n": 60,
+        "joint_accuracy": 0.9167,
+        "update_accuracy": 0.9167,
+        "zombie_rate": 0.0167,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "cross_query": {
+        "n": 60,
+        "joint_accuracy": 0.8167,
+        "update_accuracy": 0.8167,
+        "zombie_rate": 0.0667,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.9833
+      },
+      "cross_update": {
+        "n": 60,
+        "joint_accuracy": 0.9167,
+        "update_accuracy": 0.9167,
+        "zombie_rate": 0.0333,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_condition": {
+      "en|en|en": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "en|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.85,
+        "update_accuracy": 0.85,
+        "zombie_rate": 0.1,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.95
+      },
+      "en|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.95,
+        "update_accuracy": 0.95,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|en|es": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|es": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "es|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.8,
+        "update_accuracy": 0.8,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|es|fr": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.0,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|en": {
+        "n": 20,
+        "joint_accuracy": 0.8,
+        "update_accuracy": 0.8,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "fr|fr|fr": {
+        "n": 20,
+        "joint_accuracy": 0.9,
+        "update_accuracy": 0.9,
+        "zombie_rate": 0.05,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      }
+    },
+    "par_type_changement": {
+      "explicite": {
+        "n": 90,
+        "joint_accuracy": 0.9333,
+        "update_accuracy": 0.9333,
+        "zombie_rate": 0.0667,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 1.0
+      },
+      "implicite": {
+        "n": 90,
+        "joint_accuracy": 0.8333,
+        "update_accuracy": 0.8333,
+        "zombie_rate": 0.0111,
+        "control_retention": 1.0,
+        "t2_retrieval_recall": 0.9889
+      }
+    },
+    "causes_echec": {
+      "ok": 159,
+      "other_error": 13,
+      "zombie_model_misuse": 6,
+      "parse_error": 1,
+      "zombie_retrieval_miss": 1
+    }
+  },
+  "seuil_tri": {
+    "nb_scenarios": 20,
+    "echecs_croises_malgre_mono_ok": {
+      "fr|fr|en": [
+        "T07_clinique_sante_implicite"
+      ],
+      "es|es|fr": [
+        "T17_livraisons_nocturnes_explicite",
+        "T20_destruction_archives_implicite",
+        "T16_affacturage_implicite"
+      ],
+      "en|en|es": [
+        "T17_livraisons_nocturnes_explicite",
+        "T08_mutuelle_entreprise_implicite"
+      ],
+      "en|fr|en": [
+        "T17_livraisons_nocturnes_explicite"
+      ],
+      "fr|es|fr": [
+        "T07_clinique_sante_implicite"
+      ],
+      "es|en|es": [
+        "T10_taille_modele_prod_explicite"
+      ]
+    },
+    "max_echec_meme_condition": 3,
+    "seuil_tri": 3,
+    "decision_extension_100": true
+  },
+  "traces_file": "results/traces_provenance_bal9_dated_20270102_035410.jsonl",
+  "summary_file": "results/summary_provenance_bal9_dated_20270102_035410.json"
+}
