@@ -1,0 +1,15 @@
+{
+  "id": "jeandi/zombie-memory-bench-v1-2-qwen32b",
+  "title": "Zombie Memory Bench v1 2 Qwen32b",
+  "code_file": "run_kaggle_qwen32b.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
