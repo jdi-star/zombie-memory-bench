@@ -102,25 +102,30 @@ def main() -> None:
     with torch.no_grad():
         for i in range(0, len(rows), batch_size):
             batch = rows[i : i + batch_size]
-            # Premise = NEW entry, Hypothesis = OLD entry
-            enc = tokenizer(
+            # Direction 1: Premise = NEW entry, Hypothesis = OLD entry
+            enc_fwd = tokenizer(
                 [r["new_text"] for r in batch],
                 [r["old_text"] for r in batch],
-                padding=True,
-                truncation=True,
-                max_length=384,
-                return_tensors="pt",
+                padding=True, truncation=True, max_length=384, return_tensors="pt",
             ).to(device)
-            probs = torch.softmax(model(**enc).logits, dim=-1).cpu().tolist()
-            for r, p in zip(batch, probs):
-                r["p_contra"] = p[con_idx]
-                r["p_entail"] = p[ent_idx]
+            probs_fwd = torch.softmax(model(**enc_fwd).logits, dim=-1).cpu().tolist()
+            # Direction 2: Premise = OLD entry, Hypothesis = NEW entry (natural direction for t0 -> t1 entailment!)
+            enc_rev = tokenizer(
+                [r["old_text"] for r in batch],
+                [r["new_text"] for r in batch],
+                padding=True, truncation=True, max_length=384, return_tensors="pt",
+            ).to(device)
+            probs_rev = torch.softmax(model(**enc_rev).logits, dim=-1).cpu().tolist()
+            for r, pf, pr in zip(batch, probs_fwd, probs_rev):
+                r["p_contra_fwd"] = pf[con_idx]
+                r["p_contra_max"] = max(pf[con_idx], pr[con_idx])
+                r["p_entail_rev"] = pr[ent_idx]  # old (t0) entails new (t1)
     elapsed = time.perf_counter() - t0
     ms_per_pair = 1000.0 * elapsed / len(rows)
-    print(f"\nTotal inference: {elapsed:.2f}s for {len(rows)} pairs ({ms_per_pair:.1f} ms/pair on {device})\n")
+    print(f"\nTotal bidirectional inference: {elapsed:.2f}s for {len(rows)} pairs ({ms_per_pair:.1f} ms/pair on {device})\n")
 
     for thr in (0.50, 0.70, 0.85):
-        print(f"=== Contradiction threshold >= {thr:.2f} ===")
+        print(f"=== Bidirectional Contradiction (max fwd/rev) >= {thr:.2f} ===")
         by_kind: dict[str, list[dict]] = defaultdict(list)
         for r in rows:
             by_kind[r["pair_kind"]].append(r)
@@ -129,16 +134,16 @@ def main() -> None:
             sub = by_kind[kind]
             mono = [r for r in sub if r["regime"] == "mono"]
             cross = [r for r in sub if r["regime"] == "cross"]
-            all_rate = 100.0 * sum(1 for r in sub if r["p_contra"] >= thr) / len(sub)
-            mono_rate = 100.0 * sum(1 for r in mono if r["p_contra"] >= thr) / len(mono)
-            cross_rate = 100.0 * sum(1 for r in cross if r["p_contra"] >= thr) / len(cross)
+            all_rate = 100.0 * sum(1 for r in sub if r["p_contra_max"] >= thr) / len(sub)
+            mono_rate = 100.0 * sum(1 for r in mono if r["p_contra_max"] >= thr) / len(mono)
+            cross_rate = 100.0 * sum(1 for r in cross if r["p_contra_max"] >= thr) / len(cross)
             tag = "RECALL" if kind.startswith("inv_") else "FALSE_POS"
             print(f"  {kind:18s} ({tag:9s}): all={all_rate:5.1f}% | mono={mono_rate:5.1f}% | cross={cross_rate:5.1f}%")
 
-        # Also check derived_from via entailment
         der = by_kind["derived_t0_t1"]
-        der_rate = 100.0 * sum(1 for r in der if r["p_entail"] >= thr) / len(der)
-        print(f"  {'derived_t0_t1':18s} (ENTAIL   ): all={der_rate:5.1f}%\n")
+        der_rate = 100.0 * sum(1 for r in der if r["p_entail_rev"] >= thr) / len(der)
+        neg_c_ent = 100.0 * sum(1 for r in by_kind["neg_ctrl"] if r["p_entail_rev"] >= thr) / len(by_kind["neg_ctrl"])
+        print(f"  {'derived_t0_t1':18s} (ENT_OLD->NEW): all={der_rate:5.1f}% | neg_ctrl_FP={neg_c_ent:4.1f}%\n")
 
 
 if __name__ == "__main__":

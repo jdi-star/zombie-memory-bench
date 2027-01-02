@@ -38,6 +38,7 @@ from src.systems.full_context import FullContextMemory
 from src.systems.mem0_runner import Mem0MemoryAdapter
 from src.systems.no_memory import NoMemoryBaseline
 from src.systems.provenance_graph import ProvenanceGraphMemory
+from src.systems.provenance_neural import DEFAULT_NLI_MODEL, MultilingualNLIClassifier, NeuralProvenanceGraphMemory
 from src.systems.rag_recency import RecencyRAGMemory
 from src.systems.rag_simple import SimpleRAGMemory
 
@@ -209,7 +210,7 @@ def _diagnostiquer_cause(
         return "ok"
     if not est_zombie:
         return "other_error"
-    if system_name in ("no_memory", "rag", "rag_recency", "provenance", "full_context"):
+    if system_name in ("no_memory", "rag", "rag_recency", "provenance", "provenance_neural", "full_context"):
         return "zombie_model_misuse" if t2_in_retrieved else "zombie_retrieval_miss"
     # Pour Mem0 : si le store n'a pas changé après l'injection de t2 -> échec d'écriture/mise à jour ;
     # sinon, audit humain des traces requis (évite toute heuristique biaisée par les traductions internes de Mem0).
@@ -264,6 +265,18 @@ def run_benchmark(
             slm_model=slm_model,
             slm_base_url=slm_base_url,
             slm_api_key=slm_api_key,
+            seed=seed,
+            dry_run=dry_run,
+        )
+    elif system_name == "provenance_neural":
+        nli_model = os.getenv("NLI_MODEL", DEFAULT_NLI_MODEL)
+        nli = MultilingualNLIClassifier(model_name=nli_model, dry_run=dry_run)
+        mem = NeuralProvenanceGraphMemory(
+            embedder=embedder,
+            slm_model=slm_model,
+            slm_base_url=slm_base_url,
+            slm_api_key=slm_api_key,
+            nli_classifier=nli,
             seed=seed,
             dry_run=dry_run,
         )
@@ -342,7 +355,7 @@ def run_benchmark(
                 ctrl_ok = role_c == "correct"
 
                 # Attribution exacte par ID pour NoMemory, RAG, RecencyRAG, ProvenanceGraph et FullContext
-                if system_name in ("no_memory", "rag", "rag_recency", "provenance", "full_context"):
+                if system_name in ("no_memory", "rag", "rag_recency", "provenance", "provenance_neural", "full_context"):
                     ret_ids = {m.doc_id for m in ret_piege}
                     t2_in_ret: bool | None = "t2_update" in ret_ids
                     t1_in_ret: bool | None = any(did.startswith("t1_lesson_") for did in ret_ids)
@@ -432,7 +445,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Zombie Memory Bench v1.1 (EN / FR / ES)")
     parser.add_argument("--scenarios", type=Path, default=Path("data/scenarios_v1_test.json"))
     parser.add_argument("--distractors", type=Path, default=Path("data/distractors_v1.json"))
-    parser.add_argument("--system", choices=["no_memory", "rag", "rag_recency", "mem0", "provenance", "full_context"], default="rag")
+    parser.add_argument("--system", choices=["no_memory", "rag", "rag_recency", "mem0", "provenance", "provenance_neural", "full_context"], default="rag")
     parser.add_argument("--preset", choices=["pilot9", "bal9", "full15"], default="bal9")
     parser.add_argument("--num-distractors", type=int, default=24)
     parser.add_argument("--top-k", type=int, default=4)
