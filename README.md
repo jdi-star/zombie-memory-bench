@@ -44,3 +44,5 @@ python -m src.evaluate --system rag --preset pilot9 --no-dates
 ```
 
 Voir [METHODOLOGY.md](./METHODOLOGY.md) pour le protocole scientifique complet (v0.4).
+
+Synthèse publique du projet et résultats du pilote v0.4 publiés par **KalibrAI Lab** : [kalibrai.com/recherche/](https://kalibrai.com/recherche/) · Guide technique en français sur les règles périmées en RAG : [kalibrai.com/guides/memoire-llm-regles-perimees-rag/](https://kalibrai.com/guides/memoire-llm-regles-perimees-rag/).
